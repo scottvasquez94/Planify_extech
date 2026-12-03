@@ -1,0 +1,105 @@
+# 09 · Diseño de pantallas
+
+> Clase 3 · v0.1 · Pantallas, flujos y estilo. Rutas y acciones según `07` §4.
+> **Referencia visual obligatoria:** `spec-pack/prototipo/mvp.html` (ábrelo en el navegador). Lee antes `prototipo/README.md`: qué se copia y dónde manda este archivo.
+
+## Reglas comunes
+
+- **Pantalla modelo:** el prototipo del MVP (`prototipo/mvp.html`). Se copian su estructura (franja azul arriba, pasos a la izquierda, trabajo al centro y consola de JSON a la derecha, opcional), sus textos y sus colores. Lo que se aparte del prototipo se anota aquí.
+- **Estilo:** azul cobalto `#1240e0` como color principal, blanco y tinta `#0e1630`; **naranja `#b8500a` solo para alertas** y cuotas sobre la capacidad. Títulos en Space Grotesk y texto en Inter. Componentes de shadcn/ui.
+- **Responsivo:** el asesor lo usa en el celular durante la visita. Desde 360 px de ancho, los pasos pasan a una barra horizontal y las tablas se desplazan de lado.
+- **Pasos del expediente:** 1 Registro · 2 Datos del negocio · 3 Validación · 4 Entrevista · 5 Proyección · 6 Cronograma · 7 Reporte. Un paso se habilita solo cuando el estado del expediente lo permite (`PLN-RN-060`).
+- **Nada de cálculos en la web:** cuotas, fases, capacidad e indicadores vienen de la API (P-3). Para el stress test, la web solo pinta los resultados que ya vienen en `stress_test` y en `capacidad`.
+- **Cargando:** cada llamada a la API muestra un estado de carga; si tarda más de 3 s, el texto dice qué está haciendo ("Proyectando 12 meses…").
+- **Errores:** el `detail` de la API (`application/problem+json`), el `error` de una respuesta con `status: "error"` o el `mensaje` de la RPC se muestran tal cual, en un aviso. Si el archivo no se puede leer, se ofrece "Cargar manualmente"; si falla la entrevista, "Completar a mano".
+- **Confirmación** antes de lo que no se puede deshacer: enviar a Riesgos, conforme, aprueba y rechaza.
+- **Formato:** montos con separador de miles y 2 decimales en las tablas (`S/ 1,445.69`); sin decimales en los indicadores grandes (`S/ 1,446`); fechas `dd/MM/yyyy`; porcentajes sin decimales en los indicadores (`96%`) y con 1 en las tablas.
+- **Pie fijo** en las pantallas 5, 6 y 7 y en el PDF: "Simulación con datos sintéticos. TEA, factor y seguro son ilustrativos; no representan condiciones de Caja Trujillo." (`PLN-RN-053`).
+- **Modo demo:** etiqueta "Modo demo" en la franja superior cuando `VITE_MODO_DEMO=true`. Con la API real, etiqueta "API en línea" si `GET /health` responde `ok`.
+- **Textos de la API:** `motivo`, `alertas`, `explicacion`, `restricciones_incumplidas`, `resumen_ejecutivo` y `recomendacion_asesor` se muestran tal cual, sin reescribirlos.
+- **Consola de JSON** (opcional, P3): panel derecho con pestañas Entrada / Salida / Expediente completo y botón Copiar. Se oculta con un interruptor "Ver API".
+
+## P-001 · Login
+Ruta `/login` · HU-001
+- Correo y contraseña. Debajo, 3 botones de acceso rápido para la demo: "Entrar como Asesor", "como Riesgos" y "como Comité".
+
+## P-002 · Bandeja de expedientes
+Ruta `/expedientes` · HU-001 · Se trae completa (pocos expedientes) y se filtra en el navegador.
+- **Filtros:** estado (chips, incluido "Descartados") y búsqueda por código o negocio.
+- **Columnas:** código, negocio, actividad, monto, plazo, estado (con color), última actualización.
+- **Botones:** "Nuevo expediente" (solo Asesor). Clic en una fila → abre el paso que corresponde al estado.
+- **Vacío:** "No tienes expedientes en revisión" (Riesgos) o "Crea tu primer expediente" (Asesor).
+
+## P-003 · Registro
+Ruta `/expedientes/nuevo` y `/expedientes/:id/registro` · HU-002
+- **Secciones:** Cliente (nombres, documento, edad) · Negocio (nombre comercial, actividad, CIIU **del catálogo**, distrito **del catálogo** de los 9 soportados, provincia automática, antigüedad, régimen) · Solicitud (tipo de operación, producto, monto, plazo, destino).
+- **Voluntad de pago** (después de crear el expediente, RN-070): el asesor la evalúa primero, antes de la capacidad. Lista de referencias con "Agregar referencia" (fuente, resultado, comentario) y un selector de resultado: Positiva · Observada · Negativa, con comentario. Contador "N de 2 referencias mínimas". Aviso naranja si es Observada ("Pide referencias adicionales") o Negativa ("No se puede continuar: descarta el expediente"). El paso 2 se puede trabajar, pero "Continuar" de la validación queda deshabilitado hasta que la voluntad sea Positiva.
+- **Descartar expediente** (RN-071): botón secundario visible en los pasos 1 a 6 mientras se pueda; abre un modal con motivo (selector) y comentario obligatorio. Confirmación, porque no se puede deshacer.
+- **Botones:** "Prellenar caso de demo" (selector: calzado, agro o ropa; también prellena 2 referencias sintéticas positivas) · "Crear expediente" / "Guardar cambios".
+- El documento se muestra enmascarado al salir del campo.
+
+## P-004 · Datos del negocio
+Ruta `/expedientes/:id/datos` · HU-003, HU-004, HU-005 · **No llama a la API.**
+- **Zona de carga:** arrastrar o elegir un `.xlsx` o `.csv` (hasta 5 MB) con el formato acordado (`PLN-RN-020`). Enlace "Descargar plantilla" (el Excel vacío con las columnas y una fila de ejemplo).
+- **Vista previa** (lectura con SheetJS en el navegador): tabla con Mes, Ventas, Costo de ventas, Gastos del negocio, Utilidad neta operativa, Saldo disponible, Fuente del dato y Observación, tal como vienen en el archivo. Las filas de total, promedio y notas no aparecen. Las **filas rechazadas** (mes inválido o repetido, montos vacíos, no numéricos o negativos) se listan aparte con su motivo ("Fila 5: ventas vacías") y no se importan.
+- **Botones:** "Importar N meses" · "Quitar archivo" (antes de importar) · "Cargar manualmente".
+- **Resultado** (después de `rpc_importar_meses`): "12 meses importados · 3 requieren revisión", con las filas pendientes en naranja y la etiqueta de su alerta (`no_cuadra` → "No cuadra", `estimado` → "Dato estimado", `fuera_de_periodo` → "Fuera del periodo"). La alerta la pone la BD, no la web.
+- **Saldo disponible** se muestra como columna informativa; la web no lo usa para nada (`PLN-RN-027`).
+- **Carga manual:** tabla mensual editable con las mismas columnas (una fila por mes del periodo evaluado).
+
+## P-005 · Validación
+Ruta `/expedientes/:id/validacion` · HU-006
+- Arriba: aviso naranja "Quedan N meses por revisar" o aviso azul "Datos validados".
+- **Una tarjeta por mes pendiente:** mes, etiqueta y motivo de la alerta ("No cuadra: ventas − costo − gastos = S/ 186,000.00 y el archivo dice S/ 6,000.00"; "Dato estimado por entrevista: confírmalo"; "Fuera del periodo evaluado: sugerencia, excluir"), la fuente y la observación del asesor del archivo, y campos editables de ventas, costo de ventas y gastos (con los valores del archivo). Botones "Confirmar", "Guardar corrección" (si cambió algún valor) y "Excluir". Al resolverlo, la etiqueta "Validado por asesor", "Corregido" o "Excluido". La diferencia del cuadre la devuelve la BD; la web solo la muestra.
+- Debajo: "Los demás N meses cuadran y quedan validados".
+- **Continuar** solo con 0 pendientes.
+
+## P-006 · Entrevista
+Ruta `/expedientes/:id/entrevista` · HU-007
+- **Botón "Iniciar entrevista":** llama al turno 0; la primera pregunta la formula la API.
+- **Chat:** pregunta del asistente (`siguiente_pregunta`) → respuesta del asesor → línea gris con el dato extraído (`→ meses_altos: [12, 1, 2, 7]`). Contador "Pregunta N de hasta 6" con `preguntas_restantes`.
+- Las `alertas` de cada turno aparecen como aviso naranja debajo del turno.
+- **Respuestas sugeridas** (chips) para el caso de demo, según `siguiente_pregunta_id`, para no escribir frente al jurado.
+- Al terminar (`completa = true`): resumen del consolidado (meses altos, bajos, compra fuerte, campañas, gastos fijos, otras deudas) y aviso con las contradicciones encontradas o "Entrevista consistente con los datos del negocio".
+- **Formulario manual** (respaldo, `PLN-RN-030`): botón "Completar a mano" siempre visible y ofrecido automáticamente si la API responde 502. Muestra los 6 temas con campos estructurados (selector de meses, montos, sí/no) y produce el mismo consolidado (`InterviewConsolidated`).
+
+## P-007 · Proyección
+Ruta `/expedientes/:id/proyeccion` · HU-008
+- **Indicadores:** utilidad neta promedio (`utilidad_promedio_historica`) · cimas / valles / transiciones (`resumen`) · confianza media (`resumen.confianza_media`) · método (`metodo`, en texto pequeño).
+- **Alertas** de la proyección, si las hay, en aviso naranja.
+- **Gráfico:** barras por periodo coloreadas por fase (azul = cima, azul claro = transición, naranja = valle), con una barra gris delgada del mismo mes del año anterior.
+- **Tabla:** periodo, mes, ingresos, costos, utilidad neta, otras deudas, capacidad base, fase (etiqueta) y confianza.
+
+## P-008 · Cronograma
+Ruta `/expedientes/:id/cronograma` · HU-009, HU-010
+- **Parámetros:** monto y plazo (6, 9, 12, 18, 24) editables; TEA y seguro (de `parametros`) y factor (de la matriz, con su versión: "Factor 0.85 · F-2026-01") **en solo lectura**, con la etiqueta "ilustrativo" · botón "Generar cronograma". Sin factor para la combinación (RN-017): aviso naranja "Sin factor configurado para este negocio, producto y monto: pide a Riesgos que lo configure" y el botón deshabilitado.
+- **Solicitado vs. propuesto:** si el monto o el plazo difieren de lo que pidió el cliente, se muestran los dos ("Solicitado: S/ 30,000 · 12 meses → Propuesto: S/ 30,000 · 18 meses"). Lo solicitado no se sobrescribe.
+- **Modo demo:** botones de escenario "15,000 a 12" · "30,000 a 12" · "29,400 a 12" · "30,000 a 18" · "30,000 a 24", que cargan las respuestas grabadas de la API.
+- **Guion de la demo** (`PLN-PA-052`): el stress test se muestra con S/ 15,000 a 12. Con S/ 30,000 a 12 se muestra la inviabilidad y las sugerencias; al aplicar S/ 29,400 se muestra el aviso "Plan viable pero al límite" como valor de Planify (no como éxito), y se cierra con el plazo más seguro.
+- **Datos cambiados:** si el asesor corrigió un mes o la entrevista (`PLN-RN-065`), aviso "Datos cambiados: vuelve a proyectar"; el cronograma anterior se ve como versión histórica.
+- **Veredicto:** aviso azul "Plan adaptado viable. Ninguna cuota supera 0.85 × utilidad. La cuota fija de S/ 1,446 supera la capacidad en 1 de 12 meses." (cifras de `comparacion`) **o** aviso naranja "Alerta de inviabilidad" con el texto de cada código de `restricciones_incumplidas`:
+  - `capacidad_insuficiente` → "La capacidad de pago no alcanza para cancelar el crédito en el plazo"
+  - `cuota_excede_capacidad` → "Alguna cuota supera 0.85 × la utilidad del mes"
+  - `diferimiento_excesivo` → "Habría que diferir intereses o seguros en más de 2 meses"
+  - `tea_excede_tope_bcrp` → "La TEA supera el tope del BCRP"
+  - otro código → se muestra tal cual.
+  Con `sugerencias`: "Monto máximo viable a N meses: S/ …" y el botón "Aplicar S/ …" (si es > 0), y "Con S/ … es viable a 18 o 24 meses" con un botón por plazo (`plazos_viables`).
+- **Plan al límite:** si el plan es viable y `uso_holgura` ≥ 0.85 o alguna fila trae interés o seguro diferido, aviso naranja "Plan viable pero al límite: una caída de ventas lo pone en riesgo. Revisa el stress test." (comparar un valor de la API con un umbral fijo no es un cálculo).
+- **Alertas** del cronograma (`alertas`) en aviso naranja.
+- **Indicadores** (de `comparacion`): cuota fija · máx. cuota ÷ utilidad (fija / adaptada) · TCEA (fija / adaptada; viene en porcentaje) · intereses (fija / adaptada) · seguros (fija / adaptada). El rango de la cuota adaptada se muestra como la menor y la mayor `cuota` de la tabla (es elegir dos valores de la lista, no un cálculo).
+- **Stress test:** selector 0% / −10% / −20% / −30% / **El Niño** → "meses sobre capacidad: fija N · adaptada N" (0% de `comparacion.meses_sobre_capacidad`; −10% a −30% de `stress_test`; El Niño de su entrada en `stress_adicional`, mostrada tal cual, `PLN-PA-059`). El asesor de Caja Trujillo lo señaló como el riesgo climático clave de la zona. Otros escenarios de `stress_adicional` (retraso de campaña) se muestran debajo como lista.
+- **Gráfico** (Recharts): barras de capacidad, línea punteada de la cuota fija (`cuota_fija` de cada fila), línea de la cuota adaptada y puntos naranjas donde una cuota supera la capacidad del periodo. Los puntos se marcan solo sin estrés; con estrés, el gráfico no cambia y se leen los conteos del selector (la web no recalcula capacidades).
+- **Tabla:** N°, fecha, días, capacidad, cuota fija, cuota adaptada, seguro, interés, capital, saldo, fase y explicación (`explicacion`, en texto pequeño o al pasar el cursor). Columnas "Interés diferido" y "Seguro diferido" solo si alguna fila los trae > 0 (`PLN-RN-003`). Celdas de cuota mayores que la capacidad de su fila en naranja.
+- **Botón:** "Generar reporte →" o "Reportar como inviable →" (este pide un comentario obligatorio del asesor, `PLN-RN-012`).
+
+## P-009 · Reporte y decisión
+Ruta `/expedientes/:id/reporte` · HU-011, HU-012, HU-013
+- **Cabecera:** nombre del negocio · código · estado.
+- **Resumen ejecutivo** (`resumen_ejecutivo`) con la etiqueta de origen tomada de `narrativa_generada_por`.
+- **Recomendación** (`recomendacion_asesor`) y **criterio por fase** (`explicaciones_por_fase`: cima, transición, valle).
+- **Indicadores:** viable / no viable · monto y plazo · meses sobre capacidad (fija → adaptada) · alertas.
+- **Gráfico y cronograma** (los mismos de P-008, en solo lectura).
+- **Alertas** de la entrevista, la proyección, el cronograma y el reporte (`alertas`).
+- **Bitácora:** lista de eventos (fecha, usuario, evento).
+- **Botones según el perfil y el estado:** Asesor: "Descargar PDF" · "Enviar a Riesgos". Riesgos: "Conforme" · "Observa" (con comentario obligatorio). Comité: "Aprueba" · "Observa" · "Rechaza" (solo en `en_comite`; con un plan no viable, "Aprueba" no aparece, `PLN-RN-061`). En `observado`, el Asesor ve el comentario y el botón "Corregir y volver a enviar" (el reenvío va a Riesgos, `PLN-RN-066`).
+- **CSS de impresión:** oculta los pasos, la consola y los botones; una página A4 vertical para el resumen e indicadores, y otra para el cronograma.

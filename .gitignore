@@ -1,0 +1,23 @@
+# Dependencias y builds
+node_modules/
+dist/
+
+# Secretos: nunca al repo (CLAUDE.md, spec-pack/00 §C)
+.env
+.env.*
+!.env.example
+
+# Vercel y Supabase CLI
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Editor y sistema
+.DS_Store
+Thumbs.db
+*.log

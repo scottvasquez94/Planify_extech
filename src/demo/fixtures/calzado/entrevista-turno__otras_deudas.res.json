@@ -1,0 +1,10 @@
+{
+  "pregunta_id": "otras_deudas",
+  "respuesta_texto": "No tengo otros préstamos",
+  "dato_extraido": {
+    "tiene": false,
+    "cuota_mensual": null,
+    "detalle": "No tiene otros préstamos"
+  },
+  "prompt_version": "entrevista-v1"
+}

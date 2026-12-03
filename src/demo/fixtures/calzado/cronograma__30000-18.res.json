@@ -1,0 +1,484 @@
+{
+  "viable": true,
+  "uso_holgura": 0.6823,
+  "restricciones_incumplidas": [],
+  "sugerencias": null,
+  "cronograma_adaptado": [
+    {
+      "n": 1,
+      "fecha": "2027-02-15",
+      "dias": 31,
+      "cuota": 3704.92,
+      "seguro": 24,
+      "interes": 685.49,
+      "capital": 2995.43,
+      "saldo_final": 27004.57,
+      "capacidad": 5100,
+      "fase": "cima",
+      "supera_capacidad": false
+    },
+    {
+      "n": 2,
+      "fecha": "2027-03-15",
+      "dias": 28,
+      "cuota": 2619.4,
+      "seguro": 21.6,
+      "interes": 556.72,
+      "capital": 2041.08,
+      "saldo_final": 24963.49,
+      "capacidad": 3570,
+      "fase": "transicion",
+      "supera_capacidad": false
+    },
+    {
+      "n": 3,
+      "fecha": "2027-04-15",
+      "dias": 31,
+      "cuota": 1289.43,
+      "seguro": 19.97,
+      "interes": 570.41,
+      "capital": 699.05,
+      "saldo_final": 24264.44,
+      "capacidad": 1615,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 4,
+      "fecha": "2027-05-15",
+      "dias": 30,
+      "cuota": 1510.4,
+      "seguro": 19.41,
+      "interes": 536.35,
+      "capital": 954.63,
+      "saldo_final": 23309.81,
+      "capacidad": 1955,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 5,
+      "fecha": "2027-06-15",
+      "dias": 31,
+      "cuota": 1074.03,
+      "seguro": 18.65,
+      "interes": 532.62,
+      "capital": 522.76,
+      "saldo_final": 22787.04,
+      "capacidad": 1317.5,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 6,
+      "fecha": "2027-07-15",
+      "dias": 30,
+      "cuota": 2369.51,
+      "seguro": 18.23,
+      "interes": 503.7,
+      "capital": 1847.59,
+      "saldo_final": 20939.45,
+      "capacidad": 3230,
+      "fase": "transicion",
+      "supera_capacidad": false
+    },
+    {
+      "n": 7,
+      "fecha": "2027-08-15",
+      "dias": 31,
+      "cuota": 1027.22,
+      "seguro": 16.75,
+      "interes": 478.46,
+      "capital": 532.01,
+      "saldo_final": 20407.44,
+      "capacidad": 1275,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 8,
+      "fecha": "2027-09-15",
+      "dias": 31,
+      "cuota": 1197.2,
+      "seguro": 16.33,
+      "interes": 466.3,
+      "capital": 714.57,
+      "saldo_final": 19692.87,
+      "capacidad": 1530,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 9,
+      "fecha": "2027-10-15",
+      "dias": 30,
+      "cuota": 1535.12,
+      "seguro": 15.75,
+      "interes": 435.3,
+      "capital": 1084.06,
+      "saldo_final": 18608.81,
+      "capacidad": 2040,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 10,
+      "fecha": "2027-11-15",
+      "dias": 31,
+      "cuota": 2227.53,
+      "seguro": 14.89,
+      "interes": 425.2,
+      "capital": 1787.44,
+      "saldo_final": 16821.37,
+      "capacidad": 3060,
+      "fase": "transicion",
+      "supera_capacidad": false
+    },
+    {
+      "n": 11,
+      "fecha": "2027-12-15",
+      "dias": 30,
+      "cuota": 3485.92,
+      "seguro": 13.46,
+      "interes": 371.83,
+      "capital": 3100.64,
+      "saldo_final": 13720.73,
+      "capacidad": 4930,
+      "fase": "cima",
+      "supera_capacidad": false
+    },
+    {
+      "n": 12,
+      "fecha": "2028-01-15",
+      "dias": 31,
+      "cuota": 3118.66,
+      "seguro": 10.98,
+      "interes": 313.51,
+      "capital": 2794.17,
+      "saldo_final": 10926.56,
+      "capacidad": 4420,
+      "fase": "cima",
+      "supera_capacidad": false
+    },
+    {
+      "n": 13,
+      "fecha": "2028-02-15",
+      "dias": 31,
+      "cuota": 3561.59,
+      "seguro": 8.74,
+      "interes": 249.67,
+      "capital": 3303.18,
+      "saldo_final": 7623.38,
+      "capacidad": 5100,
+      "fase": "cima",
+      "supera_capacidad": false
+    },
+    {
+      "n": 14,
+      "fecha": "2028-03-15",
+      "dias": 29,
+      "cuota": 2489.32,
+      "seguro": 6.1,
+      "interes": 162.83,
+      "capital": 2320.38,
+      "saldo_final": 5303,
+      "capacidad": 3570,
+      "fase": "transicion",
+      "supera_capacidad": false
+    },
+    {
+      "n": 15,
+      "fecha": "2028-04-15",
+      "dias": 31,
+      "cuota": 1141.69,
+      "seguro": 4.24,
+      "interes": 121.17,
+      "capital": 1016.27,
+      "saldo_final": 4286.72,
+      "capacidad": 1615,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 16,
+      "fecha": "2028-05-15",
+      "dias": 30,
+      "cuota": 1365,
+      "seguro": 3.43,
+      "interes": 94.76,
+      "capital": 1266.82,
+      "saldo_final": 3019.91,
+      "capacidad": 1955,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 17,
+      "fecha": "2028-06-15",
+      "dias": 31,
+      "cuota": 921.56,
+      "seguro": 2.42,
+      "interes": 69,
+      "capital": 850.14,
+      "saldo_final": 2169.77,
+      "capacidad": 1317.5,
+      "fase": "valle",
+      "supera_capacidad": false
+    },
+    {
+      "n": 18,
+      "fecha": "2028-07-15",
+      "dias": 30,
+      "cuota": 2219.46,
+      "seguro": 1.74,
+      "interes": 47.96,
+      "capital": 2169.77,
+      "saldo_final": 0,
+      "capacidad": 3230,
+      "fase": "transicion",
+      "supera_capacidad": false
+    }
+  ],
+  "cronograma_fijo": [
+    {
+      "n": 1,
+      "fecha": "2027-02-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 24,
+      "interes": 685.49,
+      "capital": 1347.59,
+      "saldo_final": 28652.41,
+      "supera_capacidad": false
+    },
+    {
+      "n": 2,
+      "fecha": "2027-03-15",
+      "dias": 28,
+      "cuota": 2057.08,
+      "seguro": 22.92,
+      "interes": 590.69,
+      "capital": 1443.47,
+      "saldo_final": 27208.94,
+      "supera_capacidad": false
+    },
+    {
+      "n": 3,
+      "fecha": "2027-04-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 21.77,
+      "interes": 621.71,
+      "capital": 1413.6,
+      "saldo_final": 25795.34,
+      "supera_capacidad": true
+    },
+    {
+      "n": 4,
+      "fecha": "2027-05-15",
+      "dias": 30,
+      "cuota": 2057.08,
+      "seguro": 20.64,
+      "interes": 570.19,
+      "capital": 1466.25,
+      "saldo_final": 24329.08,
+      "supera_capacidad": true
+    },
+    {
+      "n": 5,
+      "fecha": "2027-06-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 19.46,
+      "interes": 555.91,
+      "capital": 1481.71,
+      "saldo_final": 22847.37,
+      "supera_capacidad": true
+    },
+    {
+      "n": 6,
+      "fecha": "2027-07-15",
+      "dias": 30,
+      "cuota": 2057.08,
+      "seguro": 18.28,
+      "interes": 505.03,
+      "capital": 1533.78,
+      "saldo_final": 21313.6,
+      "supera_capacidad": false
+    },
+    {
+      "n": 7,
+      "fecha": "2027-08-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 17.05,
+      "interes": 487.01,
+      "capital": 1553.02,
+      "saldo_final": 19760.58,
+      "supera_capacidad": true
+    },
+    {
+      "n": 8,
+      "fecha": "2027-09-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 15.81,
+      "interes": 451.52,
+      "capital": 1589.75,
+      "saldo_final": 18170.82,
+      "supera_capacidad": true
+    },
+    {
+      "n": 9,
+      "fecha": "2027-10-15",
+      "dias": 30,
+      "cuota": 2057.08,
+      "seguro": 14.54,
+      "interes": 401.66,
+      "capital": 1640.89,
+      "saldo_final": 16529.93,
+      "supera_capacidad": true
+    },
+    {
+      "n": 10,
+      "fecha": "2027-11-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 13.22,
+      "interes": 377.7,
+      "capital": 1666.16,
+      "saldo_final": 14863.78,
+      "supera_capacidad": false
+    },
+    {
+      "n": 11,
+      "fecha": "2027-12-15",
+      "dias": 30,
+      "cuota": 2057.08,
+      "seguro": 11.89,
+      "interes": 328.56,
+      "capital": 1716.64,
+      "saldo_final": 13147.14,
+      "supera_capacidad": false
+    },
+    {
+      "n": 12,
+      "fecha": "2028-01-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 10.52,
+      "interes": 300.41,
+      "capital": 1746.16,
+      "saldo_final": 11400.99,
+      "supera_capacidad": false
+    },
+    {
+      "n": 13,
+      "fecha": "2028-02-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 9.12,
+      "interes": 260.51,
+      "capital": 1787.45,
+      "saldo_final": 9613.53,
+      "supera_capacidad": false
+    },
+    {
+      "n": 14,
+      "fecha": "2028-03-15",
+      "dias": 29,
+      "cuota": 2057.08,
+      "seguro": 7.69,
+      "interes": 205.34,
+      "capital": 1844.05,
+      "saldo_final": 7769.49,
+      "supera_capacidad": false
+    },
+    {
+      "n": 15,
+      "fecha": "2028-04-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 6.22,
+      "interes": 177.53,
+      "capital": 1873.34,
+      "saldo_final": 5896.15,
+      "supera_capacidad": true
+    },
+    {
+      "n": 16,
+      "fecha": "2028-05-15",
+      "dias": 30,
+      "cuota": 2057.08,
+      "seguro": 4.72,
+      "interes": 130.33,
+      "capital": 1922.03,
+      "saldo_final": 3974.12,
+      "supera_capacidad": true
+    },
+    {
+      "n": 17,
+      "fecha": "2028-06-15",
+      "dias": 31,
+      "cuota": 2057.08,
+      "seguro": 3.18,
+      "interes": 90.81,
+      "capital": 1963.1,
+      "saldo_final": 2011.02,
+      "supera_capacidad": true
+    },
+    {
+      "n": 18,
+      "fecha": "2028-07-15",
+      "dias": 30,
+      "cuota": 2057.08,
+      "seguro": 1.61,
+      "interes": 44.45,
+      "capital": 2011.02,
+      "saldo_final": 0,
+      "supera_capacidad": false
+    }
+  ],
+  "comparacion": {
+    "cuota_fija": 2057.08,
+    "cuota_adaptada_min": 921.56,
+    "cuota_adaptada_max": 3704.92,
+    "meses_sobre_capacidad": {
+      "fija": 9,
+      "adaptada": 0
+    },
+    "max_cuota_sobre_utilidad": {
+      "fija": 1.3714,
+      "adaptada": 0.6929
+    },
+    "intereses": {
+      "fija": 6784.85,
+      "adaptada": 6621.28
+    },
+    "seguros": {
+      "fija": 242.63,
+      "adaptada": 236.68
+    },
+    "tcea": {
+      "fija": 0.3121,
+      "adaptada": 0.3121
+    }
+  },
+  "stress_test": [
+    {
+      "caida_utilidad": 0.1,
+      "meses_sobre_capacidad_fija": 9,
+      "meses_sobre_capacidad_adaptada": 0
+    },
+    {
+      "caida_utilidad": 0.2,
+      "meses_sobre_capacidad_fija": 9,
+      "meses_sobre_capacidad_adaptada": 2
+    },
+    {
+      "caida_utilidad": 0.3,
+      "meses_sobre_capacidad_fija": 9,
+      "meses_sobre_capacidad_adaptada": 13
+    }
+  ]
+}

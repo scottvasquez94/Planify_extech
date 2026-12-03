@@ -1,0 +1,13 @@
+{
+  "pregunta_id": "meses_altos",
+  "respuesta_texto": "Diciembre, enero y febrero por la campaña escolar, y julio por Fiestas Patrias",
+  "dato_extraido": {
+    "meses": [
+      12,
+      1,
+      2,
+      7
+    ]
+  },
+  "prompt_version": "entrevista-v1"
+}

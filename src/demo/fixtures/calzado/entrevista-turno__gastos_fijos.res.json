@@ -1,0 +1,22 @@
+{
+  "pregunta_id": "gastos_fijos",
+  "respuesta_texto": "Pago 600 de alquiler, unos 260 de luz y agua, y 1,200 al ayudante",
+  "dato_extraido": {
+    "items": [
+      {
+        "concepto": "Alquiler del taller",
+        "monto": 600
+      },
+      {
+        "concepto": "Luz y agua",
+        "monto": 260
+      },
+      {
+        "concepto": "Pago al ayudante",
+        "monto": 1200
+      }
+    ],
+    "total_mensual": 2060
+  },
+  "prompt_version": "entrevista-v1"
+}

@@ -1,0 +1,30 @@
+# Prototipo del MVP · referencia visual
+
+`mvp.html` es el prototipo navegable del equipo (abre el archivo en el navegador). Es la **referencia visual obligatoria** de la web (`09`): de aquí se copian el layout, los colores, la tipografía, los componentes, los textos de cada paso y la forma de los gráficos y las tablas.
+
+Copia del artifact "Planify · MVP" (versión del 2026-12-02). El prototipo de flujos y arquitectura está en claude.ai como "Planify · Prototipo de flujos".
+
+## Qué se copia
+
+- Franja cobalto arriba, pasos a la izquierda, trabajo al centro y consola JSON a la derecha (la consola es opcional, P3).
+- Variables de color del `:root` (cobalto `#1240e0`, naranja `#b8500a` solo para alertas, modo claro y oscuro), fuentes Space Grotesk, Inter, Caveat (libretas) y JetBrains Mono (JSON).
+- Estilo de tarjetas y tablas del paso 2 (el contenido cambia: ahora es la carga del Excel, `09` P-004), tarjetas de validación del paso 3, chat con chips del paso 4, KPIs, leyendas, gráficos y tablas de los pasos 5 y 6, y cajas de decisión del paso 7.
+- Textos de títulos, ayudas, avisos y botones.
+
+## Dónde manda el Spec Pack (el prototipo está desactualizado)
+
+| En el prototipo | Lo que se construye |
+|---|---|
+| El navegador calcula la proyección, el cronograma, la entrevista y la narrativa | **Todo viene de la API** (`00` P-3). La web solo pinta las respuestas (`07` §3). |
+| Rutas `/api/v1/expedientes/...` y JSON propios en la consola | Las rutas `/agent/*` de la API publicada y sus campos (`07` §3); respuestas reales grabadas en `src/demo/fixtures/calzado/`. |
+| Reparto del capital por α (optimizador del navegador) | Optimizador de la API (programación lineal): el plan adaptado tiene otros valores, con la misma forma de gráfico y tabla (`03` RN-011). |
+| Botón "Usar sugerido" en la validación | No existe: el asesor corrige ventas, costo o gastos del mes (`09` P-005). |
+| 6 preguntas fijas en la entrevista | Hasta 6 preguntas que formula la API turno a turno (`09` P-006). |
+| Paso 2 con fotos de libretas y OCR; la historia se genera con un margen y errores del OCR distintos (feb ×10 con 81%, jul +4,000 con 58%) | Paso 2 "Datos del negocio": carga del Excel mensual, sin OCR (`09` P-004, `PLN-PA-067`), con los datos del caso dorado de `01` y sus 3 errores sembrados (no cuadra, estimado, fuera del periodo). |
+| TEA y factor editables en el paso 6 | **Solo lectura**; se editan monto y plazo (`09` P-008). |
+| Stress test con un deslizador de 0% a 50% | Selector 0% / −10% / −20% / −30% (`03` RN-014). |
+| Un solo usuario recorre los 7 pasos y decide Riesgos y Comité en la misma pantalla | Login por perfil, bandeja, estados del expediente y botones según perfil y estado (`03` RN-060…066, `09` P-001, P-002, P-009). |
+| No existen | Login, bandeja, formulario manual de la entrevista, "Solicitado → Propuesto", botones de escenarios del modo demo, comentario obligatorio para enviar un plan inviable, bitácora y PDF (`09`). |
+| Gráficos en SVG a mano | Recharts, con el mismo aspecto. |
+
+Si algo del prototipo choca con `03`, `07` o `09`, manda el Spec Pack. Si `09` no dice nada sobre un detalle visual, se copia el prototipo.

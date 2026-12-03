@@ -1,0 +1,12 @@
+{
+  "pregunta_id": "meses_bajos",
+  "respuesta_texto": "Abril, junio y agosto son flojos",
+  "dato_extraido": {
+    "meses": [
+      4,
+      6,
+      8
+    ]
+  },
+  "prompt_version": "entrevista-v1"
+}

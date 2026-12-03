@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planify · MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta interna de un asesor de microfinanzas: clara, sobria, confiable
+   IDEA: un expediente de crédito que avanza de la libreta del negocio al comité
+   PICTURE: la propia app: pasos, libretas manuscritas, tablas, gráficos y el JSON de cada llamada
+   COLOUR and TYPE: cobalto #1240e0, blanco, tinta; naranja solo para alertas. Space Grotesk + Inter; Caveat para libretas
+   LAYOUT: franja cobalto, pasos a la izquierda, trabajo al centro, consola JSON a la derecha */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0a0d18);--card:light-dark(#fff,#111629);--ink:light-dark(#0e1630,#e8ecf8);--mut:light-dark(#566079,#98a2bd);--co:light-dark(#1240e0,#7491ff);--coz:light-dark(#eef2ff,#18204a);--line:light-dark(#d9e0f2,#262f52);--or:light-dark(#b8500a,#ff9a4d);--orz:light-dark(#fff1e6,#3a2112);--ok:light-dark(#1240e0,#7491ff);--paper:#fbf6e6;--pline:#c9d8f0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px)}h3{font-size:18px}
+.top{background:#1240e0;color:#fff;padding:14px max(3vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:24px}.top .tg{font-size:14px;color:#dbe4ff}.top .sp{flex:1}
+.top select{width:auto;max-width:100%}.top select,.top button{min-height:40px;border-radius:10px;border:1px solid #5f80ff;background:#0f36c4;color:#fff;font:600 14px Inter,sans-serif;padding:0 12px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr) 430px;gap:18px;padding:18px max(2vw,12px);max-width:1680px;margin:auto;align-items:start}
+@media(max-width:1200px){.app{grid-template-columns:200px minmax(0,1fr)}.con{grid-column:1/-1}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}}
+.steps{position:sticky;top:12px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:760px){.steps{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}}
+.st{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 10px;border-radius:12px;border:1px solid transparent;background:none;color:var(--mut);font:500 15px Inter,sans-serif;text-align:left;cursor:pointer;flex:none}
+.st b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font-size:13px;flex:none}
+.st.done{color:var(--ink)}.st.done b{background:var(--coz);border-color:var(--co);color:var(--co)}
+.st.on{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}.st.on b{background:var(--co);border-color:var(--co);color:#fff}
+.st:disabled{opacity:.45;cursor:not-allowed}
+.main{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.lead{color:var(--mut);margin:6px 0 18px;max-width:72ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+input,select,textarea{font:16px Inter,sans-serif;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #ffb020;outline-offset:1px}
+button.b{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+button.p{background:var(--co);border-color:var(--co);color:#fff}
+button.s{min-height:36px;padding:0 12px;font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.zone{background:var(--coz);border-radius:14px;padding:14px 16px}
+.alert{background:var(--orz);border-left:4px solid var(--or);border-radius:12px;padding:12px 14px;margin:10px 0}
+.okb{background:var(--coz);border-left:4px solid var(--co);border-radius:12px;padding:12px 14px;margin:10px 0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--coz);color:var(--co);white-space:nowrap}
+.pill.w{background:var(--orz);color:var(--or)}.pill.g{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+/* libretas */
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.doc{background:var(--paper);color:#23305a;border-radius:6px 12px 12px 6px;border-left:10px solid #9c3b2e;padding:10px 12px 12px;box-shadow:0 2px 0 #e6dcc0,0 8px 18px rgba(14,22,48,.12);font-family:Caveat,cursive;font-size:19px;line-height:26px;background-image:repeating-linear-gradient(transparent 0 25px,var(--pline) 25px 26px);position:relative;min-height:210px}
+.doc.rec{border-left-color:#5a6a8a;background-image:none;font-family:Inter,sans-serif;font-size:13px;line-height:20px}
+.doc h4{margin:0 0 2px;font:700 22px Caveat,cursive}.doc.rec h4{font:600 14px Inter,sans-serif}
+.doc .stt{display:block;margin-bottom:2px;line-height:20px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;width:0;background:var(--co);transition:width .4s}
+/* tablas */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-height:520px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);font-size:12px;color:var(--mut);font-weight:600;z-index:1}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.flag td{background:var(--orz)}
+td.bad{color:var(--or);font-weight:600}
+td input{min-height:34px;padding:4px 8px;width:110px;text-align:right}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto;padding:6px 2px}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;line-height:1.45}
+.msg.a{background:var(--coz);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.u{background:var(--co);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.x{background:transparent;border:1px dashed var(--line);align-self:flex-start;font:13px/1.45 "JetBrains Mono",monospace;color:var(--mut);white-space:pre-wrap;max-width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+/* kpis + charts */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--coz);border-radius:12px;padding:10px 14px}.kpi b{display:block;font:600 clamp(18px,1.8vw,22px) "Space Grotesk",sans-serif}.kpi span{font-size:12px;color:var(--mut)}
+.fig{position:relative;height:300px;margin:6px 0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}.leg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+/* consola */
+.con{position:sticky;top:12px;background:#0b1024;color:#dbe3ff;border-radius:18px;padding:14px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:10px}
+@media(max-width:1200px){.con{position:static;max-height:none}}
+.con h3{color:#fff;font-size:16px}
+.ep{font:500 13px "JetBrains Mono",monospace;color:#9fb3ff;overflow-wrap:anywhere}
+.ep b{color:#0b1024;background:#9fb3ff;border-radius:6px;padding:1px 6px;margin-right:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:36px;border-radius:9px;border:1px solid #2a3566;background:none;color:#c9d4ff;font:600 13px Inter,sans-serif;padding:0 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#1240e0;border-color:#1240e0;color:#fff}
+pre.js{margin:0;overflow:auto;flex:1;min-height:200px;max-height:62vh;background:#070b1a;border-radius:12px;padding:12px;font:12.5px/1.5 "JetBrains Mono",monospace;white-space:pre}
+@media(max-width:1200px){pre.js{max-height:420px}}
+.k{color:#9fb3ff}.s{color:#ffd48a}.nu{color:#8ef0c9}.bo{color:#ff9fb8}
+.log{white-space:pre-wrap;font:12px/1.5 "JetBrains Mono",monospace;color:#8f9bc2;max-height:120px;overflow:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.msg{max-width:95%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Planify</h1><span class="tg">MVP · originación con cronograma adaptado · simulación con datos sintéticos</span>
+  <span class="sp"></span>
+  <label class="tg" for="caso">Caso</label>
+  <select id="caso"><option value="calzado">Taller de calzado · El Porvenir</option><option value="agro">Agricultor · Chao, Virú</option><option value="ropa">Tienda de ropa · La Hermelinda</option></select>
+  <button id="reset" type="button">Reiniciar expediente</button>
+</header>
+<div class="app">
+  <nav class="steps" id="steps" aria-label="Pasos del expediente"></nav>
+  <main class="main" id="main" aria-live="polite"></main>
+  <aside class="con" aria-label="Consola de API simulada">
+    <h3>API simulada · JSON</h3>
+    <div class="ep" id="ep"></div>
+    <div class="tabs" id="jt"><button aria-pressed="true" data-v="req">Entrada</button><button aria-pressed="false" data-v="res">Salida</button><button aria-pressed="false" data-v="exp">Expediente completo</button><button id="cp" type="button">Copiar</button></div>
+    <pre class="js" id="js" tabindex="0"></pre>
+    <div class="log" id="log"></div>
+  </aside>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const MNL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+const S2=n=>Math.round(n).toLocaleString('es-PE');const Sol=n=>'S/ '+S2(n);const r2=n=>Math.round(n*100)/100;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= casos sintéticos ================= */
+const CASES={
+ calzado:{cliente:{nombres:'María Quispe Rojas',doc:'DNI 4•••••21',edad:41,telefono:'9•• ••• 512'},
+  negocio:{nombre:'Calzados Quispe',actividad:'Fabricación de calzado',ciiu:'1520',distrito:'El Porvenir',provincia:'Trujillo',antiguedad_anios:6,regimen:'RUS',trabajadores:2},
+  solicitud:{tipo:'admision',producto:'Capital de trabajo MYPE',monto:15000,plazo_meses:12,destino:'Cuero y suelas para campaña escolar'},
+  un:[5200,6000,4200,1900,2300,1550,3800,1500,1800,2400,3600,5800],fijos:{alquiler:600,servicios:260,ayudante:1200},volatil:false,
+  ent:{altos:'Diciembre, enero y febrero por la campaña escolar, y julio por Fiestas Patrias',bajos:'Abril, junio y agosto',compras:'Noviembre y diciembre compro cuero para la campaña; en junio para julio',camp:'Campaña escolar, Fiestas Patrias, Navidad',fijos:'Alquiler 600, luz y agua 260 y mi ayudante 1200',otros:'No tengo otros préstamos'},
+  alt:{altos:['Solo diciembre','Todo el año es parejo'],bajos:['Marzo y abril','Ninguno en especial']}},
+ agro:{cliente:{nombres:'José Carranza Vílchez',doc:'DNI 1•••••87',edad:52,telefono:'9•• ••• 230'},
+  negocio:{nombre:'Parcela Carranza (3 ha)',actividad:'Cultivo de espárrago y maíz amarillo',ciiu:'0113',distrito:'Chao',provincia:'Virú',antiguedad_anios:14,regimen:'Informal',trabajadores:0},
+  solicitud:{tipo:'admision',producto:'Crédito agropecuario',monto:15000,plazo_meses:12,destino:'Fertilizantes y riego para la campaña'},
+  un:[900,800,700,4500,5200,1200,900,800,4000,4800,1000,900],fijos:{alquiler:0,servicios:180,ayudante:0},volatil:true,
+  ent:{altos:'Abril y mayo por la cosecha de espárrago, y setiembre y octubre por la segunda cosecha',bajos:'Enero, febrero, marzo, julio y diciembre',compras:'Enero y julio compro fertilizantes',camp:'Dos cosechas al año; depende del agua y del precio en chacra',fijos:'Agua de riego y luz 180',otros:'Tengo un préstamo con una cooperativa de 300 al mes'},
+  alt:{altos:['Solo mayo','Marzo y abril'],bajos:['Junio y julio','Todo el año igual']}},
+ ropa:{cliente:{nombres:'Rosa Alvarado Paz',doc:'DNI 7•••••09',edad:36,telefono:'9•• ••• 774'},
+  negocio:{nombre:'Novedades Rosita',actividad:'Venta minorista de ropa',ciiu:'4771',distrito:'Trujillo (mercado La Hermelinda)',provincia:'Trujillo',antiguedad_anios:4,regimen:'RUS',trabajadores:1},
+  solicitud:{tipo:'ampliacion',producto:'Capital de trabajo MYPE',monto:12000,plazo_meses:12,destino:'Mercadería para Día de la Madre y Navidad'},
+  un:[2300,1800,1900,2100,3600,2200,3900,2000,1900,2300,3000,5600],fijos:{alquiler:450,servicios:120,ayudante:900},volatil:false,
+  ent:{altos:'Diciembre por Navidad, mayo por el Día de la Madre y julio por gratificaciones',bajos:'Febrero, marzo y setiembre',compras:'Abril, junio y noviembre traigo mercadería de Gamarra',camp:'Día de la Madre, Fiestas Patrias, Navidad',fijos:'Puesto 450, luz 120 y una ayudante 900',otros:'No'},
+  alt:{altos:['Solo diciembre','Enero y febrero'],bajos:['Octubre y noviembre','Ninguno']}}
+};
+function history(c){const fx=c.fijos.alquiler+c.fijos.servicios+c.fijos.ayudante,mx=Math.max(...c.un);
+  return c.un.map((u,m)=>{const mg=.18+.12*u/mx,v=Math.round(u/mg/10)*10,comp=Math.round((v-u-fx)/10)*10;return{m,ventas:v,compras:comp,fijos:fx,un:v-comp-fx}})}
+
+/* ================= estado ================= */
+const STEPS=['Registro','Documentos y OCR','Validación','Entrevista','Proyección','Cronograma','Reporte y decisión'];
+let S,view='req';
+function fresh(){const k=$('#caso').value,c=CASES[k];
+  S={caso:k,step:0,max:0,id:null,form:JSON.parse(JSON.stringify({cliente:c.cliente,negocio:c.negocio,solicitud:c.solicitud})),
+    docs:null,movs:[],ocrDone:false,chat:[],qi:0,ent:{},alerts:[],proy:null,cfg:null,plan:null,stress:0,dec:{riesgos:null,comite:null},api:{},log:[]};}
+function api(step,method,ep,req,res){S.api[step]={method,ep,req,res};S.log.unshift(`${new Date().toLocaleTimeString('es-PE')}  ${method} ${ep}  → ${res&&res.status?res.status:'200'}`);renderCon();}
+
+/* ================= consola JSON ================= */
+function hl(o){return esc(JSON.stringify(o,null,2)).replace(/(&quot;[^&]*?&quot;)(\s*:)?|\b(-?\d+(?:\.\d+)?)\b|\b(true|false|null)\b/g,(m,s,c,n,b)=>s?(c?`<span class="k">${s}</span>${c}`:`<span class="s">${s}</span>`):n?`<span class="nu">${n}</span>`:`<span class="bo">${b}</span>`)}
+function expediente(){return{expediente_id:S.id,estado:['borrador','en_captura','validado','entrevistado','proyectado','optimizado','decidido'][Math.min(S.max,6)],caso:S.caso,
+  ...S.form,movimientos_validados:S.movs.filter(m=>!m.excluido).length,entrevista:S.ent,proyeccion:S.proy&&S.proy.out,cronograma:S.plan&&S.plan.out,decision:S.dec}}
+function curObj(){const a=S.api[S.step];if(view==='exp')return expediente();if(!a)return {info:'Este paso aún no llamó a la API. Completa la acción principal del paso.'};return view==='req'?a.req:a.res}
+function renderCon(){const a=S.api[S.step];$('#ep').innerHTML=view==='exp'?'<b>GET</b>/api/v1/expedientes/'+esc(S.id||'—'):a?`<b>${esc(a.method)}</b>${esc(a.ep)}`:'<span>Sin llamadas en este paso</span>';
+  $('#js').innerHTML=hl(curObj());$('#log').textContent=S.log.slice(0,8).join('\n');
+  document.querySelectorAll('#jt button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));}
+$('#jt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cp'){navigator.clipboard.writeText(JSON.stringify(curObj(),null,2)).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1200)}).catch(()=>{b.textContent='No se pudo copiar'});return}view=b.dataset.v;renderCon()});
+
+/* ================= navegación ================= */
+function renderSteps(){$('#steps').innerHTML=STEPS.map((t,i)=>`<button class="st ${i===S.step?'on':(i<S.max||S.api[i])?'done':''}" data-i="${i}" ${i>S.max?'disabled':''}><b>${i+1}</b>${t}</button>`).join('')}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(!b||b.disabled)return;go(+b.dataset.i)});
+function go(i,ns){S.step=i;S.max=Math.max(S.max,i);renderSteps();R[i]();renderCon();if(!ns)$('#main').scrollIntoView({block:'nearest'})}
+function nav(canNext,label){return `<div class="nav"><button class="b" data-back ${S.step?'':'disabled'}>← Anterior</button><button class="b p" data-next ${canNext?'':'disabled'}>${label||'Continuar →'}</button></div>`}
+$('#main').addEventListener('click',e=>{if(e.target.closest('[data-back]'))go(S.step-1);if(e.target.closest('[data-next]'))go(S.step+1)});
+
+const R=[];
+/* ================= 1 registro ================= */
+R[0]=()=>{const f=S.form;
+ const fld=(g,k,l,t='text')=>`<label class="f">${l}<input data-g="${g}" data-k="${k}" type="${t}" value="${esc(f[g][k])}"></label>`;
+ $('#main').innerHTML=`<h2>1 · Registro del expediente</h2><p class="lead">El asesor registra al cliente, su negocio y la solicitud. Los datos del caso son ficticios y vienen prellenados; puedes editarlos.</p>
+ <h3>Cliente</h3><div class="g2" style="margin:8px 0 16px">${fld('cliente','nombres','Nombres y apellidos')}${fld('cliente','doc','Documento (enmascarado)')}${fld('cliente','edad','Edad','number')}</div>
+ <h3>Negocio</h3><div class="g2" style="margin:8px 0 16px">${fld('negocio','nombre','Nombre comercial')}${fld('negocio','actividad','Actividad')}${fld('negocio','ciiu','CIIU')}${fld('negocio','distrito','Distrito')}${fld('negocio','antiguedad_anios','Antigüedad (años)','number')}${fld('negocio','regimen','Régimen')}</div>
+ <h3>Solicitud</h3><div class="g2" style="margin:8px 0 16px"><label class="f">Tipo de operación<select data-g="solicitud" data-k="tipo">${['admision','ampliacion','recuperacion'].map(o=>`<option ${o===f.solicitud.tipo?'selected':''}>${o}</option>`).join('')}</select></label>${fld('solicitud','producto','Producto')}${fld('solicitud','monto','Monto solicitado (S/)','number')}${fld('solicitud','plazo_meses','Plazo (meses)','number')}${fld('solicitud','destino','Destino del crédito')}</div>
+ <div class="row"><button class="b p" id="crear">${S.id?'Actualizar expediente':'Crear expediente'}</button>${S.id?`<span class="pill">Expediente ${esc(S.id)} creado</span>`:''}</div>${nav(!!S.id)}`;
+ $('#main').querySelectorAll('[data-g]').forEach(i=>i.oninput=()=>{const v=i.type==='number'?+i.value:i.value;f[i.dataset.g][i.dataset.k]=v});
+ $('#crear').onclick=()=>{const isNew=!S.id;S.id=S.id||'EXP-2027-'+String(Math.floor(Math.random()*9000)+1000);
+  api(0,isNew?'POST':'PUT','/api/v1/expedientes'+(isNew?'':'/'+S.id),{cliente:f.cliente,negocio:f.negocio,solicitud:f.solicitud,asesor_id:'ASE-0457',agencia:'Trujillo Centro'},
+   {status:isNew?201:200,expediente_id:S.id,estado:'en_captura',creado:new Date().toISOString().slice(0,19),siguientes_pasos:['POST /documentos','POST /entrevista']});R[0]();};};
+
+/* ================= 2 documentos + OCR ================= */
+function buildDocs(){const c=CASES[S.caso],h=history(c);const docs=[];
+ for(let q=0;q<4;q++){const ms=[q*3,q*3+1,q*3+2];docs.push({id:`DOC-${q+1}`,tipo:'libreta_ventas',titulo:`Libreta ${MN[ms[0]]}–${MN[ms[2]]} 2026`,ms,lines:ms.flatMap(m=>[`${MN[m]}: vendí ${S2(h[m].ventas)}`,`${MN[m]}: compras ${S2(h[m].compras)}`])})}
+ docs.push({id:'DOC-5',tipo:'recibos_gastos_fijos',titulo:'Recibos de gastos fijos 2026',ms:[...Array(12).keys()],lines:Object.entries(c.fijos).filter(e=>e[1]).map(([k,v])=>`${k}: S/ ${v} mensual`)});
+ return docs;}
+function ocrMovs(doc){const c=CASES[S.caso],h=history(c),out=[];let n=0;
+ const mk=(m,tipo,concepto,monto,conf,extra)=>Object.assign({mov_id:`${doc.id}-${String(++n).padStart(2,'0')}`,documento_id:doc.id,fecha:`2026-${String(m+1).padStart(2,'0')}-28`,tipo,concepto,monto,confianza:conf,origen:'ocr'},extra||{});
+ if(doc.tipo==='libreta_ventas')doc.ms.forEach(m=>{
+   let v=h[m].ventas,cf=.93+((m*7)%5)/100,ex;
+   if(m===1){ex={monto_sugerido:v,alerta:'atipico',motivo:'Monto 10 veces mayor que la mediana de ventas: posible cero de más'};v=v*10;cf=.81}
+   out.push(mk(m,'venta','Ventas del mes (libreta)',v,cf,ex));
+   let cp=h[m].compras,cc=.9+((m*3)%6)/100,ex2;
+   if(m===6){const bad=cp+4000;ex2={monto_sugerido:cp,alerta:'baja_confianza',motivo:'Trazo ambiguo: el primer dígito puede ser 4 o 9'};cp=bad;cc=.58}
+   out.push(mk(m,'compra','Compra de mercadería/insumos',cp,cc,ex2));});
+ else{for(let m=0;m<12;m++){Object.entries(c.fijos).filter(e=>e[1]).forEach(([k,v])=>out.push(mk(m,'gasto_fijo',k,v,.97)))}
+   out.push(mk(11,'gasto_fijo','servicios',c.fijos.servicios||180,.88,{fecha:'2025-12-28',alerta:'fecha_fuera_de_rango',motivo:'Recibo de diciembre 2025: fuera del periodo evaluado (2026)',accion_sugerida:'excluir'}));}
+ return out;}
+R[1]=()=>{if(!S.docs)S.docs=buildDocs();
+ const card=d=>`<div class="doc ${d.tipo==='recibos_gastos_fijos'?'rec':''}"><span class="stt" style="font:12px Inter,sans-serif">${d.st==='ok'?'<span class="pill">Procesado</span>':d.st==='run'?'<span class="pill g">Leyendo…</span>':'<span class="pill g">Pendiente</span>'}</span><h4>${esc(d.titulo)}</h4>${d.lines.map(l=>`<div>${esc(l)}</div>`).join('')}${d.st?`<div class="prog"><i style="width:${d.st==='ok'?100:60}%"></i></div>`:''}</div>`;
+ const n=S.movs.length,fl=S.movs.filter(m=>m.alerta).length;
+ $('#main').innerHTML=`<h2>2 · Documentos y OCR</h2><p class="lead">Fotos de libretas y recibos tomadas en la visita. La pasarela de IA enmascara datos personales, el modelo de visión extrae fecha, monto y tipo, y cada movimiento sale con un nivel de confianza.</p>
+ <div class="docs">${S.docs.map(card).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="b p" id="ocr" ${S.ocrDone?'disabled':''}>Procesar OCR de ${S.docs.length} documentos</button>${S.ocrDone?`<span class="pill">${n} movimientos extraídos</span><span class="pill w">${fl} requieren revisión</span>`:''}</div>
+ ${S.ocrDone?`<div class="tw" style="margin-top:14px;max-height:300px"><table><thead><tr><th>Movimiento</th><th>Fecha</th><th>Tipo</th><th class="n">Monto</th><th class="n">Confianza</th><th>Alerta</th></tr></thead><tbody>${S.movs.map(m=>`<tr class="${m.alerta?'flag':''}"><td>${esc(m.mov_id)}</td><td>${esc(m.fecha)}</td><td>${esc(m.tipo)}</td><td class="n">${S2(m.monto)}</td><td class="n">${Math.round(m.confianza*100)}%</td><td>${m.alerta?`<span class="pill w">${esc(m.alerta)}</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${nav(S.ocrDone)}`;
+ const b=$('#ocr');if(b)b.onclick=async()=>{b.disabled=true;S.movs=[];
+  for(const d of S.docs){d.st='run';R[1]();await sleep(450);const ms=ocrMovs(d);S.movs.push(...ms);d.st='ok';
+   api(1,'POST',`/api/v1/expedientes/${S.id}/documentos`,{documento_id:d.id,tipo:d.tipo,archivo:`${d.id.toLowerCase()}.jpg`,mime:'image/jpeg',bytes:1480000+ms.length*913,pasarela_ia:{enmascarar_pii:true,modelo:'vision-llm',prompt_version:'ocr-libreta-v3'}},
+     {status:201,documento_id:d.id,estado:'extraido',latencia_ms:1800+ms.length*40,movimientos:ms,resumen:{total:ms.length,requieren_revision:ms.filter(m=>m.alerta).length},esquema_validado:true});}
+  S.ocrDone=true;R[1]();};};
+
+/* ================= 3 validación ================= */
+R[2]=()=>{const pend=S.movs.filter(m=>m.alerta&&!m.resuelto);
+ const fl=S.movs.filter(m=>m.alerta);
+ $('#main').innerHTML=`<h2>3 · Validación humana</h2><p class="lead">Regla de control: la IA no decide qué cifra es correcta. El asesor revisa cada movimiento marcado y lo confirma, lo corrige o lo excluye. Solo los movimientos validados alimentan la proyección.</p>
+ ${pend.length?`<div class="alert"><b>${pend.length} movimiento(s) pendientes de revisión.</b> No se puede proyectar hasta resolverlos.</div>`:`<div class="okb"><b>Datos validados.</b> ${S.movs.filter(m=>!m.excluido).length} movimientos listos para consolidar.</div>`}
+ <div style="display:grid;gap:12px">${fl.map(m=>`<div class="box"><div class="row" style="justify-content:space-between"><b>${esc(m.mov_id)} · ${esc(m.concepto)}</b><span class="pill w">${esc(m.alerta)}</span></div>
+  <p class="note" style="margin:6px 0 10px">${esc(m.motivo)} · confianza ${Math.round(m.confianza*100)}% · fecha ${esc(m.fecha)}</p>
+  <div class="row"><label class="f" style="width:170px">Monto (S/)<input type="number" data-ed="${esc(m.mov_id)}" value="${m.monto}"></label>
+  ${m.monto_sugerido!=null?`<button class="b s" data-act="sug" data-id="${esc(m.mov_id)}">Usar sugerido: ${S2(m.monto_sugerido)}</button>`:''}
+  <button class="b s" data-act="ok" data-id="${esc(m.mov_id)}">Confirmar monto</button>
+  <button class="b s" data-act="exc" data-id="${esc(m.mov_id)}">Excluir</button>
+  ${m.resuelto?`<span class="pill">${m.excluido?'Excluido':'Validado'} por asesor</span>`:''}</div></div>`).join('')}</div>
+ <p class="note" style="margin-top:12px">Los demás ${S.movs.length-fl.length} movimientos superaron 85% de confianza y las reglas de calidad; quedan validados automáticamente con trazabilidad al documento.</p>
+ ${nav(!pend.length)}`;
+ $('#main').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const m=S.movs.find(x=>x.mov_id===b.dataset.id);const inp=$(`[data-ed="${m.mov_id}"]`);const antes=m.monto;
+  if(b.dataset.act==='sug'){m.monto=m.monto_sugerido;m.excluido=false}
+  if(b.dataset.act==='ok'){m.monto=+inp.value||0;m.excluido=false}
+  if(b.dataset.act==='exc'){m.excluido=true}
+  m.resuelto=true;m.validado_por='ASE-0457';S.proy=null;S.alerts=S.qi>=Q.length?checks():S.alerts;
+  api(2,'PATCH',`/api/v1/movimientos/${m.mov_id}`,{accion:{sug:'aplicar_sugerencia',ok:'confirmar',exc:'excluir'}[b.dataset.act],monto:m.monto,motivo:m.motivo,usuario:'ASE-0457'},
+   {status:200,mov_id:m.mov_id,monto_anterior:antes,monto_final:m.excluido?null:m.monto,estado:m.excluido?'excluido':'validado',auditoria:{evento:'correccion_asesor',ts:new Date().toISOString().slice(0,19)},pendientes_expediente:S.movs.filter(x=>x.alerta&&!x.resuelto).length});R[2]();});};
+
+/* ================= 4 entrevista ================= */
+const Q=[{k:'meses_altos',q:'¿En qué meses vende más?',a:'altos'},{k:'meses_bajos',q:'¿Y en qué meses vende menos?',a:'bajos'},{k:'meses_compra_fuerte',q:'¿En qué meses compra más mercadería o insumos?',a:'compras'},{k:'campanas',q:'¿Qué campañas, ferias o temporadas influyen en su negocio?',a:'camp'},{k:'gastos_fijos',q:'¿Qué gastos fijos tiene al mes y de cuánto son?',a:'fijos'},{k:'otras_deudas',q:'¿Tiene otros préstamos u otros ingresos?',a:'otros'}];
+function months(t){const s=t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(/todo el ano|parejo|igual|ninguno/.test(s))return[];return MNL.map((m,i)=>s.includes(m.replace('setiembre','set'))||(i===8&&s.includes('septiembre'))?i+1:0).filter(Boolean)}
+function extract(k,t){const s=t.toLowerCase();
+ if(k.startsWith('meses'))return months(t);
+ if(k==='campanas')return t.split(/,|;| y /).map(x=>x.trim()).filter(x=>x.length>2);
+ if(k==='gastos_fijos'){const nums=(t.match(/\d[\d.,]*/g)||[]).map(x=>+x.replace(/[.,]/g,''));return{items:nums,total_mensual:nums.reduce((a,b)=>a+b,0)}}
+ if(k==='otras_deudas'){const nums=(t.match(/\d[\d.,]*/g)||[]).map(x=>+x.replace(/[.,]/g,''));const no=/^no\b|no tengo/.test(s.trim());return{tiene:!no,cuota_mensual:no?0:(nums[0]||null),detalle:t}}}
+function topMonths(){const mon=consol();const idx=mon.map((x,i)=>[x.un,i]).sort((a,b)=>b[0]-a[0]);return idx.slice(0,5).map(x=>x[1]+1)}
+function checks(){const al=[];const top=topMonths();const mon=consol();const low=mon.map((x,i)=>[x.un,i]).sort((a,b)=>a[0]-b[0]).slice(0,6).map(x=>x[1]+1);
+ (S.ent.meses_altos||[]).forEach(m=>{if(!top.includes(m))al.push({tipo:'discrepancia',mes:m,detalle:`Declara ${MNL[m-1]} como mes alto, pero los documentos no lo ubican entre los 5 meses de mayor utilidad`})});
+ (S.ent.meses_bajos||[]).forEach(m=>{if(!low.includes(m))al.push({tipo:'discrepancia',mes:m,detalle:`Declara ${MNL[m-1]} como mes bajo, pero los documentos no lo ubican entre los 6 de menor utilidad`})});
+ if(S.ent.gastos_fijos){const doc=mon[0].fijos,dec=S.ent.gastos_fijos.total_mensual;if(doc&&Math.abs(dec-doc)/doc>.15)al.push({tipo:'discrepancia',mes:null,detalle:`Gastos fijos declarados S/ ${S2(dec)} vs. S/ ${S2(doc)} en recibos`})}
+ if(S.ent.otras_deudas&&S.ent.otras_deudas.tiene)al.push({tipo:'endeudamiento',mes:null,detalle:`Declara otra deuda con cuota de S/ ${S2(S.ent.otras_deudas.cuota_mensual||0)}: se descuenta de la capacidad`});
+ return al;}
+R[3]=()=>{const c=CASES[S.caso];if(!S.chat.length)S.chat.push({r:'a',t:`Hola, soy el asistente de Planify. Le haré ${Q.length} preguntas cortas sobre cómo se mueve su negocio durante el año. ${Q[0].q}`});
+ const q=Q[S.qi];const done=S.qi>=Q.length;
+ const opts=q?[c.ent[q.a],...((c.alt||{})[q.a]||[])]:[];
+ $('#main').innerHTML=`<h2>4 · Entrevista inteligente</h2><p class="lead">El agente pregunta lo que el negocio sabe y no anota, convierte cada respuesta en datos estructurados y los contrasta con los documentos validados. Elige una respuesta sugerida o escribe la tuya: el parser reconoce meses y montos.</p>
+ <div class="box"><div class="chat" id="chat">${S.chat.map(m=>`<div class="msg ${m.r}">${esc(m.t)}</div>`).join('')}</div>
+ ${done?'':`<div class="chips">${opts.map((o,i)=>`<button class="chip" data-o="${i}">${esc(o)}</button>`).join('')}</div><form id="ff" class="row"><input id="ans" placeholder="Respuesta del cliente…" aria-label="Respuesta del cliente" style="flex:1"><button class="b p">Enviar</button></form>`}</div>
+ ${done?(S.alerts.length?`<div class="alert"><b>${S.alerts.length} punto(s) para revisar con el cliente:</b><ul style="margin:6px 0 0;padding-left:18px">${S.alerts.map(a=>`<li>${esc(a.detalle)}</li>`).join('')}</ul><p class="note" style="margin:6px 0 0">Los meses en discrepancia bajan a confianza media en la proyección.</p></div>`:'<div class="okb"><b>Entrevista consistente con los documentos.</b></div>'):''}
+ ${nav(done)}`;
+ const ch=$('#chat');ch.scrollTop=ch.scrollHeight;
+ if(done)return;
+ $('#main').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{$('#ans').value=opts[+b.dataset.o];$('#ans').focus()});
+ $('#ff').onsubmit=e=>{e.preventDefault();const t=$('#ans').value.trim();if(!t)return;const val=extract(q.k,t);S.ent[q.k]=val;
+  S.chat.push({r:'u',t},{r:'x',t:`→ ${q.k}: ${JSON.stringify(val)}`});S.qi++;
+  if(S.qi<Q.length)S.chat.push({r:'a',t:Q[S.qi].q});else{S.alerts=checks();S.chat.push({r:'a',t:`Gracias. Registré su calendario de temporadas${S.alerts.length?` y encontré ${S.alerts.length} punto(s) a confirmar con el asesor`:''}.`})}
+  api(3,'POST',`/api/v1/expedientes/${S.id}/entrevista`,{turno:S.qi,pregunta_id:q.k,pregunta:q.q,respuesta_texto:t,pasarela_ia:{enmascarar_pii:true,prompt_version:'entrevista-v2',salida:'json_schema'}},
+   {status:200,turno:S.qi,dato_extraido:{[q.k]:val},siguiente_pregunta:Q[S.qi]?Q[S.qi].q:null,completa:S.qi>=Q.length,alertas:S.qi>=Q.length?S.alerts:[]});R[3]();};};
+
+/* ================= 5 proyección ================= */
+function consol(){const mon=MN.map((_,m)=>({mes:`2026-${String(m+1).padStart(2,'0')}`,ventas:0,compras:0,fijos:0}));
+ S.movs.filter(m=>!m.excluido&&m.fecha.startsWith('2026')).forEach(x=>{const i=+x.fecha.slice(5,7)-1;if(x.tipo==='venta')mon[i].ventas+=x.monto;else if(x.tipo==='compra')mon[i].compras+=x.monto;else mon[i].fijos+=x.monto});
+ mon.forEach(x=>x.un=x.ventas-x.compras-x.fijos);return mon;}
+function project(){const mon=consol(),c=CASES[S.caso];const mean=mon.reduce((a,x)=>a+x.un,0)/12;
+ const ci=mon.map(x=>x.un/mean);const sec=ci.map((v,i)=>(ci[(i+11)%12]+2*v+ci[(i+1)%12])/4);const w=.75;
+ const deuda=S.ent.otras_deudas&&S.ent.otras_deudas.tiene?(S.ent.otras_deudas.cuota_mensual||0):0;
+ const disc=new Set(S.alerts.filter(a=>a.mes).map(a=>a.mes));
+ const n=+S.form.solicitud.plazo_meses||12;const per=[];
+ for(let t=1;t<=n;t++){const m=t%12;const idx=w*ci[m]+(1-w)*sec[m];const un=Math.round(mean*idx);const v=Math.round(un/(mon[m].un/mon[m].ventas||.25));
+  const conf=disc.has(m+1)?'media':c.volatil&&idx>1.3?'media':'alta';per.push({periodo:t,mes:`${2027+Math.floor(t/12)}-${String(m+1).padStart(2,'0')}`,mes_cal:m,ingresos:v,costos:v-un,utilidad_neta:un,otras_deudas:deuda,capacidad_base:un-deuda,indice_estacional:r2(idx),confianza:conf})}
+ const med=[...per].map(p=>p.capacidad_base).sort((a,b)=>a-b)[Math.floor(per.length/2)];
+ per.forEach(p=>p.fase=p.capacidad_base>=1.25*med?'cima':p.capacidad_base<=.8*med?'valle':'transicion');
+ return{mon,mean,ci,sec,per,w,med};}
+function ensureProy(){if(S.proy)return;const P=project();S.proy={P,out:{metodo:'indice_estacional_cliente_75%_+_perfil_sectorial_25%',utilidad_promedio_historica:Math.round(P.mean),periodos:P.per.map(({mes_cal,...r})=>r)}};
+  api(4,'POST',`/api/v1/expedientes/${S.id}/proyeccion`,{historico_mensual:P.mon,entrevista:S.ent,perfil_sectorial:{actividad:S.form.negocio.actividad,ciiu:S.form.negocio.ciiu,distrito:S.form.negocio.distrito,indices:P.sec.map(r2),fuente:'sintetica'},plazo_meses:S.form.solicitud.plazo_meses,desembolso:'2027-01-15'},
+   {status:200,...S.proy.out,resumen:{cimas:P.per.filter(p=>p.fase==='cima').length,valles:P.per.filter(p=>p.fase==='valle').length,transiciones:P.per.filter(p=>p.fase==='transicion').length,confianza_media:P.per.filter(p=>p.confianza!=='alta').length}})}
+R[4]=()=>{ensureProy();const P=S.proy.P;
+ $('#main').innerHTML=`<h2>5 · Proyección y ciclo del negocio</h2><p class="lead">Se consolida la serie mensual validada y se combina con el perfil del sector (75% / 25%) para proyectar la utilidad neta de cada periodo del plazo. Cada periodo se clasifica como cima, valle o transición frente a la mediana.</p>
+ <div class="kpis"><div class="kpi"><b>${Sol(P.mean)}</b><span>Utilidad neta promedio 2026</span></div><div class="kpi"><b>${P.per.filter(p=>p.fase==='cima').length} / ${P.per.filter(p=>p.fase==='valle').length}</b><span>Cimas / valles en el plazo</span></div><div class="kpi"><b>${Sol(Math.min(...P.per.map(p=>p.capacidad_base)))}–${S2(Math.max(...P.per.map(p=>p.capacidad_base)))}</b><span>Rango de utilidad proyectada</span></div><div class="kpi"><b>${P.per.filter(p=>p.confianza!=='alta').length}</b><span>Periodos con confianza media</span></div></div>
+ <div class="leg"><span><i style="background:var(--co)"></i>Cima</span><span><i style="background:color-mix(in srgb,var(--co) 35%,transparent)"></i>Transición</span><span><i style="background:var(--or)"></i>Valle</span><span><i style="background:var(--line)"></i>Histórico 2026 (mismo mes)</span></div>
+ <div class="fig"><svg id="cP" role="img" aria-label="Utilidad neta proyectada por periodo con su fase"></svg></div>
+ <div class="tw"><table><thead><tr><th>Periodo</th><th>Mes</th><th class="n">Ingresos</th><th class="n">Costos</th><th class="n">Utilidad neta</th><th class="n">Otras deudas</th><th>Fase</th><th>Confianza</th></tr></thead><tbody>
+ ${P.per.map(p=>`<tr><td>${p.periodo}</td><td>${MN[p.mes_cal]} ${p.mes.slice(2,4)}</td><td class="n">${S2(p.ingresos)}</td><td class="n">${S2(p.costos)}</td><td class="n">${S2(p.utilidad_neta)}</td><td class="n">${S2(p.otras_deudas)}</td><td><span class="pill ${p.fase==='valle'?'w':p.fase==='transicion'?'g':''}">${p.fase}</span></td><td>${p.confianza}</td></tr>`).join('')}</tbody></table></div>
+ ${nav(true)}`;drawP();};
+function drawP(){const s=$('#cP');if(!s||!S.proy)return;const P=S.proy.P,W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=P.per.length,pl=44,pb=24,pt=8;
+ const mx=Math.max(...P.per.map(p=>p.capacidad_base),...P.mon.map(x=>x.un))*1.1,X=t=>pl+(t+.5)*(W-pl-6)/n,bw=(W-pl-6)/n,Y=v=>pt+(H-pt-pb)*(1-v/mx);
+ const col={cima:'var(--co)',transicion:'color-mix(in srgb,var(--co) 35%,transparent)',valle:'var(--or)'};
+ s.innerHTML=[0,.25,.5,.75,1].map(f=>`<line x1="${pl}" x2="${W}" y1="${Y(mx*f/1.1)}" y2="${Y(mx*f/1.1)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(mx*f/1.1)+4}" font-size="11" text-anchor="end" fill="var(--mut)">${S2(mx*f/1.1/1000)}k</text>`).join('')+
+  P.per.map((p,t)=>`<rect x="${X(t)-bw*.36}" y="${Y(P.mon[p.mes_cal].un)}" width="${bw*.18}" height="${Y(0)-Y(P.mon[p.mes_cal].un)}" fill="var(--line)"/><rect x="${X(t)-bw*.16}" y="${Y(p.capacidad_base)}" width="${bw*.48}" height="${Y(0)-Y(p.capacidad_base)}" rx="3" fill="${col[p.fase]}"/>${W>520||t%2===0?`<text x="${X(t)}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mut)">${MN[p.mes_cal]}</text>`:''}`).join('');}
+
+/* ================= 6 cronograma ================= */
+function engine(o){const d0=Date.UTC(2027,0,15),dates=[],days=[],n=o.plazo;for(let t=1;t<=n;t++)dates.push(Date.UTC(2027,t,15));dates.forEach((d,t)=>days.push(Math.round((d-(t?dates[t-1]:d0))/864e5)));
+ const per=S.proy.P.per;const cap=dates.map((d,t)=>Math.max(0,(per[t]?per[t].capacidad_base:0))*o.factor);
+ const run=fn=>{let s=o.monto;const r=[];for(let t=0;t<n;t++){const i=s*(Math.pow(1+o.tea,days[t]/360)-1),g=s*o.seguro;let k=fn(t,i,g);k=t<n-1?Math.min(Math.max(k,0),s):s;r.push({t,i,g,k,c:i+g+k,s0:s});s-=k}return r};
+ let lo=0,hi=o.monto*2,cf=0;for(let it=0;it<80;it++){cf=(lo+hi)/2;const r=run((t,i,g)=>cf-i-g),L=r[n-1];L.k>cf-L.i-L.g?lo=cf:hi=cf}
+ const fix=run((t,i,g)=>cf-i-g);const ad=a=>run((t,i,g)=>a*(cap[t]-i-g));const res=a=>{const r=ad(a),L=r[n-1];return L.k-Math.max(0,a*(cap[n-1]-L.i-L.g))};
+ let a=1,feas=res(1)<=1e-6;if(feas){lo=0;hi=1;for(let it=0;it<70;it++){a=(lo+hi)/2;res(a)>0?lo=a:hi=a}a=hi}
+ const adp=ad(a);const causes=[];adp.forEach((r,t)=>{if(r.c>cap[t]+.5)causes.push(t===n-1&&!feas?{restriccion:'cancelacion_en_plazo',periodo:t+1,detalle:`La capacidad acumulada no alcanza: quedarían S/ ${S2(r.k)} por pagar en el último mes`}:{restriccion:'capacidad_periodo',periodo:t+1,detalle:`En ${MN[new Date(dates[t]).getUTCMonth()]} la capacidad (S/ ${S2(cap[t])}) no cubre intereses y seguro (S/ ${S2(r.i+r.g)})`})});
+ const tcea=r=>{let lo=0,hi=5;for(let it=0;it<80;it++){const x=(lo+hi)/2;let pv=0;let acc=0;r.forEach((q,t)=>{acc+=days[t];pv+=q.c/Math.pow(1+x,acc/360)});pv>o.monto?lo=x:hi=x}return lo};
+ return{dates,days,cap,fix,adp,cf,feas:causes.length===0,causes,alpha:a,tf:tcea(fix),ta:tcea(adp)};}
+function maxMonto(o){let lo=0,hi=o.monto;if(engine(o).feas)return o.monto;for(let it=0;it<25;it++){const m=(lo+hi)/2;engine({...o,monto:m}).feas?lo=m:hi=m}return Math.floor(lo/100)*100}
+R[5]=()=>{const sol=S.form.solicitud;S.cfg=S.cfg||{monto:+sol.monto,plazo:+sol.plazo_meses,tea:.30,factor:.85,seguro:.0008};const o=S.cfg;
+ ensureProy();if(S.proy.P.per.length!==o.plazo){S.form.solicitud.plazo_meses=o.plazo;S.proy=null;ensureProy()}
+ const E=engine(o);S.E=E;const st=S.stress;
+ const over=(r,s)=>r.filter((q,t)=>q.c>E.cap[t]*(1-s)+.5).length;
+ const sum=(r,k)=>r.reduce((a,b)=>a+b[k],0);
+ const rows=E.adp.map((r,t)=>({n:t+1,fecha:new Date(E.dates[t]).toISOString().slice(0,10),dias:E.days[t],utilidad_proyectada:S.proy.P.per[t].capacidad_base,capacidad:r2(E.cap[t]),cuota:r2(r.c),seguro:r2(r.g),interes:r2(r.i),capital:r2(r.k),saldo_final:r2(r.s0-r.k),cuota_fija:r2(E.fix[t].c),fase:S.proy.P.per[t].fase}));
+ S.plan={E,out:{parametros:{monto:o.monto,plazo_meses:o.plazo,tea:o.tea,factor_capacidad:o.factor,seguro_desgravamen_mensual:o.seguro,desembolso:'2027-01-15',orden_aplicacion:['seguro','interes','capital']},viable:E.feas,
+  restricciones_incumplidas:E.causes,uso_holgura:r2(E.alpha),cronograma_adaptado:rows,comparacion:{cuota_fija:r2(E.cf),meses_sobre_capacidad:{fija:over(E.fix,0),adaptada:over(E.adp,0)},max_cuota_sobre_utilidad:{fija:r2(Math.max(...E.fix.map((q,t)=>q.c/Math.max(1,S.proy.P.per[t].capacidad_base)))),adaptada:r2(Math.max(...E.adp.map((q,t)=>q.c/Math.max(1,S.proy.P.per[t].capacidad_base))))},
+   intereses:{fija:r2(sum(E.fix,'i')),adaptada:r2(sum(E.adp,'i'))},seguros:{fija:r2(sum(E.fix,'g')),adaptada:r2(sum(E.adp,'g'))},tcea:{fija:r2(E.tf*100),adaptada:r2(E.ta*100)}},
+  stress_test:[0,.1,.2,.3].map(s=>({caida_utilidad:s,meses_sobre_capacidad_fija:over(E.fix,s),meses_sobre_capacidad_adaptada:over(E.adp,s)}))}};
+ const mm=E.feas?null:maxMonto(o);
+ api(5,'POST',`/api/v1/expedientes/${S.id}/cronograma`,{proyeccion_id:`PRY-${S.id}`,parametros:S.plan.out.parametros,optimizador:{solver:'programacion_lineal',objetivo:'concentrar_capital_en_cimas',restricciones:['cuota_t <= factor * utilidad_t','sum(capital) = monto','cuota_t >= interes_t + seguro_t']},escenarios_stress:[.1,.2,.3]},{status:200,...S.plan.out,...(mm!=null?{sugerencias:[{accion:'reducir_monto',monto_maximo_viable:mm}]}:{})});
+ const C=S.plan.out.comparacion;
+ $('#main').innerHTML=`<h2>6 · Motor financiero y optimizador</h2><p class="lead">TEA constante con interés por días, seguro sobre saldo y aplicación seguros → intereses → capital. El optimizador reparte el capital según la holgura de cada mes: más en cimas, lo mínimo en valles, y nunca supera <b>factor × utilidad neta</b>.</p>
+ <div class="g2"><label class="f">Monto (S/)<input type="number" id="pm" value="${o.monto}" step="500" min="500"></label><label class="f">Plazo (meses)<select id="pp">${[6,9,12,18,24].map(v=>`<option ${v===o.plazo?'selected':''}>${v}</option>`).join('')}</select></label><label class="f">TEA (%) ilustrativa<input type="number" id="pt" value="${r2(o.tea*100)}" step="0.5"></label><label class="f">Factor de capacidad ilustrativo<input type="number" id="pf" value="${o.factor}" step="0.05" min="0.1" max="1"></label></div>
+ ${E.feas?`<div class="okb"><b>Plan adaptado viable.</b> Ninguna cuota supera ${o.factor} × utilidad. ${C.meses_sobre_capacidad.fija?`La cuota fija de ${Sol(E.cf)} supera la capacidad en ${C.meses_sobre_capacidad.fija} de ${o.plazo} meses.`:`La cuota fija de ${Sol(E.cf)} también cabe; el plan adaptado deja más margen en valles.`} Usa ${Math.round(E.alpha*100)}% de la holgura mensual${E.alpha>.9?' <b>· margen mínimo: sensible a cualquier caída de ventas</b>':''}.</div>`
+  :`<div class="alert"><b>Alerta de inviabilidad.</b> ${E.causes.map(c=>esc(c.detalle)).join('. ')}.<div class="row" style="margin-top:8px"><span>Monto máximo viable a ${o.plazo} meses: <b>${Sol(mm)}</b></span><button class="b s" id="amm">Aplicar ${Sol(mm)}</button></div></div>`}
+ <div class="kpis"><div class="kpi"><b>${Sol(E.cf)}</b><span>Cuota fija</span></div><div class="kpi"><b>${Sol(Math.min(...E.adp.map(r=>r.c)))}–${S2(Math.max(...E.adp.map(r=>r.c)))}</b><span>Rango cuota adaptada</span></div><div class="kpi"><b>${Math.round(C.max_cuota_sobre_utilidad.fija*100)}% / ${Math.round(C.max_cuota_sobre_utilidad.adaptada*100)}%</b><span>Máx. cuota ÷ utilidad (fija / adapt.)</span></div><div class="kpi"><b>${C.tcea.fija}% / ${C.tcea.adaptada}%</b><span>TCEA (fija / adapt.)</span></div><div class="kpi"><b>${Sol(C.intereses.fija)} / ${S2(C.intereses.adaptada)}</b><span>Intereses (fija / adapt.)</span></div></div>
+ <p style="margin:6px 0 0"><label for="ps">Stress test: caída de utilidad <b>${Math.round(st*100)}%</b></label> → meses sobre capacidad: fija <b>${over(E.fix,st)}</b> · adaptada <b>${over(E.adp,st)}</b></p><input type="range" id="ps" min="0" max="0.5" step="0.05" value="${st}" style="accent-color:var(--co);min-height:32px">
+ <div class="leg"><span><i style="background:color-mix(in srgb,var(--co) 22%,transparent)"></i>Capacidad</span><span><i style="background:var(--mut)"></i>Cuota fija</span><span><i style="background:var(--co)"></i>Cuota adaptada</span><span><i style="background:var(--or);border-radius:50%"></i>Sobre capacidad</span></div>
+ <div class="fig"><svg id="cC" role="img" aria-label="Capacidad frente a cuota fija y adaptada"></svg></div>
+ <div class="tw"><table><thead><tr><th>N°</th><th>Fecha</th><th class="n">Días</th><th class="n">Capacidad</th><th class="n">Cuota fija</th><th class="n">Cuota adapt.</th><th class="n">Seguro</th><th class="n">Interés</th><th class="n">Capital</th><th class="n">Saldo</th><th>Fase</th></tr></thead><tbody>
+ ${rows.map((r,t)=>`<tr><td>${r.n}</td><td>${r.fecha.split('-').reverse().join('/')}</td><td class="n">${r.dias}</td><td class="n">${S2(r.capacidad*(1-st))}</td><td class="n ${E.fix[t].c>E.cap[t]*(1-st)+.5?'bad':''}">${S2(r.cuota_fija)}</td><td class="n ${r.cuota>E.cap[t]*(1-st)+.5?'bad':''}">${S2(r.cuota)}</td><td class="n">${S2(r.seguro)}</td><td class="n">${S2(r.interes)}</td><td class="n">${S2(r.capital)}</td><td class="n">${S2(r.saldo_final)}</td><td>${r.fase}</td></tr>`).join('')}</tbody></table></div>
+ ${nav(true,E.feas?'Generar reporte →':'Reportar como inviable →')}`;
+ const upd=()=>{o.monto=Math.max(500,+$('#pm').value||0);o.plazo=+$('#pp').value;o.tea=(+$('#pt').value||0)/100;o.factor=Math.min(1,Math.max(.1,+$('#pf').value||.85));R[5]()};
+ ['#pm','#pt','#pf'].forEach(s=>$(s).onchange=upd);$('#pp').onchange=()=>{o.plazo=+$('#pp').value;R[5]()};
+ $('#ps').oninput=e=>{S.stress=+e.target.value;R[5]()};const am=$('#amm');if(am)am.onclick=()=>{o.monto=mm;R[5]()};drawC();};
+function drawC(){const s=$('#cC');if(!s||!S.E)return;const E=S.E,W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=E.cap.length,pl=44,pb=24,pt=8,st=S.stress;
+ const cs=E.cap.map(c=>c*(1-st));const mx=Math.max(...cs,...E.fix.map(r=>r.c),...E.adp.map(r=>r.c))*1.08,X=t=>pl+(t+.5)*(W-pl-6)/n,bw=(W-pl-6)/n*.6,Y=v=>pt+(H-pt-pb)*(1-v/mx);
+ const ln=(r,a)=>`<polyline fill="none" ${a} points="${r.map((q,t)=>X(t)+','+Y(q.c)).join(' ')}"/>`;const dots=r=>r.map((q,t)=>q.c>cs[t]+.5?`<circle cx="${X(t)}" cy="${Y(q.c)}" r="5" fill="var(--or)"/>`:'').join('');
+ s.innerHTML=[0,.25,.5,.75,1].map(f=>`<line x1="${pl}" x2="${W}" y1="${Y(mx*f/1.08)}" y2="${Y(mx*f/1.08)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(mx*f/1.08)+4}" font-size="11" text-anchor="end" fill="var(--mut)">${(mx*f/1.08/1000).toFixed(1)}k</text>`).join('')+
+  cs.map((c,t)=>`<rect x="${X(t)-bw/2}" y="${Y(c)}" width="${bw}" height="${Y(0)-Y(c)}" rx="3" fill="color-mix(in srgb,var(--co) 22%,transparent)"/>${W>520||t%2===0?`<text x="${X(t)}" y="${H-6}" font-size="11" text-anchor="middle" fill="var(--mut)">${MN[new Date(E.dates[t]).getUTCMonth()]}</text>`:''}`).join('')+
+  ln(E.fix,'stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 4"')+ln(E.adp,'stroke="var(--co)" stroke-width="2.6"')+dots(E.fix)+dots(E.adp);}
+
+/* ================= 7 reporte ================= */
+function narrative(){const P=S.proy.P,C=S.plan.out.comparacion,o=S.cfg,f=S.form,E=S.plan.E;const cim=P.per.filter(p=>p.fase==='cima').map(p=>MN[p.mes_cal]),val=P.per.filter(p=>p.fase==='valle').map(p=>MN[p.mes_cal]);
+ return `${f.negocio.nombre} (${f.negocio.actividad.toLowerCase()}, ${f.negocio.distrito}) genera una utilidad neta promedio de ${Sol(P.mean)} al mes, con cimas en ${cim.join(', ')||'—'} y valles en ${val.join(', ')||'—'}. `+
+ (E.feas?`Para ${Sol(o.monto)} a ${o.plazo} meses, la cuota fija de ${Sol(C.cuota_fija)} ${C.meses_sobre_capacidad.fija?`superaría la capacidad en ${C.meses_sobre_capacidad.fija} mes(es) y`:'cabría en la capacidad todos los meses, pero'} llegaría a ${Math.round(C.max_cuota_sobre_utilidad.fija*100)}% de la utilidad. El cronograma adaptado no supera la capacidad en ningún mes (máximo ${Math.round(C.max_cuota_sobre_utilidad.adaptada*100)}% de la utilidad) usando ${Math.round(E.alpha*100)}% de la holgura mensual${E.alpha>.9?' (margen mínimo)':''}, con TCEA de ${C.tcea.adaptada}% frente a ${C.tcea.fija}% del plan fijo. Ante una caída de 30% de la utilidad, el plan fijo incumpliría en ${S.plan.out.stress_test[3].meses_sobre_capacidad_fija} mes(es) y el adaptado en ${S.plan.out.stress_test[3].meses_sobre_capacidad_adaptada}.`
+ :`Con ${Sol(o.monto)} a ${o.plazo} meses no existe un cronograma que respete la capacidad: ${E.causes.map(c=>c.detalle.toLowerCase()).join('; ')}.`)+
+ (S.alerts.length?` Puntos a verificar: ${S.alerts.map(a=>a.detalle).join('; ')}.`:'');}
+R[6]=()=>{const nar=narrative(),o=S.cfg,E=S.plan.E;
+ const decide=(who,val)=>{S.dec[who]={decision:val,usuario:who==='riesgos'?'RIE-0112':'COMITE-AG-TRU',ts:new Date().toISOString().slice(0,19)};
+  api(6,'POST',`/api/v1/expedientes/${S.id}/${who==='riesgos'?'revision':'decision'}`,{rol:who,decision:val,comentario:val==='observa'?'Confirmar meses de campaña con visita adicional':'',plan_id:`PLN-${S.id}`},{status:200,expediente_id:S.id,estado:who==='comite'?(val==='aprueba'?'aprobado':val==='rechaza'?'rechazado':'observado'):'revisado_riesgos',...S.dec,auditoria_eventos:S.log.length+1});R[6]();};
+ if(!S.api[6])api(6,'GET',`/api/v1/expedientes/${S.id}/reporte`,{formato:'json',incluir:['ciclo','cronograma','comparacion','stress','alertas','narrativa']},{status:200,expediente_id:S.id,resumen_ejecutivo:nar,narrativa_generada_por:'pasarela_ia (solo redacta con cifras calculadas)',viable:E.feas,alertas:[...S.alerts,...E.causes],cronograma:S.plan.out.cronograma_adaptado.map(r=>({n:r.n,fecha:r.fecha,cuota:r.cuota})),comparacion:S.plan.out.comparacion,pdf_url:`/reportes/${S.id}.pdf`});
+ const C=S.plan.out.comparacion;
+ $('#main').innerHTML=`<h2>7 · Reporte para Riesgos y Comité</h2><p class="lead">Resumen explicable generado con las cifras del motor. La IA solo redacta; no agrega datos. La decisión es humana y queda registrada.</p>
+ <div class="zone"><h3 style="margin-bottom:6px">${esc(S.form.negocio.nombre)} · ${esc(S.id)}</h3><p style="margin:0">${esc(nar)}</p></div>
+ <div class="kpis"><div class="kpi"><b>${E.feas?'Viable':'No viable'}</b><span>Plan adaptado</span></div><div class="kpi"><b>${Sol(o.monto)} · ${o.plazo} m</b><span>Monto y plazo</span></div><div class="kpi"><b>${C.meses_sobre_capacidad.fija} → ${C.meses_sobre_capacidad.adaptada}</b><span>Meses sobre capacidad (fija → adapt.)</span></div><div class="kpi"><b>${S.alerts.length+E.causes.length}</b><span>Alertas</span></div></div>
+ <div class="g2" style="margin-top:6px">
+  <div class="box"><h3>Revisión de Riesgos</h3><p class="note">Valida supuestos, reglas y alertas.</p><div class="row"><button class="b s" data-d="riesgos:conforme">Conforme</button><button class="b s" data-d="riesgos:observa">Observa</button></div>${S.dec.riesgos?`<p><span class="pill ${S.dec.riesgos.decision==='observa'?'w':''}">Riesgos: ${esc(S.dec.riesgos.decision)}</span></p>`:''}</div>
+  <div class="box"><h3>Comité de créditos</h3><p class="note">Decide con el reporte y la opinión de Riesgos.</p><div class="row"><button class="b s" data-d="comite:aprueba" ${S.dec.riesgos?'':'disabled'}>Aprueba</button><button class="b s" data-d="comite:observa" ${S.dec.riesgos?'':'disabled'}>Observa</button><button class="b s" data-d="comite:rechaza" ${S.dec.riesgos?'':'disabled'}>Rechaza</button></div>${S.dec.comite?`<p><span class="pill ${S.dec.comite.decision!=='aprueba'?'w':''}">Comité: ${esc(S.dec.comite.decision)}</span></p>`:''}</div>
+ </div>
+ ${S.dec.comite?`<div class="okb"><b>Expediente cerrado.</b> En la consola, la pestaña "Expediente completo" muestra el JSON final con todas las etapas.</div>`:''}
+ <p class="note">Simulación con datos sintéticos. TEA, factor y seguro son ilustrativos; no representan condiciones de Caja Trujillo.</p>
+ ${nav(false,'Fin del flujo')}`;
+ $('#main').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const [w,v]=b.dataset.d.split(':');decide(w,v)});};
+
+/* ================= init ================= */
+new ResizeObserver(()=>{drawP();drawC()}).observe($('#main'));
+$('#caso').onchange=()=>{fresh();go(0)};$('#reset').onclick=()=>{fresh();go(0)};
+fresh();go(0,1);
+}
+</script>
+</body>
+</html>

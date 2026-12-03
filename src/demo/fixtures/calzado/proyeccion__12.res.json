@@ -1,0 +1,159 @@
+{
+  "metodo": "indice_cliente_75_sector_25",
+  "utilidad_promedio_historica": 3337.5,
+  "mediana_capacidad": 3600,
+  "coeficiente_variacion": 0.48,
+  "volatil": false,
+  "periodos": [
+    {
+      "periodo": 1,
+      "mes": "2027-02",
+      "ingresos": 20000,
+      "costos": 14000,
+      "utilidad_neta": 6000,
+      "otras_deudas": 0,
+      "capacidad_base": 6000,
+      "indice_estacional": 1.8,
+      "fase": "cima",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 2,
+      "mes": "2027-03",
+      "ingresos": 15910,
+      "costos": 11710,
+      "utilidad_neta": 4200,
+      "otras_deudas": 0,
+      "capacidad_base": 4200,
+      "indice_estacional": 1.26,
+      "fase": "transicion",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 3,
+      "mes": "2027-04",
+      "ingresos": 8720,
+      "costos": 6820,
+      "utilidad_neta": 1900,
+      "otras_deudas": 0,
+      "capacidad_base": 1900,
+      "indice_estacional": 0.57,
+      "fase": "valle",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 4,
+      "mes": "2027-05",
+      "ingresos": 10180,
+      "costos": 7880,
+      "utilidad_neta": 2300,
+      "otras_deudas": 0,
+      "capacidad_base": 2300,
+      "indice_estacional": 0.69,
+      "fase": "valle",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 5,
+      "mes": "2027-06",
+      "ingresos": 7350,
+      "costos": 5800,
+      "utilidad_neta": 1550,
+      "otras_deudas": 0,
+      "capacidad_base": 1550,
+      "indice_estacional": 0.46,
+      "fase": "valle",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 6,
+      "mes": "2027-07",
+      "ingresos": 14840,
+      "costos": 11040,
+      "utilidad_neta": 3800,
+      "otras_deudas": 0,
+      "capacidad_base": 3800,
+      "indice_estacional": 1.14,
+      "fase": "transicion",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 7,
+      "mes": "2027-08",
+      "ingresos": 7140,
+      "costos": 5640,
+      "utilidad_neta": 1500,
+      "otras_deudas": 0,
+      "capacidad_base": 1500,
+      "indice_estacional": 0.45,
+      "fase": "valle",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 8,
+      "mes": "2027-09",
+      "ingresos": 8330,
+      "costos": 6530,
+      "utilidad_neta": 1800,
+      "otras_deudas": 0,
+      "capacidad_base": 1800,
+      "indice_estacional": 0.54,
+      "fase": "valle",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 9,
+      "mes": "2027-10",
+      "ingresos": 10530,
+      "costos": 8130,
+      "utilidad_neta": 2400,
+      "otras_deudas": 0,
+      "capacidad_base": 2400,
+      "indice_estacional": 0.72,
+      "fase": "valle",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 10,
+      "mes": "2027-11",
+      "ingresos": 14290,
+      "costos": 10690,
+      "utilidad_neta": 3600,
+      "otras_deudas": 0,
+      "capacidad_base": 3600,
+      "indice_estacional": 1.08,
+      "fase": "transicion",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 11,
+      "mes": "2027-12",
+      "ingresos": 19590,
+      "costos": 13790,
+      "utilidad_neta": 5800,
+      "otras_deudas": 0,
+      "capacidad_base": 5800,
+      "indice_estacional": 1.74,
+      "fase": "cima",
+      "confianza": "alta"
+    },
+    {
+      "periodo": 12,
+      "mes": "2028-01",
+      "ingresos": 18310,
+      "costos": 13110,
+      "utilidad_neta": 5200,
+      "otras_deudas": 0,
+      "capacidad_base": 5200,
+      "indice_estacional": 1.56,
+      "fase": "cima",
+      "confianza": "alta"
+    }
+  ],
+  "resumen": {
+    "cimas": 3,
+    "valles": 6,
+    "transiciones": 3,
+    "periodos_confianza_media": 0
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "movimientos": [
+    {
+      "fecha": "2026-01-28",
+      "tipo": "venta",
+      "concepto": "Ventas de ene (libreta)",
+      "monto": 18310
+    },
+    {
+      "fecha": "2026-01-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de ene (libreta)",
+      "monto": 11050
+    },
+    {
+      "fecha": "2026-02-28",
+      "tipo": "venta",
+      "concepto": "Ventas de feb (libreta)",
+      "monto": 20000
+    },
+    {
+      "fecha": "2026-02-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de feb (libreta)",
+      "monto": 11940
+    },
+    {
+      "fecha": "2026-03-28",
+      "tipo": "venta",
+      "concepto": "Ventas de mar (libreta)",
+      "monto": 15910
+    },
+    {
+      "fecha": "2026-03-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de mar (libreta)",
+      "monto": 9650
+    },
+    {
+      "fecha": "2026-04-28",
+      "tipo": "venta",
+      "concepto": "Ventas de abr (libreta)",
+      "monto": 8720
+    },
+    {
+      "fecha": "2026-04-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de abr (libreta)",
+      "monto": 4760
+    },
+    {
+      "fecha": "2026-05-28",
+      "tipo": "venta",
+      "concepto": "Ventas de may (libreta)",
+      "monto": 10180
+    },
+    {
+      "fecha": "2026-05-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de may (libreta)",
+      "monto": 5820
+    },
+    {
+      "fecha": "2026-06-28",
+      "tipo": "venta",
+      "concepto": "Ventas de jun (libreta)",
+      "monto": 7350
+    },
+    {
+      "fecha": "2026-06-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de jun (libreta)",
+      "monto": 3740
+    },
+    {
+      "fecha": "2026-07-28",
+      "tipo": "venta",
+      "concepto": "Ventas de jul (libreta)",
+      "monto": 14840
+    },
+    {
+      "fecha": "2026-07-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de jul (libreta)",
+      "monto": 8980
+    },
+    {
+      "fecha": "2026-08-28",
+      "tipo": "venta",
+      "concepto": "Ventas de ago (libreta)",
+      "monto": 7140
+    },
+    {
+      "fecha": "2026-08-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de ago (libreta)",
+      "monto": 3580
+    },
+    {
+      "fecha": "2026-09-28",
+      "tipo": "venta",
+      "concepto": "Ventas de sep (libreta)",
+      "monto": 8330
+    },
+    {
+      "fecha": "2026-09-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de sep (libreta)",
+      "monto": 4470
+    },
+    {
+      "fecha": "2026-10-28",
+      "tipo": "venta",
+      "concepto": "Ventas de oct (libreta)",
+      "monto": 10530
+    },
+    {
+      "fecha": "2026-10-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de oct (libreta)",
+      "monto": 6070
+    },
+    {
+      "fecha": "2026-11-28",
+      "tipo": "venta",
+      "concepto": "Ventas de nov (libreta)",
+      "monto": 14290
+    },
+    {
+      "fecha": "2026-11-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de nov (libreta)",
+      "monto": 8630
+    },
+    {
+      "fecha": "2026-12-28",
+      "tipo": "venta",
+      "concepto": "Ventas de dic (libreta)",
+      "monto": 19590
+    },
+    {
+      "fecha": "2026-12-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de dic (libreta)",
+      "monto": 11730
+    },
+    {
+      "fecha": "2026-01-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-01-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-01-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-02-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-02-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-02-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-03-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-03-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-03-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-04-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-04-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-04-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-05-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-05-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-05-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-06-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-06-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-06-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-07-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-07-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-07-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-08-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-08-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-08-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-09-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-09-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-09-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-10-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-10-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-10-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-11-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-11-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-11-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    },
+    {
+      "fecha": "2026-12-05",
+      "tipo": "gasto_fijo",
+      "concepto": "Alquiler del taller",
+      "monto": 600
+    },
+    {
+      "fecha": "2026-12-10",
+      "tipo": "gasto_fijo",
+      "concepto": "Luz y agua",
+      "monto": 260
+    },
+    {
+      "fecha": "2026-12-28",
+      "tipo": "gasto_fijo",
+      "concepto": "Pago al ayudante",
+      "monto": 1200
+    }
+  ]
+}

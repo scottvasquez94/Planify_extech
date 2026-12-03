@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colores del prototipo (spec-pack/prototipo/mvp.html). Naranja solo para alertas. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7fb, #0a0d18);
+  --card: light-dark(#fff, #111629);
+  --ink: light-dark(#0e1630, #e8ecf8);
+  --mut: light-dark(#566079, #98a2bd);
+  --co: light-dark(#1240e0, #7491ff);
+  --coz: light-dark(#eef2ff, #18204a);
+  --line: light-dark(#d9e0f2, #262f52);
+  --or: light-dark(#b8500a, #ff9a4d);
+  --orz: light-dark(#fff1e6, #3a2112);
+}
+
+body {
+  @apply bg-fondo font-sans text-tinta antialiased;
+}

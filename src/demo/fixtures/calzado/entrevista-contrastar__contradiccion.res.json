@@ -1,0 +1,9 @@
+{
+  "alertas": [
+    {
+      "tipo": "discrepancia",
+      "mes": 3,
+      "detalle": "Declara marzo como mes bajo, pero los documentos no lo ubican entre los 6 de menor utilidad"
+    }
+  ]
+}

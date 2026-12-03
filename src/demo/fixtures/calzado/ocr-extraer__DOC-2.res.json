@@ -1,0 +1,55 @@
+{
+  "documento_id": "DOC-2",
+  "movimientos": [
+    {
+      "mov_ref": "DOC-2-01",
+      "fecha": "2026-04-28",
+      "tipo": "venta",
+      "concepto": "Ventas de abr (libreta)",
+      "monto": 8720,
+      "confianza": 0.9
+    },
+    {
+      "mov_ref": "DOC-2-02",
+      "fecha": "2026-04-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de abr (libreta)",
+      "monto": 4760,
+      "confianza": 0.94
+    },
+    {
+      "mov_ref": "DOC-2-03",
+      "fecha": "2026-05-28",
+      "tipo": "venta",
+      "concepto": "Ventas de may (libreta)",
+      "monto": 10180,
+      "confianza": 0.98
+    },
+    {
+      "mov_ref": "DOC-2-04",
+      "fecha": "2026-05-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de may (libreta)",
+      "monto": 5820,
+      "confianza": 0.91
+    },
+    {
+      "mov_ref": "DOC-2-05",
+      "fecha": "2026-06-28",
+      "tipo": "venta",
+      "concepto": "Ventas de jun (libreta)",
+      "monto": 7350,
+      "confianza": 0.95
+    },
+    {
+      "mov_ref": "DOC-2-06",
+      "fecha": "2026-06-28",
+      "tipo": "compra",
+      "concepto": "Compra de cuero e insumos de jun (libreta)",
+      "monto": 3740,
+      "confianza": 0.88
+    }
+  ],
+  "prompt_version": "ocr-libreta-v1",
+  "latencia_ms": 2300
+}
