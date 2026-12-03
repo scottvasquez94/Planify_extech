@@ -43,7 +43,9 @@
 | Serie mensual | `historico_mensual` | Ventas, compras, gastos fijos (`fijos`) y utilidad neta (`un`) de cada mes evaluado con datos, tomada de los meses importados validados (vista `v_historico_mensual`). |
 | Utilidad neta (UN) | `utilidad_neta` (en el histórico: `un`) | Ventas − compras − gastos fijos de un mes. |
 | Capacidad base | `capacidad_base` | Utilidad neta − cuota de otras deudas. |
-| Factor de capacidad | `factor_capacidad` | Parte de la capacidad base que se puede comprometer en la cuota. En la demo: 0.85 (ilustrativo). |
+| Factor de capacidad | `factor_capacidad` | Parte de la utilidad que se puede comprometer en la cuota. La matriz lo sugiere y el asesor lo puede editar (0 < factor < 1, con comentario). En la demo: 0.85 (ilustrativo). |
+| Cuota límite | `cuota_limite_base` | Utilidad neta estimada × factor. La calcula la API en la proyección; la web la dibuja como línea horizontal (`PLN-RN-019`). |
+| Utilidad neta estimada | `utilidad_promedio_historica` | Utilidad neta mensual base que usa la API para proyectar (histórica o estimada). Línea horizontal del gráfico de la proyección. |
 | Capacidad de pago | `capacidad` | `factor × capacidad base`. Ninguna cuota adaptada la supera (`PLN-RN-010`). |
 | Holgura | `holgura` | Capacidad − interés − seguro de un periodo: lo que queda para amortizar capital. |
 | Uso de holgura | `uso_holgura` | En la API: relación máxima cuota ÷ utilidad del plan adaptado. Cuanto más alta, menos margen ante una caída de ventas. (En el prototipo era α, el porcentaje de la holgura usado como capital.) |
@@ -63,8 +65,11 @@
 | Confianza | `confianza` | En un mes de la serie: 1, o `confianza_estimado` (0.7) si el dato es estimado. En un periodo proyectado: `alta`, `media` o `baja` (`PLN-RN-042`). |
 | Stress test | `stress_test` | Simulación de una caída de la utilidad de 10%, 20% y 30% para contar en cuántos meses cada plan supera la capacidad. |
 | Viable | `viable` | Existe un cronograma que cumple todas las reglas. |
-| Voluntad de pago | `voluntad_pago` | Evaluación del asesor sobre si el cliente **quiere** pagar (no si puede): `positiva`, `observada` o `negativa`, a partir de referencias de campo. Se evalúa antes que la capacidad (`PLN-RN-070`). |
-| Referencia | `referencias` | Opinión recogida en campo sobre el cliente: trabajo, proveedor, vecino o historial crediticio, con resultado y comentario. |
+| Voluntad de pago | `voluntad_pago` | Evaluación del asesor sobre si el cliente **quiere** pagar (no si puede): `positiva`, `observada` o `negativa`, a partir de referencias de campo. Se evalúa antes que la capacidad (`PLN-RN-070`). Viaja a la API como `favorable`, `observada` o `desfavorable` (`PLN-RN-073`). |
+| Referencia | `referencias` | Opinión recogida en campo sobre el cliente: historial crediticio, redes sociales, vecinos, negocios cercanos o similares que lo conocen, proveedor, cliente, trabajo u otra; con resultado y comentario. Planify no consulta centrales ni redes: lo anota el asesor. |
+| Mes sin pago ("hueco") | `meses_sin_pago` → `max_meses_oportunidad_nula` | Mes del cronograma con cuota S/ 0. El asesor elige 0, 1 o 2 antes de proyectar; la API los ubica en los valles (`PLN-RN-018`). |
+| Estado civil | `estado_civil` | Dato del cliente para la evaluación del asesor. No viaja a la API (`PLN-RN-072`). |
+| Tiempo en el sector | `tiempo_sector_anios` | Años del cliente en el rubro (no la antigüedad del negocio). No viaja a la API hasta que el contrato lo tenga (`PLN-PA-069`). |
 | Descarte | `descartado` | Estado final de un expediente que el asesor no continúa, con motivo auditado (`PLN-RN-071`). |
 | Matriz de factores | `factores_capacidad` | Tabla de factores de capacidad por actividad, producto y rango de monto, con versión y vigencia (`PLN-RN-017`). |
 | Fenómeno El Niño | `stress_adicional` | Escenario de estrés climático que devuelve la API; el asesor de Caja Trujillo lo señaló como riesgo clave de la zona. |

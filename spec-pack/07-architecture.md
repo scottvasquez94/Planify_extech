@@ -93,12 +93,12 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 | Tabla | Columnas principales | Restricciones | Reglas |
 |---|---|---|---|
 | `perfiles` | `id` (= `auth.users.id`), `nombre`, `rol` | `rol` CHECK in (`asesor`,`riesgos`,`comite`) | RN-062 |
-| `parametros` | `clave` (pk), `valor numeric`, `descripcion` | Semilla: `tea`=0.30, `seguro_mensual`=0.0008, `confianza_estimado`=0.7 (ilustrativo, `PLN-PA-065`), `tolerancia_cuadre`=1.00, `meses_minimos`=6, `anio_evaluado`=2026, `referencias_minimas`=2. El factor ya no va aquí: sale de `factores_capacidad` | C-11 |
-| `factores_capacidad` | `version` (`F-2026-01`), `ciiu`, `producto`, `monto_desde`, `monto_hasta`, `factor numeric(4,3)`, `vigente_desde`, `vigente_hasta` | `factor > 0 and factor <= 1`; `monto_desde < monto_hasta`; sin rangos superpuestos para la misma combinación vigente. Semilla `F-2026-01`: 1520 (calzado), 0122 (agro) y 4771 (ropa) · Capital de trabajo MYPE · 0–50,000 → 0.85 (ilustrativo). Solo lectura para la web | RN-017 |
+| `parametros` | `clave` (pk), `valor numeric`, `descripcion` | Semilla: `tea`=0.30, `seguro_mensual`=0.0008, `confianza_estimado`=0.7 (ilustrativo, `PLN-PA-065`), `tolerancia_cuadre`=1.00, `meses_minimos`=6, `anio_evaluado`=2026, `referencias_minimas`=2, `max_meses_diferimiento`=2. El factor ya no va aquí: sale de `factores_capacidad` | C-11 |
+| `factores_capacidad` | `version` (`F-2026-01`), `ciiu`, `producto`, `monto_desde`, `monto_hasta`, `factor numeric(4,3)`, `vigente_desde`, `vigente_hasta` | `factor > 0 and factor < 1` (rango de la API); `monto_desde < monto_hasta`; sin rangos superpuestos para la misma combinación vigente. Semilla `F-2026-01`: 1520 (calzado), 0122 (agro) y 4771 (ropa) · Capital de trabajo MYPE · 0–50,000 → 0.85 (ilustrativo). Solo lectura para la web | RN-017 |
 | `catalogo_distritos` | `distrito` (pk), `provincia` | Semilla: los 9 de `GET /health` (`distritos_soportados`) | A-2 |
 | `catalogo_ciiu` | `codigo` (pk, 4 dígitos), `descripcion` | Semilla: 1520, 0122, 4771 (los 3 casos de demo) | A-2 |
-| `referencias` | `expediente_id`, `fuente`, `resultado`, `comentario`, `registrado_por` | `fuente` in (`trabajo`,`proveedor`,`vecino`,`historial_crediticio`,`otra`); `resultado` in (`positiva`,`negativa`,`observada`); `comentario` obligatorio | RN-070 |
-| `expedientes` | `codigo` (`EXP-2027-0001`), `estado`, `asesor_id`, `cliente_nombres`, `cliente_documento` (enmascarado), `negocio_nombre`, `actividad`, `ciiu`, `distrito`, `provincia`, `antiguedad_anios`, `regimen`, `tipo_operacion`, `producto`, `monto numeric(12,2)` y `plazo_meses` (lo solicitado; no se sobrescriben), `monto_propuesto`, `plazo_propuesto`, `fecha_desembolso date` (demo 2027-01-15), `periodo_desde`, `periodo_hasta` (meses evaluados; demo 2026-01 a 2026-12), `destino`, `caso_demo`, `voluntad_pago` (`pendiente` por defecto), `voluntad_comentario`, `motivo_descarte`, `comentario_descarte`, `actualizado_en` | `codigo` único; `ciiu` FK a `catalogo_ciiu` y `distrito` FK a `catalogo_distritos`; `voluntad_pago` in (`pendiente`,`positiva`,`observada`,`negativa`); `motivo_descarte` in (`voluntad_negativa`,`utilidad_no_positiva`,`no_es_oportunidad`,`cliente_desiste`,`otro`); formato `EXP-{año}-{secuencia de 4 dígitos}`; `estado` CHECK (lista de RN-060 + `observado` + `descartado`); `tipo_operacion` CHECK; `monto > 0`; `plazo_meses` in (6,9,12,18,24); `cliente_documento` CHECK sin 8 dígitos seguidos | RN-052, RN-060 |
+| `referencias` | `expediente_id`, `fuente`, `resultado`, `comentario`, `registrado_por` | `fuente` in (`historial_crediticio`,`redes_sociales`,`vecino`,`negocio_cercano`,`proveedor`,`cliente`,`trabajo`,`otra`); `resultado` in (`positiva`,`negativa`,`observada`); `comentario` obligatorio | RN-070 |
+| `expedientes` | `codigo` (`EXP-2027-0001`), `estado`, `asesor_id`, `cliente_nombres`, `cliente_documento` (enmascarado), `negocio_nombre`, `actividad`, `ciiu`, `distrito`, `provincia`, `antiguedad_anios`, `tiempo_sector_anios`, `estado_civil`, `regimen`, `tipo_operacion`, `producto`, `monto numeric(12,2)` y `plazo_meses` (lo solicitado; no se sobrescriben), `monto_propuesto`, `plazo_propuesto`, `fecha_desembolso date` (demo 2027-01-15), `periodo_desde`, `periodo_hasta` (meses evaluados; demo 2026-01 a 2026-12), `destino`, `caso_demo`, `meses_sin_pago` (0 por defecto), `factor_capacidad numeric(4,3)`, `factor_sugerido numeric(4,3)`, `factor_version`, `factor_comentario`, `voluntad_pago` (`pendiente` por defecto), `voluntad_comentario`, `motivo_descarte`, `comentario_descarte`, `actualizado_en` | `codigo` único; `ciiu` FK a `catalogo_ciiu` y `distrito` FK a `catalogo_distritos`; `voluntad_pago` in (`pendiente`,`positiva`,`observada`,`negativa`); `meses_sin_pago` between 0 and 2; `factor_capacidad > 0 and factor_capacidad < 1`; `factor_comentario` obligatorio si `factor_capacidad <> factor_sugerido`; `estado_civil` in (`soltero`,`casado`,`conviviente`,`divorciado`,`viudo`); `tiempo_sector_anios >= 0`; `voluntad_comentario` CHECK sin 8 dígitos seguidos ni celular (9 dígitos); `motivo_descarte` in (`voluntad_negativa`,`utilidad_no_positiva`,`no_es_oportunidad`,`cliente_desiste`,`otro`); formato `EXP-{año}-{secuencia de 4 dígitos}`; `estado` CHECK (lista de RN-060 + `observado` + `descartado`); `tipo_operacion` CHECK; `monto > 0`; `plazo_meses` in (6,9,12,18,24); `cliente_documento` CHECK sin 8 dígitos seguidos | RN-052, RN-060 |
 | `archivos_importados` | `expediente_id`, `nombre`, `ruta_storage`, `mime`, `filas_leidas`, `filas_rechazadas`, `errores jsonb` (fila y motivo de cada rechazo), `subido_por` | `mime` in (xlsx, csv); `filas_leidas >= 0` | RN-020 |
 | `meses_importados` | `expediente_id`, `archivo_id` (null si es manual), `mes` (`YYYY-MM`), `ventas`, `costo_ventas`, `gastos_negocio`, `un_archivo` (utilidad que trae el archivo), `saldo_disponible`, `fuente` (texto del archivo), `fuente_tipo`, `observacion`, `valores_archivo jsonb` (lo que trajo el archivo, nunca se edita), `alerta`, `origen`, `estado`, `validado_por`, `validado_en` | único (`expediente_id`, `mes`); `ventas`, `costo_ventas`, `gastos_negocio >= 0`; `fuente_tipo` in (`documentado`,`estimado`) (`estimado` si `fuente` empieza con "Estimado"); `alerta` in (`no_cuadra`,`estimado`,`fuera_de_periodo`) o null; `origen` in (`importado`,`manual`); `estado` in (`pendiente`,`validado`,`excluido`). **Trigger al insertar:** pone `alerta` y `estado = 'pendiente'` si `abs(ventas − costo_ventas − gastos_negocio − un_archivo) > tolerancia_cuadre`, si `fuente_tipo = 'estimado'` o si `mes` está fuera de `periodo_desde`…`periodo_hasta` (en ese orden de prioridad); si no, `validado` | RN-020…027 |
 | `entrevista_turnos` | `expediente_id`, `orden` (1–6), `pregunta_id`, `pregunta`, `respuesta_texto`, `dato_extraido jsonb`, `entrevista_actualizada jsonb` | único (`expediente_id`, `orden`) | RN-030 |
@@ -123,7 +123,9 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 | `rpc_crear_expediente(datos jsonb)` | Crea el expediente en `en_captura` (voluntad `pendiente`), genera el código y enmascara el documento | RN-052, RN-060 |
 | `rpc_registrar_referencia(expediente_id, fuente, resultado, comentario)` | Agrega una referencia del asesor dueño, en `en_captura` | RN-070 |
 | `rpc_evaluar_voluntad(expediente_id, resultado, comentario)` | Fija `voluntad_pago`. `positiva` exige al menos `referencias_minimas` referencias | RN-070 |
-| `rpc_factor_vigente(expediente_id)` | Devuelve `factor` y `version` para el CIIU, el producto y el monto (propuesto o solicitado) del expediente, o `resultado 0` con "Sin factor configurado…" | RN-017 |
+| `rpc_fijar_meses_sin_pago(expediente_id, n)` | `n` in 0, 1, 2; solo el asesor dueño, de `entrevistado` a `optimizado` (u `observado`). Si ya hay cronograma, el siguiente se genera como versión nueva | RN-018 |
+| `rpc_factor_vigente(expediente_id)` | Devuelve `factor` y `version` sugeridos para el CIIU, el producto y el monto (propuesto o solicitado) del expediente, o `resultado 0` con "Sin factor configurado…" | RN-017 |
+| `rpc_fijar_factor(expediente_id, factor, comentario)` | Guarda `factor_capacidad`, `factor_sugerido` y `factor_version` (de `rpc_factor_vigente`); `0 < factor < 1`; comentario obligatorio si difiere del sugerido; solo el asesor dueño, de `entrevistado` a `optimizado` (u `observado`); registra `factor_ajustado` en la bitácora con el valor anterior y el nuevo | RN-017 |
 | `rpc_descartar(expediente_id, motivo, comentario)` | Pasa a `descartado` con motivo y comentario obligatorios; solo el asesor dueño y antes de `en_riesgos` (o en `observado`) | RN-071 |
 | `rpc_importar_meses(expediente_id, archivo_id, filas jsonb)` | Inserta las filas que la web leyó del archivo (o de la carga manual, con `archivo_id` null y `origen = 'manual'`); el trigger pone alertas y estados. Solo en `en_captura`; reemplaza los meses `importado` aún no validados por el asesor | RN-020…023, RN-026 |
 | `rpc_validar_mes(mes_id, accion, ventas, costo_ventas, gastos_negocio)` | `accion` in (`confirmar`,`corregir`,`excluir`); guarda los valores del archivo y los finales, el usuario y la hora | RN-024 |
@@ -182,7 +184,7 @@ Los endpoints `/agent/*` exigen el header `X-API-Key`. Una llave en el navegador
 
 *\*La proyección no usa el modelo de IA; con el ajuste climático consulta un servicio del clima, que la web apaga (§3.2.4).*
 
-**Datos del negocio que viajan (`BusinessContext`, RN-052):** `nombre` = texto genérico armado por la web a partir de la actividad ("Negocio de calzado"), **nunca** el nombre comercial ni el del cliente; `actividad`, `ciiu`, `distrito`, `provincia`, `antiguedad_anios`, `regimen`, `trabajadores`, `destino_credito`, `producto`. El campo `nombres_cliente_pii` de la entrevista **no se envía** (queda en su valor por defecto, vacío).
+**Datos del negocio que viajan (`BusinessContext`, RN-052):** `nombre` = texto genérico armado por la web a partir de la actividad ("Negocio de calzado"), **nunca** el nombre comercial ni el del cliente; `actividad`, `ciiu`, `distrito`, `provincia`, `antiguedad_anios`, `regimen`, `trabajadores`, `destino_credito`, `producto` y `voluntad_pago` (RN-073). **No viajan** el estado civil ni el tiempo en el sector (RN-072). El campo `nombres_cliente_pii` de la entrevista **no se envía** (queda en su valor por defecto, vacío).
 
 #### 1 · `GET /health`
 ```json
@@ -218,9 +220,11 @@ La entrevista **no tiene estado en la API**: en cada turno la web envía lo acum
 { "negocio": { /* BusinessContext */ },
   "historico_mensual": [ { "mes": "2026-01", "ventas": 18310, "compras": 11050, "fijos": 2060, "un": 5200, "confianza": 1 } ],
   "entrevista": { /* InterviewConsolidated */ },
-  "plazo_meses": 12, "desembolso": "2027-01-15", "aplicar_ajuste_climatico": false }
+  "plazo_meses": 12, "desembolso": "2027-01-15", "factor_capacidad": 0.85,
+  "aplicar_ajuste_climatico": false, "aplicar_consulta_externa": false }
 // salida (EstimateCycleResponse)
 { "status": "success", "proyeccion_id": "…", "metodo": "…", "utilidad_promedio_historica": 3337.50,
+  "factor_aplicado": 0.85, "cuota_limite_base": …,
   "periodos": [ { "periodo": 1, "mes": "2027-02", "ingresos": 20000.00, "costos": 14000.00, "utilidad_neta": 6000.00,
       "otras_deudas": 0.00, "capacidad_base": 6000.00, "indice_estacional": 1.80, "confianza": "alta", "fase": "cima",
       "factor_climatico": 1 } ],
@@ -228,7 +232,9 @@ La entrevista **no tiene estado en la API**: en cada turno la web envía lo acum
   "alertas": [], "error": null }
 ```
 - `historico_mensual` sale **tal cual** de la vista `v_historico_mensual` (columnas `mes`, `ventas`, `compras`, `fijos`, `un`, `confianza`); la web no suma nada.
-- `aplicar_ajuste_climatico` **siempre `false`**: con el clima en vivo los números de la demo cambiarían de un día a otro (`PLN-PA-045`).
+- `aplicar_ajuste_climatico` y `aplicar_consulta_externa` **siempre `false`**: con el clima o las consultas en vivo (INEI, SBS, Cámara de Comercio) los números de la demo cambiarían de un día a otro (`PLN-PA-045`, `PLN-PA-070`). Ambos vienen en `true` por defecto: la web los envía siempre.
+- `factor_capacidad`: `expedientes.factor_capacidad` (el sugerido de `rpc_factor_vigente` o el editado por el asesor con `rpc_fijar_factor`); el mismo irá al cronograma (RN-017).
+- `utilidad_promedio_historica` y `cuota_limite_base` (utilidad × `factor_aplicado`, la calcula la API) se dibujan como líneas horizontales en el gráfico (RN-019). Si faltan, no se dibujan.
 - `alertas` de la proyección se guardan con `origen = 'proyeccion'`.
 
 #### 5 · `POST /agent/cronograma` (el núcleo)
@@ -236,7 +242,10 @@ La entrevista **no tiene estado en la API**: en cada turno la web envía lo acum
 // entrada (OptimizeScheduleRequest)
 { "proyeccion_id": "…", "periodos": [ /* periodos de la proyección, tal cual */ ],
   "parametros": { "monto": 15000.00, "plazo_meses": 12, "tea": 0.30, "factor_capacidad": 0.85,
-                  "seguro_desgravamen_mensual": 0.0008, "desembolso": "2027-01-15" },
+                  "seguro_desgravamen_mensual": 0.0008, "desembolso": "2027-01-15",
+                  "max_meses_oportunidad_nula": 0, "max_meses_diferimiento": 2 },
+  "voluntad_pago": { "estado": "favorable", "referencias_verificadas": 2,
+                     "fuente_referencias": "proveedor, vecino", "resumen_referencias": "…" },
   "escenarios_stress": [0.10, 0.20, 0.30], "alertas_proyeccion": [] }
 // salida (OptimizeScheduleResponse)
 { "status": "success", "viable": true, "uso_holgura": …, "restricciones_incumplidas": [],
@@ -252,9 +261,11 @@ La entrevista **no tiene estado en la API**: en cada turno la web envía lo acum
   "stress_adicional": [], "alertas": [], "error": null }
 ```
 *Valores del cronograma adaptado: los que devuelva la API para el caso dorado, grabados en los fixtures (`PLN-PA-043`). Los de cuota fija deben coincidir con `01`.*
-- Los parámetros salen de la tabla `parametros` (TEA y seguro) y de `factores_capacidad` (factor, RN-017), **en solo lectura**; monto y plazo del expediente (plazo in 6, 9, 12, 18, 24: lo limita la BD, aunque la API acepte 2–60).
+- Los parámetros salen de la tabla `parametros` (TEA y seguro) y de `expedientes.factor_capacidad` (el mismo factor de la última proyección, RN-017), **en solo lectura**; si el factor cambió después de proyectar, la web pide volver a proyectar y no llama; monto y plazo del expediente (plazo in 6, 9, 12, 18, 24: lo limita la BD, aunque la API acepte 2–60).
 - `uso_holgura` de esta API = **relación máxima cuota ÷ utilidad proyectada del plan adaptado** (ya descuenta otras deudas), con 2 decimales; vale 1.0 si no hay cronograma. No es el α del prototipo.
 - `interes_pendiente` y `seguro_pendiente`: la API puede diferirlos en hasta 2 periodos de un plan viable, sin sumarlos al saldo (RN-003). La web los muestra en la tabla solo si alguno es > 0.
+- `max_meses_oportunidad_nula` = `expedientes.meses_sin_pago` (0 a 2, lo elige el asesor antes de proyectar, RN-018); `max_meses_diferimiento` = `parametros.max_meses_diferimiento` (2, RN-016). Las filas con `cuota` 0 se marcan "Sin pago". Caso dorado: 0.
+- `voluntad_pago`: armado por la web desde `expedientes` y `referencias` (RN-073). Con `estado` distinto de `favorable` la API puede devolver no viable o alertas de voluntad: se muestran tal cual.
 - `restricciones_incumplidas`: lista de códigos `capacidad_insuficiente`, `cuota_excede_capacidad`, `diferimiento_excesivo`, `tea_excede_tope_bcrp`. La web los traduce a texto (`09` P-008).
 - **Si no es viable** (`PLN-PA-044`):
   ```json
@@ -285,8 +296,8 @@ La web arma la entrada **solo con lo ya calculado**: la proyección y el cronogr
 | Datos del negocio | Lee el `.xlsx`/`.csv` con SheetJS en el navegador (solo filas con `Mes` `YYYY-MM`; rechaza con motivo las de formato inválido) → sube el original a Storage y crea la fila en `archivos_importados` → `rpc_importar_meses` (la BD hace el cuadre y marca pendientes). **No llama a la API** |
 | Validación | `rpc_validar_mes` por cada mes pendiente (confirmar, corregir o excluir) → `rpc_avanzar_estado('validado')` |
 | Entrevista | Turno 0 → por cada turno `POST /agent/entrevista`, guarda `entrevista_turnos` y las `alertas` → con `completa = true` guarda el consolidado → `rpc_avanzar_estado('entrevistado')` |
-| Proyección | Lee `v_historico_mensual` → `POST /agent/proyeccion` → `rpc_guardar_calculo('proyeccion')` |
-| Cronograma | Lee `parametros` y `rpc_factor_vigente` (sin factor, se detiene) → `POST /agent/cronograma` con ese `factor_capacidad` con los `periodos` de la última proyección → `rpc_guardar_calculo('cronograma')`. Cada ajuste de monto o plazo crea una versión nueva |
+| Proyección | El asesor elige los meses sin pago (`rpc_fijar_meses_sin_pago`) → ve el factor sugerido (`rpc_factor_vigente`; sin factor, se detiene) y, si lo edita, `rpc_fijar_factor` con comentario → lee `v_historico_mensual` → `POST /agent/proyeccion` con `expedientes.factor_capacidad` → `rpc_guardar_calculo('proyeccion')` |
+| Cronograma | Lee `parametros` y `expedientes.factor_capacidad` (si no es el `factor_aplicado` de la última proyección, pide volver a proyectar) → `POST /agent/cronograma` con ese `factor_capacidad` con los `periodos` de la última proyección → `rpc_guardar_calculo('cronograma')`. Cada ajuste de monto o plazo crea una versión nueva |
 | Reporte | `POST /agent/reporte` con la proyección y el cronograma guardados → guarda `reportes` → "Enviar a Riesgos" = `rpc_avanzar_estado('en_riesgos')` |
 | Decisión | `rpc_registrar_decision` |
 
@@ -317,6 +328,7 @@ En **modo demo**, cada llamada devuelve el fixture grabado de la API real (`src/
 |---|---|
 | P-002 Bandeja | Listar · Filtrar por estado · Nuevo expediente · Abrir |
 | P-003 Registro | Crear · Editar · Elegir caso de demo (prellenar) · Agregar referencia · Evaluar voluntad de pago · Descartar |
+| P-007 Proyección (antes) | Elegir meses sin pago (0, 1, 2) |
 | P-004 Datos del negocio | Descargar plantilla · Subir archivo · Quitar archivo (antes de importar) · Importar · Cargar manualmente |
 | P-005 Validación | Confirmar · Corregir mes · Excluir · Continuar |
 | P-006 Entrevista | Iniciar · Responder · Elegir respuesta sugerida (demo) · Completar a mano · Terminar |

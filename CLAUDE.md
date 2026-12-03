@@ -20,7 +20,7 @@ Según la tarea, consulta también:
   - §3.3: qué llamada hace la web en cada paso.
   - §4: rutas y permisos.
 - `09-ui-spec.md`: cada pantalla, el estilo y el formato de montos y fechas.
-- `prototipo/mvp.html` + `prototipo/README.md`: **referencia visual obligatoria** (layout, colores, componentes y textos). Lo que choca con `03`, `07` o `09` lo decide el Spec Pack.
+- `prototipo/README.md`: **referencia visual obligatoria**. El flujo y el contenido de cada pantalla salen del lienzo "Planify · Prototipo actualizado" (enlace en ese README); el estilo, de `prototipo/mvp.html` hasta que llegue la guía visual del equipo. Lo que choca con `03`, `07` o `09` lo decide el Spec Pack.
 - `04-glosario.md`: nombres de campos y términos.
 
 ## Cómo se trabaja
@@ -44,9 +44,9 @@ Según la tarea, consulta también:
   - Los tipos se generan con `openapi-typescript` desde `{PLANIFY_API_URL}/openapi.json`, nunca a mano.
   - Los campos y rutas se escriben exactamente como en ese `openapi.json` (`07` §3 los explica).
   - No se cambia el contrato por tu cuenta. Si a una pantalla le falta un dato, se le pide al Dev API (se anota en `05`); mientras tanto, la pantalla se simplifica, nunca se calcula el dato en la web.
-  - La web usa `/health`, `/agent/entrevista`, `/agent/proyeccion` (siempre con `aplicar_ajuste_climatico: false`), `/agent/cronograma` y `/agent/reporte`. No usa OCR, voz, chat, clima, `/agent/evaluar` ni las rutas `/excel` (proyectan el archivo sin validar).
+  - La web usa `/health`, `/agent/entrevista`, `/agent/proyeccion` (siempre con `aplicar_ajuste_climatico: false` y `aplicar_consulta_externa: false`), `/agent/cronograma` y `/agent/reporte`. No usa OCR, voz, chat, clima, `/agent/evaluar` ni las rutas `/excel` (proyectan el archivo sin validar).
 - **La llave de la API** (`X-API-Key`) nunca llega al navegador: el navegador llama a `/api/planify/*` y el proxy (función de Vercel en producción, `server.proxy` de Vite en local) agrega la llave desde `PLANIFY_API_KEY` y exige una sesión válida de Supabase (`07` §3.0).
-- **Nunca envíes a la API** nombres, DNI ni RUC del cliente (`PLN-RN-052`). `nombres_cliente_pii` nunca se llena, y `negocio.nombre` es un texto genérico ("Negocio de calzado"), no el nombre comercial.
+- **Nunca envíes a la API** nombres, DNI ni RUC del cliente (`PLN-RN-052`). Tampoco el estado civil ni el tiempo en el sector (RN-072); el resumen de `voluntad_pago` va sin nombres, DNI ni teléfonos (RN-073). `nombres_cliente_pii` nunca se llena, y `negocio.nombre` es un texto genérico ("Negocio de calzado"), no el nombre comercial.
 - **Modo demo** (`VITE_MODO_DEMO=true`):
   - El cliente de la API devuelve los JSON de `src/demo/fixtures/calzado/<endpoint>__<variante>.res.json` en lugar de llamar a la API.
   - Esos archivos **no se editan a mano**: son respuestas reales de la API, grabadas por Scott con `node scripts/grabar-fixtures.js` (necesita `PLANIFY_API_KEY` en su terminal; tú no la lees ni la pides).

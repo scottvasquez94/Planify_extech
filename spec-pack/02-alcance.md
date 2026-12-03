@@ -25,9 +25,10 @@
 | A-14 | **Bitácora** de cada acción del expediente, visible en el reporte. | P2 | Web |
 | A-15 | **Modo demo:** todo el recorrido funciona con respuestas grabadas de la API real, sin red ni API. | P1 | Web |
 | A-16 | **Consola de JSON** (opcional en pantalla): muestra la entrada y la salida de cada llamada a la API, para el jurado. | P3 | Web |
-| A-18 | **Voluntad de pago:** antes de la capacidad, el asesor registra referencias de campo y evalúa la voluntad (positiva, observada, negativa). Sin voluntad positiva no se valida. Método del asesor de Caja Trujillo. | P1 | Web |
+| A-18 | **Voluntad de pago:** antes de la capacidad, el asesor registra referencias de campo (historial crediticio, redes sociales, vecinos, negocios cercanos, proveedor…), estado civil y tiempo en el sector, y evalúa la voluntad (positiva, observada, negativa). Sin voluntad positiva no se valida. Método del asesor de Caja Trujillo. | P1 | Web |
 | A-19 | **Descarte temprano:** el asesor descarta un expediente con motivo y comentario, auditado. | P2 | Web |
-| A-20 | **Matriz de factores:** el factor de capacidad depende de la actividad, el producto y el rango de monto, con versión. | P2 | Web |
+| A-20 | **Matriz de factores y factor editable:** el factor sugerido depende de la actividad, el producto y el rango de monto, con versión. El asesor lo puede editar antes de proyectar (0 < factor < 1, con comentario) y el gráfico de la proyección muestra la utilidad neta estimada y la cuota límite que devuelve la API. | P1 | Web + API |
+| A-21 | **Meses sin pago:** antes de proyectar, el asesor elige 0, 1 o 2 meses con cuota S/ 0; la API los ubica en los valles. | P1 | Web + API |
 | A-17 | **3 casos sintéticos:** calzado (caso dorado), agricultor (Chao, Virú) y tienda de ropa (La Hermelinda). | P2 (calzado P1) | Datos |
 
 ### Puerta de salida

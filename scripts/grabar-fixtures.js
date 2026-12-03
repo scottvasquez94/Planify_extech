@@ -24,10 +24,17 @@ const HISTORICO = VENTAS.map((v, i) => ({
 }));
 // Lo mismo que hace la vista v_historico_mensual: el script no la tiene, así que arma la serie del caso dorado de `01`.
 
+// Voluntad de pago del caso dorado (PLN-RN-073): sin nombres, DNI ni teléfonos
+const VOLUNTAD = {
+  estado: 'favorable', referencias_verificadas: 2, fuente_referencias: 'proveedor, vecino',
+  resumen_referencias: 'Paga puntual a su proveedor de cuero; los vecinos confirman el taller hace 6 años.',
+};
+
 const NEGOCIO = { // nombre genérico (PLN-PA-049): nunca el nombre comercial ni el del cliente
   nombre: 'Negocio de calzado', actividad: 'Fabricación de calzado', ciiu: '1520', distrito: 'El Porvenir',
   provincia: 'Trujillo', antiguedad_anios: 6, regimen: 'RUS', trabajadores: 2,
   destino_credito: 'Cuero y suelas para campaña escolar', producto: 'Capital de trabajo MYPE',
+  voluntad_pago: VOLUNTAD,
 };
 
 const ENTREVISTA = { // consolidado del caso dorado: entrada fija de la proyección, para que los fixtures sean reproducibles
@@ -49,7 +56,11 @@ const RESPUESTAS = {
 };
 const ORDEN_TEMAS = Object.keys(RESPUESTAS);
 
-const PARAMETROS = { tea: 0.30, factor_capacidad: 0.85, seguro_desgravamen_mensual: 0.0008, desembolso: '2027-01-15' };
+// max_meses_oportunidad_nula = meses sin pago que elige el asesor (0–2, RN-018; caso dorado 0); max_meses_diferimiento = 2 (RN-016)
+const PARAMETROS = {
+  tea: 0.30, factor_capacidad: 0.85, seguro_desgravamen_mensual: 0.0008, desembolso: '2027-01-15',
+  max_meses_oportunidad_nula: 0, max_meses_diferimiento: 2,
+};
 const STRESS = [0.10, 0.20, 0.30];
 const ESCENARIOS = [
   { id: '15000-12', monto: 15000, plazo: 12, esperado: true },
@@ -123,7 +134,8 @@ async function main() {
   for (const plazo of [12, 18, 24]) {
     proy[plazo] = await llamar('POST', '/agent/proyeccion', {
       negocio: NEGOCIO, historico_mensual: HISTORICO, entrevista: ENTREVISTA,
-      plazo_meses: plazo, desembolso: PARAMETROS.desembolso, aplicar_ajuste_climatico: false,
+      plazo_meses: plazo, desembolso: PARAMETROS.desembolso, factor_capacidad: PARAMETROS.factor_capacidad,
+      aplicar_ajuste_climatico: false, aplicar_consulta_externa: false, // PLN-PA-045, PLN-PA-070
     });
     escribir(`proyeccion__${plazo}.res.json`, proy[plazo]);
     revisar((proy[plazo].periodos || []).length === plazo, `proyección a ${plazo} meses trae ${plazo} periodos`);
@@ -135,7 +147,7 @@ async function main() {
     const p = proy[e.plazo];
     crono[e.id] = await llamar('POST', '/agent/cronograma', {
       proyeccion_id: p.proyeccion_id || 'PRY-STATELESS', periodos: p.periodos,
-      parametros: { ...PARAMETROS, monto: e.monto, plazo_meses: e.plazo },
+      parametros: { ...PARAMETROS, monto: e.monto, plazo_meses: e.plazo }, voluntad_pago: VOLUNTAD,
       escenarios_stress: STRESS, alertas_proyeccion: p.alertas || [],
     });
     escribir(`cronograma__${e.id}.res.json`, crono[e.id]);
@@ -146,11 +158,22 @@ async function main() {
     const id = `${Math.round(maximo)}-12`;
     crono[id] = await llamar('POST', '/agent/cronograma', {
       proyeccion_id: proy[12].proyeccion_id || 'PRY-STATELESS', periodos: proy[12].periodos,
-      parametros: { ...PARAMETROS, monto: maximo, plazo_meses: 12 },
+      parametros: { ...PARAMETROS, monto: maximo, plazo_meses: 12 }, voluntad_pago: VOLUNTAD,
       escenarios_stress: STRESS, alertas_proyeccion: proy[12].alertas || [],
     });
     escribir(`cronograma__${id}.res.json`, crono[id]);
     crono.maximo = crono[id];
+  }
+  // Meses sin pago ("huecos", RN-018): 15,000 a 12 con 1 y 2 meses de cuota S/ 0
+  for (const h of [1, 2]) {
+    const r = await llamar('POST', '/agent/cronograma', {
+      proyeccion_id: proy[12].proyeccion_id || 'PRY-STATELESS', periodos: proy[12].periodos,
+      parametros: { ...PARAMETROS, monto: 15000, plazo_meses: 12, max_meses_oportunidad_nula: h }, voluntad_pago: VOLUNTAD,
+      escenarios_stress: STRESS, alertas_proyeccion: proy[12].alertas || [],
+    });
+    escribir(`cronograma__15000-12-h${h}.res.json`, r);
+    const ceros = (r.cronograma_adaptado || []).filter((x) => Number(x.cuota) === 0).length;
+    revisar(ceros <= h, `con ${h} mes(es) sin pago, el plan tiene ${ceros} cuota(s) en 0 (máximo ${h})`);
   }
 
   console.log('\n5 · Reporte');

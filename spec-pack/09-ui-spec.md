@@ -1,7 +1,7 @@
 # 09 · Diseño de pantallas
 
 > Clase 3 · v0.1 · Pantallas, flujos y estilo. Rutas y acciones según `07` §4.
-> **Referencia visual obligatoria:** `spec-pack/prototipo/mvp.html` (ábrelo en el navegador). Lee antes `prototipo/README.md`: qué se copia y dónde manda este archivo.
+> **Referencia visual obligatoria:** el lienzo "Planify · Prototipo actualizado" (https://claude.ai/artifact/Ln2dQFBqSzdi9k5izudGrx) para el flujo y el contenido de cada pantalla, y `spec-pack/prototipo/mvp.html` para el estilo hasta que llegue la guía visual del equipo. Lee antes `prototipo/README.md`: qué se copia y dónde manda cada uno.
 
 ## Reglas comunes
 
@@ -32,8 +32,8 @@ Ruta `/expedientes` · HU-001 · Se trae completa (pocos expedientes) y se filtr
 
 ## P-003 · Registro
 Ruta `/expedientes/nuevo` y `/expedientes/:id/registro` · HU-002
-- **Secciones:** Cliente (nombres, documento, edad) · Negocio (nombre comercial, actividad, CIIU **del catálogo**, distrito **del catálogo** de los 9 soportados, provincia automática, antigüedad, régimen) · Solicitud (tipo de operación, producto, monto, plazo, destino).
-- **Voluntad de pago** (después de crear el expediente, RN-070): el asesor la evalúa primero, antes de la capacidad. Lista de referencias con "Agregar referencia" (fuente, resultado, comentario) y un selector de resultado: Positiva · Observada · Negativa, con comentario. Contador "N de 2 referencias mínimas". Aviso naranja si es Observada ("Pide referencias adicionales") o Negativa ("No se puede continuar: descarta el expediente"). El paso 2 se puede trabajar, pero "Continuar" de la validación queda deshabilitado hasta que la voluntad sea Positiva.
+- **Secciones:** Cliente (nombres, documento, edad, **estado civil**) · Negocio (nombre comercial, actividad, CIIU **del catálogo**, distrito **del catálogo** de los 9 soportados, provincia automática, antigüedad del negocio, **tiempo en el sector** (años en el rubro), régimen). Estado civil y tiempo en el sector no viajan a la API (RN-072) · Solicitud (tipo de operación, producto, monto, plazo, destino).
+- **Voluntad de pago** (después de crear el expediente, RN-070): el asesor la evalúa primero, antes de la capacidad. Apartado **Referencias** con "Agregar referencia" (fuente: Historial crediticio · Redes sociales · Vecinos · Negocios cercanos o similares que lo conocen · Proveedor · Cliente · Trabajo · Otra; resultado; comentario). El comentario de la voluntad viaja a la API como resumen: aviso "Sin nombres, DNI ni teléfonos" junto al campo (RN-073) y un selector de resultado: Positiva · Observada · Negativa, con comentario. Contador "N de 2 referencias mínimas". Aviso naranja si es Observada ("Pide referencias adicionales") o Negativa ("No se puede continuar: descarta el expediente"). El paso 2 se puede trabajar, pero "Continuar" de la validación queda deshabilitado hasta que la voluntad sea Positiva.
 - **Descartar expediente** (RN-071): botón secundario visible en los pasos 1 a 6 mientras se pueda; abre un modal con motivo (selector) y comentario obligatorio. Confirmación, porque no se puede deshacer.
 - **Botones:** "Prellenar caso de demo" (selector: calzado, agro o ropa; también prellena 2 referencias sintéticas positivas) · "Crear expediente" / "Guardar cambios".
 - El documento se muestra enmascarado al salir del campo.
@@ -65,14 +65,16 @@ Ruta `/expedientes/:id/entrevista` · HU-007
 
 ## P-007 · Proyección
 Ruta `/expedientes/:id/proyeccion` · HU-008
-- **Indicadores:** utilidad neta promedio (`utilidad_promedio_historica`) · cimas / valles / transiciones (`resumen`) · confianza media (`resumen.confianza_media`) · método (`metodo`, en texto pequeño).
+- **Antes de proyectar — Meses sin pago:** selector 0 · 1 · 2 (por defecto 0) con la ayuda "Meses en que el cliente no paga (cuota S/ 0). La API los ubica en los valles." Se guarda con `rpc_fijar_meses_sin_pago` y se usa en el cronograma (RN-018).
+- **Antes de proyectar — Factor de capacidad:** campo numérico con el sugerido de la matriz ("Sugerido 0.85 · F-2026-01") y la ayuda "Cuota límite = utilidad neta estimada × factor. Entre 0 y 1, sin incluirlos." Si el asesor lo cambia, aparece el comentario obligatorio y la marca "editado"; si queda sobre el sugerido, aviso naranja "Por encima de la matriz: quedará como alerta en el reporte". Fuera de rango: "El factor debe estar entre 0 y 1 (sin incluirlos)". Se guarda con `rpc_fijar_factor` (RN-017). Sin factor sugerido: aviso naranja "Sin factor configurado…" y "Proyectar" deshabilitado.
+- **Indicadores:** utilidad neta estimada (`utilidad_promedio_historica`) · cuota límite (`cuota_limite_base`, con `factor_aplicado`) · cimas / valles / transiciones (`resumen`) · confianza media (`resumen.confianza_media`) · método (`metodo`, en texto pequeño).
 - **Alertas** de la proyección, si las hay, en aviso naranja.
-- **Gráfico:** barras por periodo coloreadas por fase (azul = cima, azul claro = transición, naranja = valle), con una barra gris delgada del mismo mes del año anterior.
+- **Gráfico:** barras por periodo coloreadas por fase (azul = cima, azul claro = transición, naranja = valle), con una barra gris delgada del mismo mes del año anterior, y **dos líneas horizontales** (`ReferenceLine` de Recharts): utilidad neta estimada (continua, tinta) y cuota límite (punteada, naranja), cada una con su monto en la etiqueta. Valores de la API (RN-019); si falta uno, esa línea no se dibuja.
 - **Tabla:** periodo, mes, ingresos, costos, utilidad neta, otras deudas, capacidad base, fase (etiqueta) y confianza.
 
 ## P-008 · Cronograma
 Ruta `/expedientes/:id/cronograma` · HU-009, HU-010
-- **Parámetros:** monto y plazo (6, 9, 12, 18, 24) editables; TEA y seguro (de `parametros`) y factor (de la matriz, con su versión: "Factor 0.85 · F-2026-01") **en solo lectura**, con la etiqueta "ilustrativo" · botón "Generar cronograma". Sin factor para la combinación (RN-017): aviso naranja "Sin factor configurado para este negocio, producto y monto: pide a Riesgos que lo configure" y el botón deshabilitado.
+- **Parámetros:** monto y plazo (6, 9, 12, 18, 24) editables; **meses sin pago** (0–2, elegido en P-007; se puede cambiar aquí y genera una versión nueva); TEA y seguro (de `parametros`) y factor (el de la proyección: "Factor 0.85 · F-2026-01", o "Factor 0.80 · editado (sugerido 0.85)") **en solo lectura**, con la etiqueta "ilustrativo"; el factor se cambia en P-007 · botón "Generar cronograma". Si el factor cambió después de proyectar: aviso naranja "Cambiaste el factor: vuelve a proyectar" y el botón deshabilitado (RN-017).
 - **Solicitado vs. propuesto:** si el monto o el plazo difieren de lo que pidió el cliente, se muestran los dos ("Solicitado: S/ 30,000 · 12 meses → Propuesto: S/ 30,000 · 18 meses"). Lo solicitado no se sobrescribe.
 - **Modo demo:** botones de escenario "15,000 a 12" · "30,000 a 12" · "29,400 a 12" · "30,000 a 18" · "30,000 a 24", que cargan las respuestas grabadas de la API.
 - **Guion de la demo** (`PLN-PA-052`): el stress test se muestra con S/ 15,000 a 12. Con S/ 30,000 a 12 se muestra la inviabilidad y las sugerencias; al aplicar S/ 29,400 se muestra el aviso "Plan viable pero al límite" como valor de Planify (no como éxito), y se cierra con el plazo más seguro.
@@ -89,7 +91,7 @@ Ruta `/expedientes/:id/cronograma` · HU-009, HU-010
 - **Indicadores** (de `comparacion`): cuota fija · máx. cuota ÷ utilidad (fija / adaptada) · TCEA (fija / adaptada; viene en porcentaje) · intereses (fija / adaptada) · seguros (fija / adaptada). El rango de la cuota adaptada se muestra como la menor y la mayor `cuota` de la tabla (es elegir dos valores de la lista, no un cálculo).
 - **Stress test:** selector 0% / −10% / −20% / −30% / **El Niño** → "meses sobre capacidad: fija N · adaptada N" (0% de `comparacion.meses_sobre_capacidad`; −10% a −30% de `stress_test`; El Niño de su entrada en `stress_adicional`, mostrada tal cual, `PLN-PA-059`). El asesor de Caja Trujillo lo señaló como el riesgo climático clave de la zona. Otros escenarios de `stress_adicional` (retraso de campaña) se muestran debajo como lista.
 - **Gráfico** (Recharts): barras de capacidad, línea punteada de la cuota fija (`cuota_fija` de cada fila), línea de la cuota adaptada y puntos naranjas donde una cuota supera la capacidad del periodo. Los puntos se marcan solo sin estrés; con estrés, el gráfico no cambia y se leen los conteos del selector (la web no recalcula capacidades).
-- **Tabla:** N°, fecha, días, capacidad, cuota fija, cuota adaptada, seguro, interés, capital, saldo, fase y explicación (`explicacion`, en texto pequeño o al pasar el cursor). Columnas "Interés diferido" y "Seguro diferido" solo si alguna fila los trae > 0 (`PLN-RN-003`). Celdas de cuota mayores que la capacidad de su fila en naranja.
+- **Tabla:** N°, fecha, días, capacidad, cuota fija, cuota adaptada, seguro, interés, capital, saldo, fase y explicación (`explicacion`, en texto pequeño o al pasar el cursor). Columnas "Interés diferido" y "Seguro diferido" solo si alguna fila los trae > 0 (`PLN-RN-003`). Celdas de cuota mayores que la capacidad de su fila en naranja. Filas con `cuota` 0 por mes sin pago con la etiqueta "Sin pago".
 - **Botón:** "Generar reporte →" o "Reportar como inviable →" (este pide un comentario obligatorio del asesor, `PLN-RN-012`).
 
 ## P-009 · Reporte y decisión
@@ -99,7 +101,7 @@ Ruta `/expedientes/:id/reporte` · HU-011, HU-012, HU-013
 - **Recomendación** (`recomendacion_asesor`) y **criterio por fase** (`explicaciones_por_fase`: cima, transición, valle).
 - **Indicadores:** viable / no viable · monto y plazo · meses sobre capacidad (fija → adaptada) · alertas.
 - **Gráfico y cronograma** (los mismos de P-008, en solo lectura).
-- **Alertas** de la entrevista, la proyección, el cronograma y el reporte (`alertas`).
+- **Alertas** de la entrevista, la proyección, el cronograma y el reporte (`alertas`). Además, si el factor quedó por encima del sugerido: "Factor sobre la matriz: 0.95 (sugerido 0.85 · F-2026-01)" con el comentario del asesor (dato del expediente, RN-017).
 - **Bitácora:** lista de eventos (fecha, usuario, evento).
 - **Botones según el perfil y el estado:** Asesor: "Descargar PDF" · "Enviar a Riesgos". Riesgos: "Conforme" · "Observa" (con comentario obligatorio). Comité: "Aprueba" · "Observa" · "Rechaza" (solo en `en_comite`; con un plan no viable, "Aprueba" no aparece, `PLN-RN-061`). En `observado`, el Asesor ve el comentario y el botón "Corregir y volver a enviar" (el reenvío va a Riesgos, `PLN-RN-066`).
 - **CSS de impresión:** oculta los pasos, la consola y los botones; una página A4 vertical para el resumen e indicadores, y otra para el cronograma.

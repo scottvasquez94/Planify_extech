@@ -20,6 +20,7 @@ Como **Asesor** quiero registrar al cliente, su negocio y la solicitud para inic
 - **CA-2** DADO que escribo un documento de 8 dígitos, CUANDO guardo, ENTONCES se guarda enmascarado (`4•••••21`) y el número completo no se guarda en ninguna parte.
 - **CA-3** DADO un monto de 0 o un plazo fuera de la lista (6, 9, 12, 18, 24), CUANDO guardo, ENTONCES veo el error y no se crea nada.
 - **CA-4** DADO el campo distrito, CUANDO lo abro, ENTONCES solo puedo elegir uno de los 9 distritos soportados, y el CIIU solo de su catálogo; un valor fuera del catálogo lo rechaza la BD.
+- **CA-5** DADO estado civil "Casado" y 10 años en el sector, CUANDO guardo, ENTONCES se ven en el registro y en el reporte, y ninguna petición a la API los lleva (`PLN-RN-072`).
 
 ### PLN-HU-018 · Evalúo la voluntad de pago antes que la capacidad · *A-18, PLN-RN-070*
 Como **Asesor** quiero registrar las referencias del cliente y mi evaluación de su voluntad de pago para no avanzar con quien no va a pagar, aunque su negocio gane bien.
@@ -27,6 +28,8 @@ Como **Asesor** quiero registrar las referencias del cliente y mi evaluación de
 - **CA-2** DADO 1 sola referencia, CUANDO intento marcar Positiva, ENTONCES veo "Se necesitan al menos 2 referencias" y la BD lo rechaza aunque se llame directo.
 - **CA-3** DADO voluntad Observada, CUANDO intento continuar desde la validación con 0 pendientes, ENTONCES el botón está deshabilitado y la BD rechaza el paso a `validado`.
 - **CA-4** DADO voluntad Negativa, CUANDO la marco, ENTONCES veo "No se puede continuar: descarta el expediente" y el botón Descartar.
+- **CA-5** DADO el apartado Referencias, CUANDO agrego una, ENTONCES puedo elegir historial crediticio, redes sociales, vecinos, negocios cercanos o similares, proveedor, cliente, trabajo u otra.
+- **CA-6** DADO voluntad Positiva con 2 referencias (proveedor y vecino), CUANDO se genera el cronograma, ENTONCES la petición lleva `voluntad_pago: { estado: "favorable", referencias_verificadas: 2, fuente_referencias: "proveedor, vecino", … }` y un comentario con 8 dígitos seguidos lo rechaza la BD (`PLN-RN-073`).
 
 ### PLN-HU-019 · Descarto un expediente con motivo · *A-19, PLN-RN-071*
 Como **Asesor** quiero descartar un expediente que no conviene, dejando el motivo, para que quede auditado y no ocupe mi bandeja.
@@ -78,7 +81,10 @@ Como **Asesor** quiero que el asistente me guíe con hasta 6 preguntas y convier
 Como **Asesor** quiero ver la utilidad proyectada de cada mes del plazo con su fase y su confianza para explicar el ciclo al cliente.
 - **CA-1** DADO el caso dorado validado y entrevistado, CUANDO pulso "Proyectar", ENTONCES veo 12 periodos (feb 2027 a ene 2028) con la utilidad neta que devuelve la API, un gráfico de barras por fase y la tabla con ingresos, costos, utilidad, otras deudas, fase y confianza.
 - **CA-2** DADO la misma proyección, CUANDO la reviso, ENTONCES las cimas coinciden con lo declarado en la entrevista (dic a feb) y los valles incluyen abr, jun y ago (E-4 de `01`).
-- **CA-3** DADO cualquier proyección, CUANDO reviso la petición, ENTONCES lleva `aplicar_ajuste_climatico: false` y el `historico_mensual` tal cual sale de `v_historico_mensual`.
+- **CA-3** DADO cualquier proyección, CUANDO reviso la petición, ENTONCES lleva `aplicar_ajuste_climatico: false`, `aplicar_consulta_externa: false` y el `historico_mensual` tal cual sale de `v_historico_mensual`.
+- **CA-4** DADO el selector "Meses sin pago", CUANDO elijo 2 antes de proyectar, ENTONCES se guarda en el expediente; elegir 3 lo rechaza la BD (`PLN-RN-018`).
+- **CA-5** DADO el caso dorado, CUANDO llego a la proyección, ENTONCES veo el factor sugerido 0.85 · `F-2026-01`; CUANDO lo cambio a 0.80 sin comentario, ENTONCES no se guarda; con comentario, se guarda y la bitácora registra `factor_ajustado` 0.85 → 0.80; y un factor de 1, 0 o 1.2 lo rechazan el formulario y la BD (`PLN-RN-017`).
+- **CA-6** DADO la proyección generada, CUANDO miro el gráfico, ENTONCES veo dos líneas horizontales: utilidad neta estimada (`utilidad_promedio_historica`) y cuota límite (`cuota_limite_base`), con los valores de la API; y la petición llevó el `factor_capacidad` del expediente (`PLN-RN-019`).
 
 ### PLN-HU-009 · Genero el cronograma adaptado y lo comparo con la cuota fija · *A-9, A-11, PLN-RN-001…015*
 Como **Asesor** quiero un cronograma que respete la capacidad de cada mes y verlo junto a la cuota fija para defender la propuesta.
@@ -86,8 +92,9 @@ Como **Asesor** quiero un cronograma que respete la capacidad de cada mes y verl
 - **CA-2** DADO el mismo cronograma, CUANDO miro el gráfico, ENTONCES veo las barras de capacidad, la línea punteada de la cuota fija (`cuota_fija` de cada fila), la línea de la cuota adaptada y un punto naranja en el mes donde la cuota fija supera la capacidad (ago, con la proyección de la API).
 - **CA-3** DADO el mismo cronograma, CUANDO elijo el stress test −30%, ENTONCES veo los meses sobre capacidad de `stress_test` (fija 5 · adaptada 0). El cronograma no cambia.
 - **CA-4** DADO el mismo cronograma, CUANDO abro la tabla, ENTONCES cada fila muestra N°, fecha, días, capacidad, cuota fija, cuota adaptada, seguro, interés, capital, saldo, fase y explicación, y el saldo de la cuota 12 es 0.00. Si alguna fila trae interés o seguro diferidos, aparecen sus columnas.
-- **CA-5** DADO el caso dorado, CUANDO veo los parámetros, ENTONCES el factor es 0.85 con su versión `F-2026-01`; y DADO un CIIU sin factor configurado, CUANDO intento generar, ENTONCES veo "Sin factor configurado…" y no se llama a la API (`PLN-RN-017`).
+- **CA-5** DADO el caso dorado, CUANDO veo los parámetros, ENTONCES el factor es el de la proyección (0.85 · `F-2026-01`, o el editado con la marca "editado") en solo lectura, y la petición lleva ese `factor_capacidad`; DADO que cambié el factor después de proyectar, CUANDO intento generar, ENTONCES veo "Cambiaste el factor: vuelve a proyectar" y no se llama a la API; y DADO un CIIU sin factor configurado, CUANDO intento proyectar, ENTONCES veo "Sin factor configurado…" y no se llama a la API (`PLN-RN-017`).
 - **CA-6** DADO el mismo cronograma, CUANDO elijo "El Niño" en el stress test, ENTONCES veo los meses sobre capacidad del escenario El Niño que devuelve la API.
+- **CA-7** DADO 2 meses sin pago, CUANDO genero el cronograma, ENTONCES la petición lleva `max_meses_oportunidad_nula: 2` y `max_meses_diferimiento: 2`, y las filas con cuota 0 (a lo más 2) se ven con la etiqueta "Sin pago" (`PLN-RN-018`).
 
 ### PLN-HU-010 · Ajusto monto o plazo cuando el plan no es viable · *A-10, PLN-RN-012, PLN-RN-013*
 Como **Asesor** quiero saber por qué un plan no es viable y qué ajuste lo hace viable para decidir con el cliente.
@@ -164,5 +171,8 @@ Como **equipo** queremos mostrar que Planify sirve para otros negocios, no solo 
 | PLN-RN-065 | HU-017 |
 | PLN-RN-066 | HU-012 |
 | PLN-RN-016, 017 | HU-009, HU-010 |
-| PLN-RN-070 | HU-018 |
+| PLN-RN-018 | HU-008, HU-009 |
+| PLN-RN-019 | HU-008 |
+| PLN-RN-070, 073 | HU-018 |
+| PLN-RN-072 | HU-002 |
 | PLN-RN-071 | HU-019 |
