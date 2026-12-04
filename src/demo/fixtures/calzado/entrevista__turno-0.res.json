@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "turno": 0,
+  "max_preguntas": 6,
+  "preguntas_restantes": 6,
+  "entrada_tipo": "inicio",
+  "modelo_usado": "gemini-3.5-flash-lite",
+  "transcripcion": null,
+  "dato_extraido": {},
+  "entrevista_actualizada": {},
+  "siguiente_pregunta_id": "estacionalidad",
+  "siguiente_pregunta": "Cuénteme, en su negocio de fabricación de calzado, ¿cuáles son los meses del año en los que registra mayores ventas y cuáles son los meses más bajos?",
+  "completa": false,
+  "alertas": [],
+  "extract_by": [
+    {
+      "paso": "Entrevista (Turno 0/6)",
+      "nombre": "Captura adaptativa de estacionalidad y compromisos del cliente",
+      "ejecutado_por": "interview_turn_agent (gemini-3.5-flash-lite)",
+      "fuentes": [
+        "entrada=inicio",
+        "pii_guard=activo"
+      ],
+      "sustento": "Turno 0 (inicio) procesado; campos extraídos: ['inicio']; alertas=0.",
+      "detalle": {
+        "turno": 0,
+        "entrada_tipo": "inicio",
+        "campos_extraidos": [],
+        "completa": false
+      }
+    }
+  ]
+}

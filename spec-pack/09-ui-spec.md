@@ -5,6 +5,7 @@
 
 ## Reglas comunes
 
+- **Entrada y perfil** (`PLN-PA-080`): sin pantalla de login. Al abrir, la web entra sola (mensaje breve "Preparando la demo…" la primera vez). En la barra superior, en lugar del usuario, el selector **"Ver como: Asesor · Riesgos · Comité"**; al cambiarlo se vuelve a la bandeja de ese perfil.
 - **Pantalla modelo:** el lienzo "Planify · Prototipo actualizado". Estructura: barra superior blanca de 56 px (Planify, "← Bandeja", código del expediente, "Modo demo", usuario), pasos del expediente como stepper horizontal debajo de la barra, trabajo al centro en una tarjeta, consola de JSON a la derecha (opcional). Lo que se aparte del lienzo se anota aquí.
 - **Para qué sirve cada pantalla:** debajo del título, una línea en `tinta-2` que dice qué hace la pantalla y de dónde salen sus datos (la del lienzo). Sirve al asesor y a quien presenta la demo.
 - **Estilo** (guía visual `11`; tokens en `src/index.css` y nombres en `tailwind.config.ts`; **ningún color suelto** en los componentes): fondo `#FAFAFA`, tarjetas blancas con borde de 1 px `#EBEBEB`, tinta `#0A0A0A`, Geist y Geist Mono, botones de 36 px con radio 8 px, números tabulares. **Rojo `#E30613` solo para acción, selección y foco** (botón primario, paso activo, opción elegida); un solo botón primario por vista. Componentes de shadcn/ui con estos tokens.
@@ -34,13 +35,12 @@
 - **Confirmación** antes de lo que no se puede deshacer: enviar a Riesgos, conforme, aprueba y rechaza.
 - **Formato:** montos con separador de miles y 2 decimales en las tablas (`S/ 1,445.69`); sin decimales en los indicadores grandes (`S/ 1,446`); fechas `dd/MM/yyyy`; porcentajes sin decimales en los indicadores (`96%`) y con 1 en las tablas.
 - **Pie fijo** en las pantallas 5, 6 y 7 y en el PDF: "Simulación con datos sintéticos. TEA, factor y seguro son ilustrativos; no representan condiciones de Caja Trujillo." (`PLN-RN-053`).
-- **Modo demo:** etiqueta "Modo demo" en la franja superior cuando `VITE_MODO_DEMO=true`. Con la API real, etiqueta "API en línea" si `GET /health` responde `ok`. En modo demo solo se pueden probar los valores grabados: factor 0.80, 0.85 o 0.95, y 0, 1 o 2 meses sin pago. Con otro factor, aviso: "En la demo solo se pueden probar los factores 0.80, 0.85 y 0.95" y no se proyecta.
+- **Modo demo:** etiqueta "Modo demo" en la franja superior cuando `VITE_MODO_DEMO=true`. Con la API real, etiqueta "Conectado" si `GET /health` responde `ok` y "Sin conexión al cálculo" si no. **Los textos de pantalla no mencionan la API ni la base de datos** (lo pidió Scott el 2026-12-04): se dice "Planify" o "el servicio de cálculo". En modo demo solo se pueden probar los valores grabados: factor 0.80, 0.85 o 0.95, y 0, 1 o 2 meses sin pago. Con otro factor, aviso: "En la demo solo se pueden probar los factores 0.80, 0.85 y 0.95" y no se proyecta.
 - **Textos de la API:** `motivo`, `alertas`, `explicacion`, `restricciones_incumplidas`, `resumen_ejecutivo` y `recomendacion_asesor` se muestran tal cual, sin reescribirlos.
 - **Consola de JSON** (opcional, P3): panel derecho con pestañas Entrada / Salida / Expediente completo y botón Copiar. Se oculta con un interruptor "Ver API".
 
 ## P-001 · Login
-Ruta `/login` · HU-001
-- Correo y contraseña. Debajo, 3 botones de acceso rápido para la demo: "Entrar como Asesor", "como Riesgos" y "como Comité".
+**Fuera del MVP** (`PLN-PA-080`): solo si da el tiempo. Mientras tanto la web entra sola y el perfil se elige con "Ver como" (reglas comunes).
 
 ## P-002 · Bandeja de expedientes
 Ruta `/expedientes` · HU-001 · Se trae completa (pocos expedientes) y se filtra en el navegador.
@@ -98,9 +98,9 @@ Ruta `/expedientes/:id/proyeccion` · HU-008
 Ruta `/expedientes/:id/cronograma` · HU-009, HU-010
 - **Lo ya definido no se vuelve a pedir** (`PLN-PA-076`): monto y plazo vienen del expediente (Registro); factor y meses sin pago, de la proyección (P-007). Arriba, una sola línea en solo lectura: "S/ 15,000 · 12 meses · factor 0.85 · 0 meses sin pago · TEA 30% y seguro 0.08% ilustrativos", con el enlace "Cambiar en Proyección" · botón "Generar cronograma" (la única acción). Si el factor cambió después de proyectar: aviso naranja "Cambiaste el factor: vuelve a proyectar" y el botón deshabilitado (RN-017).
 - **Orden de la pantalla:** veredicto → 3 indicadores → gráfico → tabla resumida → secciones plegadas "Ver detalle de cada cuota", "Comparar cuota fija y adaptada" y "¿Y si caen las ventas?" (stress test).
-- **Monto o plazo distintos solo por propuesta de la API:** si el plan no es viable, los botones de `sugerencias` ("Aplicar S/ 29,400", "18 meses", "24 meses") generan una versión nueva con ese monto o plazo. El asesor no escribe otro monto ni elige otro plazo en esta pantalla.
+- **Monto o plazo distintos solo por propuesta de la API:** si el plan no es viable, los botones de `sugerencias` ("Aplicar S/ 29,300", "18 meses", "24 meses") generan una versión nueva con ese monto o plazo. El asesor no escribe otro monto ni elige otro plazo en esta pantalla.
 - **Solicitado vs. propuesto:** si el monto o el plazo difieren de lo que pidió el cliente, se muestran los dos ("Solicitado: S/ 30,000 · 12 meses → Propuesto: S/ 30,000 · 18 meses"). Lo solicitado no se sobrescribe.
-- **Guion de la demo** (`PLN-PA-052`): se usan **dos expedientes ya cargados** en la bandeja, sin botones de escenario: el caso dorado (S/ 15,000 a 12, viable; ahí se muestra el stress test) y el mismo negocio con S/ 30,000 a 12 (no viable). En el segundo, "Aplicar S/ 29,400" muestra el aviso "Plan viable pero al límite" como valor de Planify (no como éxito), y se cierra con "18 meses", el plazo más seguro.
+- **Guion de la demo** (`PLN-PA-052`): se usan **dos expedientes ya cargados** en la bandeja, sin botones de escenario: el caso dorado (S/ 15,000 a 12, viable; ahí se muestra el stress test) y el mismo negocio con S/ 30,000 a 12 (no viable). En el segundo, "Aplicar S/ 29,300" muestra el aviso "Plan viable pero al límite" como valor de Planify (no como éxito), y se cierra con "18 meses", el plazo más seguro.
 - **Datos cambiados:** si el asesor corrigió un mes o la entrevista (`PLN-RN-065`), aviso "Datos cambiados: vuelve a proyectar"; el cronograma anterior se ve como versión histórica.
 - **Veredicto:** aviso azul "Plan adaptado viable. Ninguna cuota supera 0.85 × utilidad. La cuota fija de S/ 1,446 supera la capacidad en 1 de 12 meses." (cifras de `comparacion`) **o** aviso naranja "Alerta de inviabilidad" con el texto de cada código de `restricciones_incumplidas`:
   - `capacidad_insuficiente` → "La capacidad de pago no alcanza para cancelar el crédito en el plazo"

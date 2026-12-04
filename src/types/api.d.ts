@@ -278,32 +278,32 @@ export interface components {
              * @description Utilidad disponible tras otras deudas y carga familiar (`capacidad_base`, mínimo 0) en soles.
              * @default 0.00
              */
-            utilidad_disponible: number | string;
+            utilidad_disponible?: number | string;
             /**
              * Macrociclo Soles
              * @description Valor monetario del macrociclo proyectado para el mes en soles.
              * @default 0.00
              */
-            macrociclo_soles: number | string;
+            macrociclo_soles?: number | string;
             /**
              * Multiplo Utilidad
              * @description Múltiplo macrociclo / utilidad neta base del periodo.
              * @default 1.00
              */
-            multiplo_utilidad: number | string;
+            multiplo_utilidad?: number | string;
             /**
              * Oportunidad Pago
              * @description Oportunidad de pago calculada en el Paso 5 (S/ 0.00 si no encaja la utilidad base).
              * @default 0.00
              */
-            oportunidad_pago: number | string;
+            oportunidad_pago?: number | string;
             /**
              * Estado Oportunidad
              * @description Clasificación de oportunidad de pago del mes.
              * @default normal
              * @enum {string}
              */
-            estado_oportunidad: "alta_multi_utilidad" | "normal" | "nula";
+            estado_oportunidad?: "alta_multi_utilidad" | "normal" | "nula";
             /**
              * Capacidad
              * @description Capacidad máxima efectiva de pago del periodo en soles.
@@ -350,25 +350,25 @@ export interface components {
              * @description Interés diferido sin capitalizar (en valles o meses con oportunidad nula).
              * @default 0.00
              */
-            interes_pendiente: number | string;
+            interes_pendiente?: number | string;
             /**
              * Seguro Pendiente
              * @description Seguro diferido sin capitalizar (en valles o meses con oportunidad nula).
              * @default 0.00
              */
-            seguro_pendiente: number | string;
+            seguro_pendiente?: number | string;
             /**
              * Ratio Cuota Utilidad
              * @description Relación Cuota / Utilidad disponible del periodo (0 si no hay utilidad ni cuota).
              * @default 0.0000
              */
-            ratio_cuota_utilidad: number | string;
+            ratio_cuota_utilidad?: number | string;
             /**
              * Explicacion
              * @description Explicación legible de por qué la cuota es alta, normal o nula.
              * @default
              */
-            explicacion: string;
+            explicacion?: string;
         };
         /**
          * AdaptedInstallment
@@ -400,32 +400,32 @@ export interface components {
              * @description Utilidad disponible tras otras deudas y carga familiar (`capacidad_base`, mínimo 0) en soles.
              * @default 0.00
              */
-            utilidad_disponible: string;
+            utilidad_disponible?: string;
             /**
              * Macrociclo Soles
              * @description Valor monetario del macrociclo proyectado para el mes en soles.
              * @default 0.00
              */
-            macrociclo_soles: string;
+            macrociclo_soles?: string;
             /**
              * Multiplo Utilidad
              * @description Múltiplo macrociclo / utilidad neta base del periodo.
              * @default 1.00
              */
-            multiplo_utilidad: string;
+            multiplo_utilidad?: string;
             /**
              * Oportunidad Pago
              * @description Oportunidad de pago calculada en el Paso 5 (S/ 0.00 si no encaja la utilidad base).
              * @default 0.00
              */
-            oportunidad_pago: string;
+            oportunidad_pago?: string;
             /**
              * Estado Oportunidad
              * @description Clasificación de oportunidad de pago del mes.
              * @default normal
              * @enum {string}
              */
-            estado_oportunidad: "alta_multi_utilidad" | "normal" | "nula";
+            estado_oportunidad?: "alta_multi_utilidad" | "normal" | "nula";
             /**
              * Capacidad
              * @description Capacidad máxima efectiva de pago del periodo en soles.
@@ -472,25 +472,25 @@ export interface components {
              * @description Interés diferido sin capitalizar (en valles o meses con oportunidad nula).
              * @default 0.00
              */
-            interes_pendiente: string;
+            interes_pendiente?: string;
             /**
              * Seguro Pendiente
              * @description Seguro diferido sin capitalizar (en valles o meses con oportunidad nula).
              * @default 0.00
              */
-            seguro_pendiente: string;
+            seguro_pendiente?: string;
             /**
              * Ratio Cuota Utilidad
              * @description Relación Cuota / Utilidad disponible del periodo (0 si no hay utilidad ni cuota).
              * @default 0.0000
              */
-            ratio_cuota_utilidad: string;
+            ratio_cuota_utilidad?: string;
             /**
              * Explicacion
              * @description Explicación legible de por qué la cuota es alta, normal o nula.
              * @default
              */
-            explicacion: string;
+            explicacion?: string;
         };
         /**
          * AdvisorChatRequest
@@ -541,7 +541,7 @@ export interface components {
              * @description Código de estado HTTP lógico.
              * @default 200
              */
-            status: number;
+            status?: number;
             /**
              * Session Id
              * @description ID de la sesión.
@@ -570,74 +570,74 @@ export interface components {
              * @description Monto del crédito solicitado en soles.
              * @default 10000
              */
-            monto: number | string;
+            monto?: number | string;
             /**
              * Plazo Meses
              * @description Plazo total en meses.
              * @default 12
              */
-            plazo_meses: number;
+            plazo_meses?: number;
             /**
              * Tea
              * @description TEA decimal (ej. 0.30 para 30%).
              * @default 0.30
              */
-            tea: number | string;
+            tea?: number | string;
             /**
              * Factor Capacidad
              * @description Factor de cuota límite (< 1).
              * @default 0.80
              */
-            factor_capacidad: number | string;
+            factor_capacidad?: number | string;
             /**
              * Desembolso
              * @description Fecha de desembolso AAAA-MM-DD.
              * @default 2027-01-15
              */
-            desembolso: string;
+            desembolso?: string;
             /**
              * Modo Oportunidad
              * @description Regla de oportunidad de pago.
              * @default continuo_umbral
              * @enum {string}
              */
-            modo_oportunidad: "continuo_umbral" | "multiplo_entero" | "capacidad_lineal";
+            modo_oportunidad?: "continuo_umbral" | "multiplo_entero" | "capacidad_lineal";
             /**
              * Expediente Id
              * @description Identificador del expediente.
              * @default EXP-EXCEL
              */
-            expediente_id: string;
+            expediente_id?: string;
             /**
              * Nombre
              * @description Nombre comercial del negocio.
              * @default Negocio MYPE
              */
-            nombre: string;
+            nombre?: string;
             /**
              * Actividad
              * @description Sector del negocio del cliente.
              * @default Fabricación de calzado
              */
-            actividad: string;
+            actividad?: string;
             /**
              * Ciiu
              * @description Código CIIU de 4 dígitos del sector del cliente.
              * @default 1520
              */
-            ciiu: string;
+            ciiu?: string;
             /**
              * Distrito
              * @description Distrito de La Libertad (9 distritos soportados).
              * @default El Porvenir
              */
-            distrito: string;
+            distrito?: string;
             /**
              * Provincia
              * @description Provincia donde opera el negocio.
              * @default Trujillo
              */
-            provincia: string;
+            provincia?: string;
             /**
              * Actividad Zona
              * @description Actividad económica principal de la zona (opcional).
@@ -654,38 +654,58 @@ export interface components {
              * @default microempresa
              * @enum {string}
              */
-            tipo_negocio: "microempresa" | "pequena_empresa" | "mediana_empresa" | "informal";
+            tipo_negocio?: "microempresa" | "pequena_empresa" | "mediana_empresa" | "informal";
             /**
              * Producto
              * @description Producto crediticio.
              * @default Capital de trabajo MYPE
              */
-            producto: string;
+            producto?: string;
             /**
              * Voluntad Pago Estado
              * @description Veredicto de voluntad de pago del asesor (prioridad #1).
              * @default favorable
              * @enum {string}
              */
-            voluntad_pago_estado: "favorable" | "observada" | "desfavorable";
+            voluntad_pago_estado?: "favorable" | "observada" | "desfavorable";
             /**
              * Voluntad Pago Resumen
              * @description Resumen de referencias laborales/comerciales del asesor.
              * @default
              */
-            voluntad_pago_resumen: string;
+            voluntad_pago_resumen?: string;
+            /**
+             * Riesgo Seguridad Estado
+             * @description Opcional: estado de seguridad territorial/extorsión observado por el asesor.
+             */
+            riesgo_seguridad_estado?: ("sin_incidencia" | "zona_riesgo" | "amenaza_activa") | null;
+            /**
+             * Tipo Local
+             * @description Opcional: modalidad física del local para calibrar exposición de seguridad.
+             */
+            tipo_local?: ("puerta_abierta" | "galeria_vigilada" | "puerta_cerrada") | null;
+            /**
+             * Horario Restringido
+             * @description Opcional: True si la inseguridad zonal obliga a cerrar temprano.
+             */
+            horario_restringido?: boolean | null;
+            /**
+             * Riesgo Seguridad Observacion
+             * @description Opcional: observación cualitativa de seguridad sin PII.
+             */
+            riesgo_seguridad_observacion?: string | null;
             /**
              * Aplicar Ajuste Climatico
              * @description Aplicar ajuste climático en vivo.
              * @default true
              */
-            aplicar_ajuste_climatico: boolean;
+            aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
              * @description Consultar en vivo INEI (BCRP), SBS y Cámara de Comercio.
              * @default true
              */
-            aplicar_consulta_externa: boolean;
+            aplicar_consulta_externa?: boolean;
         };
         /** Body_extract_ocr_document_agent_ocr_post */
         Body_extract_ocr_document_agent_ocr_post: {
@@ -699,13 +719,13 @@ export interface components {
              * @description Año objetivo de evaluación para detectar fechas fuera de rango.
              * @default 2026
              */
-            anio_evaluado: number;
+            anio_evaluado?: number;
             /**
              * Documento Id
              * @description ID opcional del documento asignado por el backend.
              * @default
              */
-            documento_id: string;
+            documento_id?: string;
         };
         /** Body_process_interview_voice_turn_agent_entrevista_voz_post */
         Body_process_interview_voice_turn_agent_entrevista_voz_post: {
@@ -737,31 +757,31 @@ export interface components {
              * @description Nombre comercial del negocio.
              * @default Negocio MYPE
              */
-            nombre: string;
+            nombre?: string;
             /**
              * Actividad
              * @description Sector del negocio del cliente.
              * @default Fabricación de calzado
              */
-            actividad: string;
+            actividad?: string;
             /**
              * Ciiu
              * @description Código CIIU de 4 dígitos del sector del cliente.
              * @default 1520
              */
-            ciiu: string;
+            ciiu?: string;
             /**
              * Distrito
              * @description Distrito de La Libertad (9 distritos soportados).
              * @default El Porvenir
              */
-            distrito: string;
+            distrito?: string;
             /**
              * Provincia
              * @description Provincia donde opera el negocio.
              * @default Trujillo
              */
-            provincia: string;
+            provincia?: string;
             /**
              * Actividad Zona
              * @description Actividad económica principal de la zona (opcional).
@@ -778,63 +798,83 @@ export interface components {
              * @default microempresa
              * @enum {string}
              */
-            tipo_negocio: "microempresa" | "pequena_empresa" | "mediana_empresa" | "informal";
+            tipo_negocio?: "microempresa" | "pequena_empresa" | "mediana_empresa" | "informal";
             /**
              * Producto
              * @description Producto crediticio.
              * @default Capital de trabajo MYPE
              */
-            producto: string;
+            producto?: string;
             /**
              * Voluntad Pago Estado
              * @description Veredicto de voluntad de pago del asesor (prioridad #1).
              * @default favorable
              * @enum {string}
              */
-            voluntad_pago_estado: "favorable" | "observada" | "desfavorable";
+            voluntad_pago_estado?: "favorable" | "observada" | "desfavorable";
             /**
              * Voluntad Pago Resumen
              * @description Resumen de referencias laborales/comerciales del asesor.
              * @default
              */
-            voluntad_pago_resumen: string;
+            voluntad_pago_resumen?: string;
+            /**
+             * Riesgo Seguridad Estado
+             * @description Opcional: estado de seguridad territorial/extorsión observado por el asesor.
+             */
+            riesgo_seguridad_estado?: ("sin_incidencia" | "zona_riesgo" | "amenaza_activa") | null;
+            /**
+             * Tipo Local
+             * @description Opcional: modalidad física del local para calibrar exposición de seguridad.
+             */
+            tipo_local?: ("puerta_abierta" | "galeria_vigilada" | "puerta_cerrada") | null;
+            /**
+             * Horario Restringido
+             * @description Opcional: True si la inseguridad zonal obliga a cerrar temprano.
+             */
+            horario_restringido?: boolean | null;
+            /**
+             * Riesgo Seguridad Observacion
+             * @description Opcional: observación cualitativa de seguridad sin PII.
+             */
+            riesgo_seguridad_observacion?: string | null;
             /**
              * Plazo Meses
              * @description Plazo en meses.
              * @default 12
              */
-            plazo_meses: number;
+            plazo_meses?: number;
             /**
              * Desembolso
              * @description Fecha estimada de desembolso AAAA-MM-DD.
              * @default 2027-01-15
              */
-            desembolso: string;
+            desembolso?: string;
             /**
              * Factor Capacidad
              * @description Factor de cuota límite (< 1).
              * @default 0.80
              */
-            factor_capacidad: number | string;
+            factor_capacidad?: number | string;
             /**
              * Modo Oportunidad
              * @description Regla de oportunidad de pago del Paso 5.
              * @default continuo_umbral
              * @enum {string}
              */
-            modo_oportunidad: "continuo_umbral" | "multiplo_entero";
+            modo_oportunidad?: "continuo_umbral" | "multiplo_entero";
             /**
              * Aplicar Ajuste Climatico
              * @description Aplicar ajuste climático en vivo.
              * @default true
              */
-            aplicar_ajuste_climatico: boolean;
+            aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
              * @description Consultar en vivo INEI (BCRP), SBS y Cámara de Comercio.
              * @default true
              */
-            aplicar_consulta_externa: boolean;
+            aplicar_consulta_externa?: boolean;
         };
         /**
          * BusinessContext
@@ -866,7 +906,7 @@ export interface components {
              * @description Provincia donde opera el negocio.
              * @default Trujillo
              */
-            provincia: string;
+            provincia?: string;
             /**
              * Actividad Zona
              * @description Actividad económica principal de la zona/distrito (ej. Calzado). Si se omite se infiere por distrito.
@@ -883,37 +923,37 @@ export interface components {
              * @default microempresa
              * @enum {string}
              */
-            tipo_negocio: "microempresa" | "pequena_empresa" | "mediana_empresa" | "informal";
+            tipo_negocio?: "microempresa" | "pequena_empresa" | "mediana_empresa" | "informal";
             /**
              * Antiguedad Anios
              * @description Antigüedad del negocio en años.
              * @default 1
              */
-            antiguedad_anios: number | string;
+            antiguedad_anios?: number | string;
             /**
              * Regimen
              * @description Régimen tributario o condición formal/informal.
              * @default RUS
              */
-            regimen: string;
+            regimen?: string;
             /**
              * Trabajadores
              * @description Cantidad de trabajadores del negocio.
              * @default 1
              */
-            trabajadores: number;
+            trabajadores?: number;
             /**
              * Destino Credito
              * @description Destino declarado del crédito solicitado.
              * @default
              */
-            destino_credito: string;
+            destino_credito?: string;
             /**
              * Producto
              * @description Nombre del producto crediticio.
              * @default Capital de trabajo MYPE
              */
-            producto: string;
+            producto?: string;
             /**
              * Utilidad Neta Mensual
              * @description Utilidad neta mensual base estimada por el asesor financiero en soles (ej. 1000).
@@ -921,6 +961,8 @@ export interface components {
             utilidad_neta_mensual?: (number | string) | null;
             /** @description Evaluación de voluntad de pago (prioridad #1 del análisis del asesor). */
             voluntad_pago?: components["schemas"]["WillingnessAssessment"] | null;
+            /** @description Evaluación opcional de riesgo de seguridad territorial/extorsión (si se omite, el backend investiga por distrito y sector). */
+            riesgo_seguridad?: components["schemas"]["SecurityRiskAssessment"] | null;
         };
         /**
          * CommitteeReportRequest
@@ -932,7 +974,7 @@ export interface components {
              * @description Identificador del expediente.
              * @default EXP-STATELESS
              */
-            expediente_id: string;
+            expediente_id?: string;
             /** @description Contexto del negocio evaluado. */
             negocio: components["schemas"]["BusinessContext"];
             /** @description Proyección del ciclo ya calculada. */
@@ -950,7 +992,7 @@ export interface components {
              * @description Código de estado HTTP lógico.
              * @default 200
              */
-            status: number;
+            status?: number;
             /**
              * Expediente Id
              * @description ID del expediente.
@@ -966,7 +1008,7 @@ export interface components {
              * @description Trazabilidad de generación de la narrativa.
              * @default pasarela_ia (solo redacta con cifras calculadas)
              */
-            narrativa_generada_por: string;
+            narrativa_generada_por?: string;
             /**
              * Viable
              * @description Viabilidad crediticia de la operación.
@@ -994,7 +1036,7 @@ export interface components {
              * @description Recomendación al Asesor de Negocios / Comité.
              * @default
              */
-            recomendacion_asesor: string;
+            recomendacion_asesor?: string;
             /**
              * Explicaciones Por Fase
              * @description Criterio de amortización explicado por fase.
@@ -1049,7 +1091,7 @@ export interface components {
              * @default continuo_umbral
              * @enum {string}
              */
-            modo_oportunidad: "continuo_umbral" | "multiplo_entero" | "capacidad_lineal";
+            modo_oportunidad?: "continuo_umbral" | "multiplo_entero" | "capacidad_lineal";
             /**
              * Max Meses Diferimiento
              * @description Tope máximo de meses diferidos por insolvencia/falta de caja (null usa política por defecto).
@@ -1065,7 +1107,7 @@ export interface components {
              * @description Tasa mensual referencial de seguro de desgravamen sobre saldo.
              * @default 0.0008
              */
-            seguro_desgravamen_mensual: number | string;
+            seguro_desgravamen_mensual?: number | string;
             /**
              * Desembolso
              * @description Fecha de desembolso en formato AAAA-MM-DD.
@@ -1082,37 +1124,37 @@ export interface components {
              * @default mensual_fijo
              * @enum {string}
              */
-            modo_seguro: "mensual_fijo" | "exacto_360";
+            modo_seguro?: "mensual_fijo" | "exacto_360";
             /**
              * Seguro Adicional Anual
              * @description Tasa anual de seguro multirriesgo o vivienda (opcional).
              * @default 0
              */
-            seguro_adicional_anual: number | string;
+            seguro_adicional_anual?: number | string;
             /**
              * Valor Asegurable
              * @description Valor asegurable en soles para multirriesgo/vivienda.
              * @default 0
              */
-            valor_asegurable: number | string;
+            valor_asegurable?: number | string;
             /**
              * Max Concentracion Capital
              * @description Porcentaje máximo del capital amortizable en una sola cuota.
              * @default 0.35
              */
-            max_concentracion_capital: number | string;
+            max_concentracion_capital?: number | string;
             /**
              * Tea Max Bcrp
              * @description Tope máximo permitido de TEA según BCRP (editable).
              * @default 1.12
              */
-            tea_max_bcrp: number | string;
+            tea_max_bcrp?: number | string;
             /**
              * Permitir Simulacion Con Voluntad Desfavorable
              * @description Solo True para simulaciones académicas; en admisión real voluntad desfavorable bloquea el crédito.
              * @default false
              */
-            permitir_simulacion_con_voluntad_desfavorable: boolean;
+            permitir_simulacion_con_voluntad_desfavorable?: boolean;
         };
         /**
          * CreditParameters
@@ -1155,7 +1197,7 @@ export interface components {
              * @default continuo_umbral
              * @enum {string}
              */
-            modo_oportunidad: "continuo_umbral" | "multiplo_entero" | "capacidad_lineal";
+            modo_oportunidad?: "continuo_umbral" | "multiplo_entero" | "capacidad_lineal";
             /**
              * Max Meses Diferimiento
              * @description Tope máximo de meses diferidos por insolvencia/falta de caja (null usa política por defecto).
@@ -1171,7 +1213,7 @@ export interface components {
              * @description Tasa mensual referencial de seguro de desgravamen sobre saldo.
              * @default 0.0008
              */
-            seguro_desgravamen_mensual: string;
+            seguro_desgravamen_mensual?: string;
             /**
              * Desembolso
              * @description Fecha de desembolso en formato AAAA-MM-DD.
@@ -1188,37 +1230,37 @@ export interface components {
              * @default mensual_fijo
              * @enum {string}
              */
-            modo_seguro: "mensual_fijo" | "exacto_360";
+            modo_seguro?: "mensual_fijo" | "exacto_360";
             /**
              * Seguro Adicional Anual
              * @description Tasa anual de seguro multirriesgo o vivienda (opcional).
              * @default 0
              */
-            seguro_adicional_anual: string;
+            seguro_adicional_anual?: string;
             /**
              * Valor Asegurable
              * @description Valor asegurable en soles para multirriesgo/vivienda.
              * @default 0
              */
-            valor_asegurable: string;
+            valor_asegurable?: string;
             /**
              * Max Concentracion Capital
              * @description Porcentaje máximo del capital amortizable en una sola cuota.
              * @default 0.35
              */
-            max_concentracion_capital: string;
+            max_concentracion_capital?: string;
             /**
              * Tea Max Bcrp
              * @description Tope máximo permitido de TEA según BCRP (editable).
              * @default 1.12
              */
-            tea_max_bcrp: string;
+            tea_max_bcrp?: string;
             /**
              * Permitir Simulacion Con Voluntad Desfavorable
              * @description Solo True para simulaciones académicas; en admisión real voluntad desfavorable bloquea el crédito.
              * @default false
              */
-            permitir_simulacion_con_voluntad_desfavorable: boolean;
+            permitir_simulacion_con_voluntad_desfavorable?: boolean;
         };
         /**
          * CycleSummary
@@ -1245,19 +1287,19 @@ export interface components {
              * @description Meses con oportunidad multi-utilidad (>= 1.30×).
              * @default 0
              */
-            meses_oportunidad_alta: number;
+            meses_oportunidad_alta?: number;
             /**
              * Meses Oportunidad Normal
              * @description Meses con oportunidad normal (1.00× a < 1.30×).
              * @default 0
              */
-            meses_oportunidad_normal: number;
+            meses_oportunidad_normal?: number;
             /**
              * Meses Oportunidad Nula
              * @description Meses donde el macrociclo no encaja la utilidad base (oportunidad = S/ 0).
              * @default 0
              */
-            meses_oportunidad_nula: number;
+            meses_oportunidad_nula?: number;
             /**
              * Confianza Media
              * @description Índice cuantitativo de confianza promedio del modelo (0 a 1).
@@ -1289,19 +1331,19 @@ export interface components {
              * @description Meses con oportunidad multi-utilidad (>= 1.30×).
              * @default 0
              */
-            meses_oportunidad_alta: number;
+            meses_oportunidad_alta?: number;
             /**
              * Meses Oportunidad Normal
              * @description Meses con oportunidad normal (1.00× a < 1.30×).
              * @default 0
              */
-            meses_oportunidad_normal: number;
+            meses_oportunidad_normal?: number;
             /**
              * Meses Oportunidad Nula
              * @description Meses donde el macrociclo no encaja la utilidad base (oportunidad = S/ 0).
              * @default 0
              */
-            meses_oportunidad_nula: number;
+            meses_oportunidad_nula?: number;
             /**
              * Confianza Media
              * @description Índice cuantitativo de confianza promedio del modelo (0 a 1).
@@ -1318,7 +1360,7 @@ export interface components {
              * @description Código de estado HTTP lógico.
              * @default 200
              */
-            status: number;
+            status?: number;
             /**
              * Documento Id
              * @description ID del documento procesado.
@@ -1329,7 +1371,7 @@ export interface components {
              * @description Estado final del procesamiento.
              * @default extraido
              */
-            estado: string;
+            estado?: string;
             /**
              * Latencia Ms
              * @description Tiempo de procesamiento en milisegundos.
@@ -1347,7 +1389,7 @@ export interface components {
              * @description Indica si la salida cumple el schema esperado.
              * @default true
              */
-            esquema_validado: boolean;
+            esquema_validado?: boolean;
             /**
              * Historico Mensual
              * @description Histórico mensual consolidado listo para `/agent/proyeccion` o `/agent/evaluar`.
@@ -1387,7 +1429,7 @@ export interface components {
              * @description Horizonte de proyección en meses.
              * @default 12
              */
-            plazo_meses: number;
+            plazo_meses?: number;
             /**
              * Desembolso
              * @description Fecha estimada de desembolso en formato AAAA-MM-DD.
@@ -1414,19 +1456,19 @@ export interface components {
              * @default continuo_umbral
              * @enum {string}
              */
-            modo_oportunidad: "continuo_umbral" | "multiplo_entero";
+            modo_oportunidad?: "continuo_umbral" | "multiplo_entero";
             /**
              * Aplicar Ajuste Climatico
              * @description Indica si se aplica ajuste por riesgo climático (OpenWeather / El Niño).
              * @default true
              */
-            aplicar_ajuste_climatico: boolean;
+            aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
              * @description Indica si se consulta en vivo INEI (vía API BCRP), SBS y Cámara de Comercio.
              * @default true
              */
-            aplicar_consulta_externa: boolean;
+            aplicar_consulta_externa?: boolean;
         };
         /**
          * EstimateCycleResponse
@@ -1439,7 +1481,7 @@ export interface components {
              * @default success
              * @enum {string}
              */
-            status: "success" | "error";
+            status?: "success" | "error";
             /**
              * Proyeccion Id
              * @description Identificador único de la proyección.
@@ -1453,18 +1495,21 @@ export interface components {
             /**
              * Utilidad Promedio Historica
              * @description Utilidad neta mensual base en soles (histórica o estimada por asesor).
+             * @default 0.00
              */
-            utilidad_promedio_historica?: number | string | null;
+            utilidad_promedio_historica?: number | string;
             /**
              * Factor Aplicado
              * @description Factor configurable (< 1) aplicado para estimar cuotas límite y oportunidades.
+             * @default 0.0000
              */
-            factor_aplicado?: number | string | null;
+            factor_aplicado?: number | string;
             /**
              * Cuota Limite Base
              * @description Cuota límite mensual base (utilidad_base × factor_aplicado) en soles.
+             * @default 0.00
              */
-            cuota_limite_base?: number | string | null;
+            cuota_limite_base?: number | string;
             /**
              * Sector Cliente
              * @description Sector económico del negocio del cliente.
@@ -1504,6 +1549,13 @@ export interface components {
                 [key: string]: unknown;
             };
             /**
+             * Contexto Seguridad
+             * @description Evaluación de seguridad territorial y riesgo de extorsión (continuidad operativa y ajuste prudencial de factor).
+             */
+            contexto_seguridad?: {
+                [key: string]: unknown;
+            };
+            /**
              * Alertas
              * @description Alertas de voluntad de pago, mercado, clima o discrepancias.
              */
@@ -1530,7 +1582,7 @@ export interface components {
              * @default success
              * @enum {string}
              */
-            status: "success" | "error";
+            status?: "success" | "error";
             /**
              * Proyeccion Id
              * @description Identificador único de la proyección.
@@ -1544,18 +1596,21 @@ export interface components {
             /**
              * Utilidad Promedio Historica
              * @description Utilidad neta mensual base en soles (histórica o estimada por asesor).
+             * @default 0.00
              */
-            utilidad_promedio_historica?: string | null;
+            utilidad_promedio_historica?: string;
             /**
              * Factor Aplicado
              * @description Factor configurable (< 1) aplicado para estimar cuotas límite y oportunidades.
+             * @default 0.0000
              */
-            factor_aplicado?: string | null;
+            factor_aplicado?: string;
             /**
              * Cuota Limite Base
              * @description Cuota límite mensual base (utilidad_base × factor_aplicado) en soles.
+             * @default 0.00
              */
-            cuota_limite_base?: string | null;
+            cuota_limite_base?: string;
             /**
              * Sector Cliente
              * @description Sector económico del negocio del cliente.
@@ -1592,6 +1647,13 @@ export interface components {
              * @description Consulta externa a INEI (BCRP), SBS y Cámara de Comercio sobre el negocio.
              */
             inteligencia_mercado?: {
+                [key: string]: unknown;
+            };
+            /**
+             * Contexto Seguridad
+             * @description Evaluación de seguridad territorial y riesgo de extorsión (continuidad operativa y ajuste prudencial de factor).
+             */
+            contexto_seguridad?: {
                 [key: string]: unknown;
             };
             /**
@@ -1663,7 +1725,7 @@ export interface components {
              * @description Suma total mensual de gastos fijos en soles.
              * @default 0
              */
-            total_mensual: number | string;
+            total_mensual?: number | string;
         };
         /**
          * FixedExpensesInterview
@@ -1680,7 +1742,7 @@ export interface components {
              * @description Suma total mensual de gastos fijos en soles.
              * @default 0
              */
-            total_mensual: string;
+            total_mensual?: string;
         };
         /**
          * FixedVsAdaptedFloat
@@ -1740,7 +1802,7 @@ export interface components {
              * @description ID del expediente.
              * @default EXP-STATELESS
              */
-            expediente_id: string;
+            expediente_id?: string;
             /** @description Contexto del negocio. */
             negocio: components["schemas"]["BusinessContext"];
             /**
@@ -1769,13 +1831,13 @@ export interface components {
              * @description Aplicar ajuste climático de OpenWeather.
              * @default true
              */
-            aplicar_ajuste_climatico: boolean;
+            aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
              * @description Aplicar consulta externa en vivo a INEI (BCRP), SBS y Cámara de Comercio.
              * @default true
              */
-            aplicar_consulta_externa: boolean;
+            aplicar_consulta_externa?: boolean;
         };
         /**
          * FullEvaluationResponse
@@ -1787,7 +1849,7 @@ export interface components {
              * @description Código de estado HTTP lógico.
              * @default 200
              */
-            status: number;
+            status?: number;
             /**
              * Expediente Id
              * @description ID del expediente.
@@ -1986,7 +2048,7 @@ export interface components {
              * @description Número de turno (0 inicia la entrevista; 1..6 procesa respuesta).
              * @default 0
              */
-            turno: number;
+            turno?: number;
             /**
              * Pregunta Id
              * @description ID de la pregunta respondida; omitir en turno 0.
@@ -2012,7 +2074,7 @@ export interface components {
              * @description MIME type del audio (audio/webm, audio/ogg, audio/mp3, audio/wav).
              * @default audio/webm
              */
-            audio_mime_type: string;
+            audio_mime_type?: string;
             /**
              * Entrevista Acumulada
              * @description Datos estructurados acumulados de turnos anteriores.
@@ -2035,7 +2097,7 @@ export interface components {
              * @description Nombre del cliente usado solo localmente para anonimizarlo antes del LLM.
              * @default
              */
-            nombres_cliente_pii: string;
+            nombres_cliente_pii?: string;
             /** @description Configuración de la pasarela IA y enmascarado PII. */
             pasarela_ia?: components["schemas"]["PasarelaIAConfig"];
         };
@@ -2049,7 +2111,7 @@ export interface components {
              * @description Código de estado HTTP lógico.
              * @default 200
              */
-            status: number;
+            status?: number;
             /**
              * Turno
              * @description Turno procesado (0..6).
@@ -2060,7 +2122,7 @@ export interface components {
              * @description Límite máximo de preguntas de entrevista.
              * @default 6
              */
-            max_preguntas: number;
+            max_preguntas?: number;
             /**
              * Preguntas Restantes
              * @description Cantidad de preguntas restantes disponibles.
@@ -2156,7 +2218,9 @@ export interface components {
              * @description Carga familiar mensual estimada en soles (persona natural/RUS).
              * @default 0
              */
-            carga_familiar_mensual: number | string;
+            carga_familiar_mensual?: number | string;
+            /** @description Señal de riesgo de seguridad/extorsión detectada pasivamente en entrevista (sin tratarla como gasto). */
+            riesgo_seguridad?: components["schemas"]["SecurityRiskAssessment"] | null;
         };
         /**
          * InterviewConsolidated
@@ -2192,7 +2256,9 @@ export interface components {
              * @description Carga familiar mensual estimada en soles (persona natural/RUS).
              * @default 0
              */
-            carga_familiar_mensual: string;
+            carga_familiar_mensual?: string;
+            /** @description Señal de riesgo de seguridad/extorsión detectada pasivamente en entrevista (sin tratarla como gasto). */
+            riesgo_seguridad?: components["schemas"]["SecurityRiskAssessment"] | null;
         };
         /**
          * MacrocyclePosition
@@ -2333,7 +2399,7 @@ export interface components {
              * @description Nivel de confianza documental u OCR (0 a 1).
              * @default 1
              */
-            confianza: number | string;
+            confianza?: number | string;
         };
         /**
          * MonthlyHistoryItem
@@ -2370,7 +2436,7 @@ export interface components {
              * @description Nivel de confianza documental u OCR (0 a 1).
              * @default 1
              */
-            confianza: string;
+            confianza?: string;
         };
         /**
          * OcrMovement
@@ -2418,7 +2484,7 @@ export interface components {
              * @description Origen de la extracción.
              * @default ocr
              */
-            origen: string;
+            origen?: string;
             /**
              * Alerta
              * @description Código de anomalía: fecha_fuera_de_rango, atipico o baja_confianza_ocr (null si está bien).
@@ -2466,7 +2532,7 @@ export interface components {
              * @description ID de la proyección utilizada.
              * @default PRY-STATELESS
              */
-            proyeccion_id: string;
+            proyeccion_id?: string;
             /**
              * Periodos
              * @description Periodos proyectados del macrociclo económico.
@@ -2476,6 +2542,13 @@ export interface components {
             parametros: components["schemas"]["CreditParameters-Input"];
             /** @description Evaluación de voluntad de pago del asesor (prioridad #1). */
             voluntad_pago?: components["schemas"]["WillingnessAssessment"] | null;
+            /** @description Evaluación opcional de seguridad territorial/extorsión (amenaza_activa bloquea admisión). */
+            riesgo_seguridad?: components["schemas"]["SecurityRiskAssessment"] | null;
+            /**
+             * Nivel Riesgo Seguridad
+             * @description Nivel consolidado de riesgo de seguridad territorial heredado de la proyección (para stress test operativo).
+             */
+            nivel_riesgo_seguridad?: ("bajo" | "medio" | "alto" | "critico") | null;
             /** @description Configuración del optimizador. */
             optimizador?: components["schemas"]["OptimizerConfig"];
             /**
@@ -2500,7 +2573,7 @@ export interface components {
              * @default success
              * @enum {string}
              */
-            status: "success" | "error";
+            status?: "success" | "error";
             /** @description Parámetros crediticios evaluados. */
             parametros?: components["schemas"]["CreditParameters-Input"] | null;
             /**
@@ -2508,7 +2581,7 @@ export interface components {
              * @description True si cumple todas las restricciones de riesgo y voluntad.
              * @default false
              */
-            viable: boolean;
+            viable?: boolean;
             /**
              * Restricciones Incumplidas
              * @description Detalle de políticas incumplidas cuando viable es False.
@@ -2567,7 +2640,7 @@ export interface components {
              * @default success
              * @enum {string}
              */
-            status: "success" | "error";
+            status?: "success" | "error";
             /** @description Parámetros crediticios evaluados. */
             parametros?: components["schemas"]["CreditParameters-Output"] | null;
             /**
@@ -2575,7 +2648,7 @@ export interface components {
              * @description True si cumple todas las restricciones de riesgo y voluntad.
              * @default false
              */
-            viable: boolean;
+            viable?: boolean;
             /**
              * Restricciones Incumplidas
              * @description Detalle de políticas incumplidas cuando viable es False.
@@ -2633,13 +2706,13 @@ export interface components {
              * @description Motor matemático empleado (HiGHS + Decimal).
              * @default programacion_lineal
              */
-            solver: string;
+            solver?: string;
             /**
              * Objetivo
              * @description Criterio de optimización del cronograma sobre oportunidades de pago.
              * @default concentrar_capital_en_oportunidades_altas
              */
-            objetivo: string;
+            objetivo?: string;
             /**
              * Restricciones
              * @description Lista descriptiva de restricciones de negocio.
@@ -2656,19 +2729,19 @@ export interface components {
              * @description Indica si el cliente tiene otros préstamos vigentes.
              * @default false
              */
-            tiene: boolean;
+            tiene?: boolean;
             /**
              * Cuota Mensual
              * @description Cuota mensual total de otras deudas en soles.
              * @default 0
              */
-            cuota_mensual: number | string;
+            cuota_mensual?: number | string;
             /**
              * Detalle
              * @description Detalle textual declarado sobre otras deudas.
              * @default
              */
-            detalle: string;
+            detalle?: string;
         };
         /**
          * OtherDebtsInterview
@@ -2680,19 +2753,19 @@ export interface components {
              * @description Indica si el cliente tiene otros préstamos vigentes.
              * @default false
              */
-            tiene: boolean;
+            tiene?: boolean;
             /**
              * Cuota Mensual
              * @description Cuota mensual total de otras deudas en soles.
              * @default 0
              */
-            cuota_mensual: string;
+            cuota_mensual?: string;
             /**
              * Detalle
              * @description Detalle textual declarado sobre otras deudas.
              * @default
              */
-            detalle: string;
+            detalle?: string;
         };
         /**
          * PasarelaIAConfig
@@ -2704,19 +2777,19 @@ export interface components {
              * @description Indica si se anonimiza PII antes de llamar al modelo.
              * @default true
              */
-            enmascarar_pii: boolean;
+            enmascarar_pii?: boolean;
             /**
              * Prompt Version
              * @description Versión del prompt de entrevista.
              * @default entrevista-v2
              */
-            prompt_version: string;
+            prompt_version?: string;
             /**
              * Salida
              * @description Formato de salida estructurada esperada.
              * @default json_schema
              */
-            salida: string;
+            salida?: string;
         };
         /**
          * PlanComparison
@@ -2822,38 +2895,38 @@ export interface components {
              * @description Multiplicador climático aplicado al mes (<= 1.0).
              * @default 1.0000
              */
-            factor_climatico: number | string;
+            factor_climatico?: number | string;
             /**
              * Macrociclo Soles
              * @description Valor proyectado del macrociclo para el negocio del cliente en soles.
              * @default 0.00
              */
-            macrociclo_soles: number | string;
+            macrociclo_soles?: number | string;
             /**
              * Multiplo Utilidad
              * @description Relación macrociclo_soles / utilidad_neta_base (ej. 3.0 en Dic, 0.8 en Ene).
              * @default 1.00
              */
-            multiplo_utilidad: number | string;
+            multiplo_utilidad?: number | string;
             /**
              * Unidades Utilidad
              * @description Utilidades netas base que encajan en el mes (0 si macrociclo < base).
              * @default 1.00
              */
-            unidades_utilidad: number | string;
+            unidades_utilidad?: number | string;
             /**
              * Oportunidad Pago
              * @description Oportunidad de pago del mes (0.00 cuando no encaja la utilidad base; multi-utilidad × factor en cimas).
              * @default 0.00
              */
-            oportunidad_pago: number | string;
+            oportunidad_pago?: number | string;
             /**
              * Estado Oportunidad
              * @description Clasificación de la oportunidad de pago del mes.
              * @default normal
              * @enum {string}
              */
-            estado_oportunidad: "alta_multi_utilidad" | "normal" | "nula";
+            estado_oportunidad?: "alta_multi_utilidad" | "normal" | "nula";
         };
         /**
          * ProjectedPeriod
@@ -2917,38 +2990,38 @@ export interface components {
              * @description Multiplicador climático aplicado al mes (<= 1.0).
              * @default 1.0000
              */
-            factor_climatico: string;
+            factor_climatico?: string;
             /**
              * Macrociclo Soles
              * @description Valor proyectado del macrociclo para el negocio del cliente en soles.
              * @default 0.00
              */
-            macrociclo_soles: string;
+            macrociclo_soles?: string;
             /**
              * Multiplo Utilidad
              * @description Relación macrociclo_soles / utilidad_neta_base (ej. 3.0 en Dic, 0.8 en Ene).
              * @default 1.00
              */
-            multiplo_utilidad: string;
+            multiplo_utilidad?: string;
             /**
              * Unidades Utilidad
              * @description Utilidades netas base que encajan en el mes (0 si macrociclo < base).
              * @default 1.00
              */
-            unidades_utilidad: string;
+            unidades_utilidad?: string;
             /**
              * Oportunidad Pago
              * @description Oportunidad de pago del mes (0.00 cuando no encaja la utilidad base; multi-utilidad × factor en cimas).
              * @default 0.00
              */
-            oportunidad_pago: string;
+            oportunidad_pago?: string;
             /**
              * Estado Oportunidad
              * @description Clasificación de la oportunidad de pago del mes.
              * @default normal
              * @enum {string}
              */
-            estado_oportunidad: "alta_multi_utilidad" | "normal" | "nula";
+            estado_oportunidad?: "alta_multi_utilidad" | "normal" | "nula";
         };
         /**
          * ScheduleSuggestions
@@ -3007,7 +3080,7 @@ export interface components {
              * @description Provincia correspondiente al distrito.
              * @default Trujillo
              */
-            provincia: string;
+            provincia?: string;
             /**
              * Actividad Zona
              * @description Actividad económica principal de la zona/distrito (ej. Calzado en El Porvenir).
@@ -3028,7 +3101,46 @@ export interface components {
              * @description Origen del perfil sectorial.
              * @default inei_bcrp_camara_comercio_sbs
              */
-            fuente: string;
+            fuente?: string;
+        };
+        /**
+         * SecurityRiskAssessment
+         * @description Evaluación de riesgo de seguridad territorial / extorsión como variable de continuidad operativa (no gasto).
+         */
+        SecurityRiskAssessment: {
+            /**
+             * Estado
+             * @description Estado de seguridad operativa observado en campo o entrevista (amenaza_activa bloquea admisión).
+             * @default sin_incidencia
+             * @enum {string}
+             */
+            estado?: "sin_incidencia" | "zona_riesgo" | "amenaza_activa";
+            /**
+             * Tipo Local
+             * @description Modalidad física del negocio que modula la exposición operativa en zona de riesgo.
+             * @default puerta_abierta
+             * @enum {string}
+             */
+            tipo_local?: "puerta_abierta" | "galeria_vigilada" | "puerta_cerrada";
+            /**
+             * Horario Restringido
+             * @description True si la inseguridad zonal obliga a recortar horarios comerciales del negocio.
+             * @default false
+             */
+            horario_restringido?: boolean;
+            /**
+             * Observacion
+             * @description Síntesis cualitativa del entorno de seguridad sin PII ni nombres propios.
+             * @default
+             */
+            observacion?: string;
+            /**
+             * Origen
+             * @description Fuente que originó la señal de seguridad territorial.
+             * @default asesor_campo
+             * @enum {string}
+             */
+            origen?: "asesor_campo" | "entrevista" | "investigacion_backend";
         };
         /**
          * StressScenarioResult
@@ -3055,7 +3167,7 @@ export interface components {
              * @description Tipo de escenario adverso.
              * @default caida_utilidad
              */
-            escenario: string;
+            escenario?: string;
         };
         /**
          * StressScenarioResult
@@ -3082,7 +3194,7 @@ export interface components {
              * @description Tipo de escenario adverso.
              * @default caida_utilidad
              */
-            escenario: string;
+            escenario?: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -3108,25 +3220,25 @@ export interface components {
              * @default favorable
              * @enum {string}
              */
-            estado: "favorable" | "observada" | "desfavorable";
+            estado?: "favorable" | "observada" | "desfavorable";
             /**
              * Referencias Verificadas
              * @description Cantidad de referencias laborales, vecinales o comerciales verificadas por el asesor.
              * @default 0
              */
-            referencias_verificadas: number;
+            referencias_verificadas?: number;
             /**
              * Resumen Referencias
              * @description Síntesis cualitativa de las referencias recopiladas (sin DNI ni teléfonos).
              * @default
              */
-            resumen_referencias: string;
+            resumen_referencias?: string;
             /**
              * Fuente Referencias
              * @description Origen principal de las referencias (ej. proveedores, clientes, entorno laboral).
              * @default referencias_laborales_y_comerciales
              */
-            fuente_referencias: string;
+            fuente_referencias?: string;
         };
     };
     responses: never;

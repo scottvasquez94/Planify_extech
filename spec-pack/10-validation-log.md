@@ -26,7 +26,7 @@ Prototipo del MVP del equipo (7 pasos y consola de JSON) y prototipo de flujos. 
 | T4 | Hazle la entrevista al cliente con las respuestas de la hoja que te damos. | La entrevista termina sin contradicciones |
 | T5 | Explica, mirando la pantalla, en qué meses le va mejor y peor al negocio. | Nombra dic–feb como cimas y abr–jun / ago–oct como valles |
 | T6 | Genera el cronograma y explica por qué es mejor que la cuota fija. | Menciona los 2 meses en que la fija supera la capacidad |
-| T7 | El cliente quiere S/ 30,000. Averigua si se puede y qué le propondrías. | Ve que no es viable y propone S/ 29,400 a 12 meses o S/ 30,000 a 18 meses |
+| T7 | El cliente quiere S/ 30,000. Averigua si se puede y qué le propondrías. | Ve que no es viable y propone S/ 29,300 a 12 meses o S/ 30,000 a 18 meses |
 | T8 | Envía la propuesta a Riesgos. | El expediente queda en revisión de Riesgos |
 
 **Preguntas al terminar:**

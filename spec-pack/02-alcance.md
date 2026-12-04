@@ -9,7 +9,7 @@
 
 | # | Funcionalidad | Prioridad | Dueño |
 |---|---|---|---|
-| A-1 | **Acceso por rol:** 3 usuarios de demo (Asesor, Riesgos, Comité); cada uno ve su bandeja. | P1 | Web |
+| A-1 | **Acceso por perfil sin login** (`PLN-PA-080`): la web entra sola (usuario anónimo de Supabase) y el selector "Ver como" cambia entre Asesor, Riesgos y Comité; cada perfil ve su bandeja. El login con correo y contraseña queda para después, si da el tiempo. | P1 | Web |
 | A-2 | **Registro del expediente:** cliente (documento enmascarado), negocio (actividad, CIIU, distrito, antigüedad) y solicitud (tipo de operación, producto, monto, plazo, destino). | P1 | Web |
 | A-3 | **Carga del archivo mensual:** el asesor sube el Excel (`.xlsx` o `.csv`) con los datos del negocio ya consolidados por mes, en el formato acordado; el original queda en Storage vinculado al expediente (`PLN-PA-063`). | P1 | Web |
 | A-4 | **Revisión de los meses importados:** la web lee el archivo (SheetJS) y rechaza las filas con formato inválido; la BD marca como pendiente cada mes que no cuadra, es estimado o está fuera del periodo, con su motivo. | P1 | Web + BD |

@@ -26,10 +26,10 @@ Según la tarea, consulta también:
 
 ## Cómo se trabaja
 
-- **Una tarea a la vez.** Presenta tu plan (archivos que vas a crear o cambiar y cómo lo vas a probar) y **detente** hasta que Scott lo apruebe.
+- **Modo autónomo (aprobado por Scott el 2026-12-03):** sigue el orden del backlog sin pedir aprobación por tarea; prueba cada tarea al terminarla y detente solo si algo te bloquea (falta un dato de la API, una decisión de negocio o un secreto). Al final, prueba de punta a punta y entrega a Scott el paso a paso para su prueba manual.
 - **Cuándo está terminada:** cumple la columna "Terminada cuando" de la tarea y los criterios de las historias que cita, y lo mostraste funcionando.
 - **Commits y push:** nunca. Los hace Scott.
-- **Dependencias:** no agregues ni actualices paquetes sin aprobación.
+- **Dependencias:** no agregues ni actualices paquetes sin aprobación (aprobado: `lucide-react`).
 
 ## Reglas de este repo
 
@@ -70,7 +70,7 @@ React 18 + Vite + TypeScript, Tailwind CSS, shadcn/ui, Recharts, SheetJS (`xlsx`
 ```
 spec-pack/                 Spec Pack (fuente de verdad)
 scripts/grabar-fixtures.js   graba en src/demo/fixtures las respuestas de la API real para el caso dorado
-api/planify/[...ruta].ts   proxy de Vercel hacia la API (agrega X-API-Key)
+api/planify/[...ruta].ts   proxy de Vercel hacia la API (agrega X-API-Key); lógica en api/_lib/proxy.ts
 src/app/                   rutas y layout
 src/features/<paso>/       bandeja, registro, datos, validacion, entrevista, proyeccion, cronograma, reporte
 src/lib/supabase.ts        cliente de Supabase
@@ -90,5 +90,7 @@ e2e/                       Playwright
 - `npm run dev`: web en local (lee `.env`).
 - `npm run build`: revisa los tipos y arma la web en `dist/`.
 - `npm run sync-contrato`: regenera `src/types/api.d.ts` desde `{PLANIFY_API_URL}/openapi.json` (público, sin llave).
-- `npm run test:e2e`: pruebas de Playwright en `e2e/`.
+- `npm run test:e2e`: pruebas de Playwright en `e2e/`. Cada prueba abre una sesión anónima nueva: Supabase permite ≈30 por hora por IP.
+- `node scripts/probar-db.js`: corre las pruebas pgTAP de `supabase/tests/` contra **dev** sin Docker (cada archivo se revierte). Necesita `SUPABASE_CLI` con la ruta de `supabase.exe`.
+- `node scripts/generar-datos-demo.js`: regenera `supabase/seed.sql` y los Excel de `public/plantillas/` desde `scripts/caso-dorado.js` (no se editan a mano).
 - `scripts/` es CommonJS (`scripts/package.json`); el resto del proyecto es ESM.

@@ -1,0 +1,70 @@
+{
+  "status": 200,
+  "turno": 2,
+  "max_preguntas": 6,
+  "preguntas_restantes": 4,
+  "entrada_tipo": "texto",
+  "modelo_usado": "gemini-3.5-flash-lite",
+  "transcripcion": null,
+  "dato_extraido": {
+    "gastos_fijos": {
+      "items": [
+        "600",
+        "260",
+        "1200"
+      ],
+      "total_mensual": "2060"
+    }
+  },
+  "entrevista_actualizada": {
+    "meses_altos": [
+      12,
+      1,
+      2,
+      7
+    ],
+    "meses_bajos": [
+      4,
+      6,
+      8,
+      9
+    ],
+    "campanas": [
+      "campaña escolar",
+      "Fiestas Patrias"
+    ],
+    "gastos_fijos": {
+      "items": [
+        "600",
+        "260",
+        "1200"
+      ],
+      "total_mensual": "2060"
+    }
+  },
+  "siguiente_pregunta_id": "otras_deudas",
+  "siguiente_pregunta": "Cuénteme, ¿actualmente mantiene algún préstamo o deuda vigente en bancos, financieras o con terceros para el negocio o uso personal?",
+  "completa": false,
+  "alertas": [],
+  "extract_by": [
+    {
+      "paso": "Entrevista (Turno 2/6)",
+      "nombre": "Captura adaptativa de estacionalidad y compromisos del cliente",
+      "ejecutado_por": "interview_turn_agent (gemini-3.5-flash-lite)",
+      "fuentes": [
+        "entrada=texto",
+        "pii_guard=activo"
+      ],
+      "sustento": "Turno 2 (texto) procesado; campos extraídos: ['gastos_fijos']; alertas=0.",
+      "detalle": {
+        "turno": 2,
+        "entrada_tipo": "texto",
+        "campos_extraidos": [
+          "gastos_fijos"
+        ],
+        "completa": false
+      }
+    }
+  ],
+  "_respuesta_demo": "Pago 600 de alquiler, unos 260 de luz y agua, y 1,200 al ayudante"
+}

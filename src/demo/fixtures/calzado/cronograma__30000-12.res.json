@@ -1,352 +1,126 @@
 {
+  "status": "success",
+  "parametros": {
+    "monto": "30000",
+    "plazo_meses": 12,
+    "tea": "0.3",
+    "factor_capacidad": "0.85",
+    "tipo_negocio": null,
+    "producto": null,
+    "modo_oportunidad": "continuo_umbral",
+    "max_meses_diferimiento": 2,
+    "max_meses_oportunidad_nula": 0,
+    "seguro_desgravamen_mensual": "0.0008",
+    "desembolso": "2027-01-15",
+    "orden_aplicacion": [
+      "seguro",
+      "interes",
+      "capital"
+    ],
+    "modo_seguro": "mensual_fijo",
+    "seguro_adicional_anual": "0",
+    "valor_asegurable": "0",
+    "max_concentracion_capital": "0.35",
+    "tea_max_bcrp": "1.12",
+    "permitir_simulacion_con_voluntad_desfavorable": false
+  },
   "viable": false,
-  "uso_holgura": 1,
   "restricciones_incumplidas": [
-    {
-      "restriccion": "cancelacion_en_plazo",
-      "periodo": 12,
-      "detalle": "La capacidad acumulada no alcanza: quedarían S/ 888.61 por pagar en la cuota 12 (ene 2028)"
-    }
+    "capacidad_insuficiente: las oportunidades de pago acumuladas (S/ 34,042.52) bajo el factor 0.85 no cubren principal + intereses + seguros para S/ 30,000.00 en 12 meses."
   ],
   "sugerencias": {
-    "monto_maximo_viable": 29300,
+    "monto_maximo_viable": "29300.00",
     "plazos_viables": [
       18,
       24
     ]
   },
-  "cronograma_adaptado": [
-    {
-      "n": 1,
-      "fecha": "2027-02-15",
-      "dias": 31,
-      "cuota": 5100,
-      "seguro": 24,
-      "interes": 685.49,
-      "capital": 4390.51,
-      "saldo_final": 25609.49,
-      "capacidad": 5100,
-      "fase": "cima",
-      "supera_capacidad": false
-    },
-    {
-      "n": 2,
-      "fecha": "2027-03-15",
-      "dias": 28,
-      "cuota": 3570,
-      "seguro": 20.49,
-      "interes": 527.96,
-      "capital": 3021.55,
-      "saldo_final": 22587.93,
-      "capacidad": 3570,
-      "fase": "transicion",
-      "supera_capacidad": false
-    },
-    {
-      "n": 3,
-      "fecha": "2027-04-15",
-      "dias": 31,
-      "cuota": 1615,
-      "seguro": 18.07,
-      "interes": 516.13,
-      "capital": 1080.8,
-      "saldo_final": 21507.13,
-      "capacidad": 1615,
-      "fase": "valle",
-      "supera_capacidad": false
-    },
-    {
-      "n": 4,
-      "fecha": "2027-05-15",
-      "dias": 30,
-      "cuota": 1955,
-      "seguro": 17.21,
-      "interes": 475.4,
-      "capital": 1462.39,
-      "saldo_final": 20044.74,
-      "capacidad": 1955,
-      "fase": "valle",
-      "supera_capacidad": false
-    },
-    {
-      "n": 5,
-      "fecha": "2027-06-15",
-      "dias": 31,
-      "cuota": 1317.5,
-      "seguro": 16.04,
-      "interes": 458.01,
-      "capital": 843.45,
-      "saldo_final": 19201.29,
-      "capacidad": 1317.5,
-      "fase": "valle",
-      "supera_capacidad": false
-    },
-    {
-      "n": 6,
-      "fecha": "2027-07-15",
-      "dias": 30,
-      "cuota": 3230,
-      "seguro": 15.36,
-      "interes": 424.43,
-      "capital": 2790.2,
-      "saldo_final": 16411.09,
-      "capacidad": 3230,
-      "fase": "transicion",
-      "supera_capacidad": false
-    },
-    {
-      "n": 7,
-      "fecha": "2027-08-15",
-      "dias": 31,
-      "cuota": 1275,
-      "seguro": 13.13,
-      "interes": 374.99,
-      "capital": 886.88,
-      "saldo_final": 15524.2,
-      "capacidad": 1275,
-      "fase": "valle",
-      "supera_capacidad": false
-    },
-    {
-      "n": 8,
-      "fecha": "2027-09-15",
-      "dias": 31,
-      "cuota": 1530,
-      "seguro": 12.42,
-      "interes": 354.72,
-      "capital": 1162.86,
-      "saldo_final": 14361.34,
-      "capacidad": 1530,
-      "fase": "valle",
-      "supera_capacidad": false
-    },
-    {
-      "n": 9,
-      "fecha": "2027-10-15",
-      "dias": 30,
-      "cuota": 2040,
-      "seguro": 11.49,
-      "interes": 317.45,
-      "capital": 1711.06,
-      "saldo_final": 12650.28,
-      "capacidad": 2040,
-      "fase": "valle",
-      "supera_capacidad": false
-    },
-    {
-      "n": 10,
-      "fecha": "2027-11-15",
-      "dias": 31,
-      "cuota": 3060,
-      "seguro": 10.12,
-      "interes": 289.05,
-      "capital": 2760.83,
-      "saldo_final": 9889.46,
-      "capacidad": 3060,
-      "fase": "transicion",
-      "supera_capacidad": false
-    },
-    {
-      "n": 11,
-      "fecha": "2027-12-15",
-      "dias": 30,
-      "cuota": 4930,
-      "seguro": 7.91,
-      "interes": 218.6,
-      "capital": 4703.49,
-      "saldo_final": 5185.97,
-      "capacidad": 4930,
-      "fase": "cima",
-      "supera_capacidad": false
-    },
-    {
-      "n": 12,
-      "fecha": "2028-01-15",
-      "dias": 31,
-      "cuota": 5308.61,
-      "seguro": 4.15,
-      "interes": 118.5,
-      "capital": 5185.97,
-      "saldo_final": 0,
-      "capacidad": 4420,
-      "fase": "cima",
-      "supera_capacidad": true
-    }
-  ],
-  "cronograma_fijo": [
-    {
-      "n": 1,
-      "fecha": "2027-02-15",
-      "dias": 31,
-      "cuota": 2891.39,
-      "seguro": 24,
-      "interes": 685.49,
-      "capital": 2181.9,
-      "saldo_final": 27818.1,
-      "supera_capacidad": false
-    },
-    {
-      "n": 2,
-      "fecha": "2027-03-15",
-      "dias": 28,
-      "cuota": 2891.39,
-      "seguro": 22.25,
-      "interes": 573.49,
-      "capital": 2295.64,
-      "saldo_final": 25522.46,
-      "supera_capacidad": false
-    },
-    {
-      "n": 3,
-      "fecha": "2027-04-15",
-      "dias": 31,
-      "cuota": 2891.39,
-      "seguro": 20.42,
-      "interes": 583.18,
-      "capital": 2287.79,
-      "saldo_final": 23234.67,
-      "supera_capacidad": true
-    },
-    {
-      "n": 4,
-      "fecha": "2027-05-15",
-      "dias": 30,
-      "cuota": 2891.39,
-      "seguro": 18.59,
-      "interes": 513.59,
-      "capital": 2359.21,
-      "saldo_final": 20875.46,
-      "supera_capacidad": true
-    },
-    {
-      "n": 5,
-      "fecha": "2027-06-15",
-      "dias": 31,
-      "cuota": 2891.39,
-      "seguro": 16.7,
-      "interes": 477,
-      "capital": 2397.69,
-      "saldo_final": 18477.76,
-      "supera_capacidad": true
-    },
-    {
-      "n": 6,
-      "fecha": "2027-07-15",
-      "dias": 30,
-      "cuota": 2891.39,
-      "seguro": 14.78,
-      "interes": 408.44,
-      "capital": 2468.17,
-      "saldo_final": 16009.6,
-      "supera_capacidad": false
-    },
-    {
-      "n": 7,
-      "fecha": "2027-08-15",
-      "dias": 31,
-      "cuota": 2891.39,
-      "seguro": 12.81,
-      "interes": 365.81,
-      "capital": 2512.77,
-      "saldo_final": 13496.83,
-      "supera_capacidad": true
-    },
-    {
-      "n": 8,
-      "fecha": "2027-09-15",
-      "dias": 31,
-      "cuota": 2891.39,
-      "seguro": 10.8,
-      "interes": 308.4,
-      "capital": 2572.19,
-      "saldo_final": 10924.64,
-      "supera_capacidad": true
-    },
-    {
-      "n": 9,
-      "fecha": "2027-10-15",
-      "dias": 30,
-      "cuota": 2891.39,
-      "seguro": 8.74,
-      "interes": 241.48,
-      "capital": 2641.17,
-      "saldo_final": 8283.47,
-      "supera_capacidad": true
-    },
-    {
-      "n": 10,
-      "fecha": "2027-11-15",
-      "dias": 31,
-      "cuota": 2891.39,
-      "seguro": 6.63,
-      "interes": 189.27,
-      "capital": 2695.49,
-      "saldo_final": 5587.99,
-      "supera_capacidad": false
-    },
-    {
-      "n": 11,
-      "fecha": "2027-12-15",
-      "dias": 30,
-      "cuota": 2891.39,
-      "seguro": 4.47,
-      "interes": 123.52,
-      "capital": 2763.4,
-      "saldo_final": 2824.59,
-      "supera_capacidad": false
-    },
-    {
-      "n": 12,
-      "fecha": "2028-01-15",
-      "dias": 31,
-      "cuota": 2891.39,
-      "seguro": 2.26,
-      "interes": 64.54,
-      "capital": 2824.59,
-      "saldo_final": 0,
-      "supera_capacidad": false
-    }
-  ],
+  "uso_holgura": null,
+  "cronograma_adaptado": [],
   "comparacion": {
-    "cuota_fija": 2891.39,
-    "cuota_adaptada_min": 1275,
-    "cuota_adaptada_max": 5308.61,
+    "cuota_fija": "2891.39",
     "meses_sobre_capacidad": {
       "fija": 6,
-      "adaptada": 1
+      "adaptada": null
     },
     "max_cuota_sobre_utilidad": {
-      "fija": 1.9276,
-      "adaptada": 1.0209
+      "fija": "1.73",
+      "adaptada": null
     },
     "intereses": {
-      "fija": 4534.21,
-      "adaptada": 4760.74
+      "fija": "4534.21",
+      "adaptada": null
     },
     "seguros": {
-      "fija": 162.44,
-      "adaptada": 170.38
+      "fija": "162.44",
+      "adaptada": null
     },
     "tcea": {
-      "fija": 0.3121,
-      "adaptada": 0.3121
+      "fija": "31.21",
+      "adaptada": null
     }
   },
   "stress_test": [
     {
-      "caida_utilidad": 0.1,
-      "meses_sobre_capacidad_fija": 7,
-      "meses_sobre_capacidad_adaptada": 12
+      "caida_utilidad": "0.10",
+      "meses_sobre_capacidad_fija": 8,
+      "meses_sobre_capacidad_adaptada": null,
+      "escenario": "caida_utilidad"
     },
     {
-      "caida_utilidad": 0.2,
+      "caida_utilidad": "0.20",
       "meses_sobre_capacidad_fija": 9,
-      "meses_sobre_capacidad_adaptada": 12
+      "meses_sobre_capacidad_adaptada": null,
+      "escenario": "caida_utilidad"
     },
     {
-      "caida_utilidad": 0.3,
+      "caida_utilidad": "0.30",
       "meses_sobre_capacidad_fija": 9,
-      "meses_sobre_capacidad_adaptada": 12
+      "meses_sobre_capacidad_adaptada": null,
+      "escenario": "caida_utilidad"
     }
-  ]
+  ],
+  "stress_adicional": [
+    {
+      "escenario": "retraso_campana_1_mes",
+      "descripcion": "Desfase de 1 mes en el inicio de la campaña principal de ventas.",
+      "meses_sobre_capacidad_fija": 7,
+      "meses_sobre_capacidad_adaptada": null
+    },
+    {
+      "escenario": "fenomeno_el_nino_costero",
+      "descripcion": "Shock climático adverso (-35% oportunidad en meses de lluvia Ene-Mar).",
+      "meses_sobre_capacidad_fija": 7,
+      "meses_sobre_capacidad_adaptada": null
+    }
+  ],
+  "alertas": [],
+  "extract_by": [
+    {
+      "paso": "Paso 6",
+      "nombre": "Plan de Pagos Adaptado al Ciclo Económico (LP HiGHS + Decimal + Stress Tests)",
+      "ejecutado_por": "lp_solver.solve_adapted_schedule + stress_math.evaluate_stress_and_comparison",
+      "fuentes": [
+        "solver_highs_milp_base_360_decimal",
+        "modo_oportunidad=continuo_umbral",
+        "prelacion_seguro_interes_capital_sin_anatocismo"
+      ],
+      "sustento": "Optimización para S/ 30,000 a 12 meses (TEA 30.0%, factor 0.85): viable=False, cuotas S/ 0.00 en meses sin oportunidad=0, cuota fija S/ 2,891.39, TCEA fija 31.21% vs adaptada N/A%.",
+      "detalle": {
+        "viable": false,
+        "monto": "30000",
+        "plazo_meses": 12,
+        "tea": "0.3",
+        "factor_capacidad": "0.85",
+        "cuotas_cero": 0,
+        "uso_holgura": null,
+        "tcea_fija": "31.21",
+        "tcea_adaptada": null,
+        "restricciones_incumplidas": [
+          "capacidad_insuficiente: las oportunidades de pago acumuladas (S/ 34,042.52) bajo el factor 0.85 no cubren principal + intereses + seguros para S/ 30,000.00 en 12 meses."
+        ]
+      }
+    }
+  ],
+  "error": null
 }

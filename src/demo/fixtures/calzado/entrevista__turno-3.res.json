@@ -1,0 +1,72 @@
+{
+  "status": 200,
+  "turno": 3,
+  "max_preguntas": 6,
+  "preguntas_restantes": 3,
+  "entrada_tipo": "texto",
+  "modelo_usado": "gemini-3.5-flash-lite",
+  "transcripcion": null,
+  "dato_extraido": {
+    "otras_deudas": {
+      "tiene": false,
+      "cuota_mensual": "0",
+      "detalle": "No tengo otros préstamos"
+    }
+  },
+  "entrevista_actualizada": {
+    "meses_altos": [
+      12,
+      1,
+      2,
+      7
+    ],
+    "meses_bajos": [
+      4,
+      6,
+      8,
+      9
+    ],
+    "campanas": [
+      "campaña escolar",
+      "Fiestas Patrias"
+    ],
+    "gastos_fijos": {
+      "items": [
+        "600",
+        "260",
+        "1200"
+      ],
+      "total_mensual": "2060"
+    },
+    "otras_deudas": {
+      "tiene": false,
+      "cuota_mensual": "0",
+      "detalle": "No tengo otros préstamos"
+    }
+  },
+  "siguiente_pregunta_id": "carga_familiar_mensual",
+  "siguiente_pregunta": "Cuénteme, ¿cuánto es el monto aproximado que destina mensualmente para los gastos de su hogar y carga familiar?",
+  "completa": false,
+  "alertas": [],
+  "extract_by": [
+    {
+      "paso": "Entrevista (Turno 3/6)",
+      "nombre": "Captura adaptativa de estacionalidad y compromisos del cliente",
+      "ejecutado_por": "interview_turn_agent (gemini-3.5-flash-lite)",
+      "fuentes": [
+        "entrada=texto",
+        "pii_guard=activo"
+      ],
+      "sustento": "Turno 3 (texto) procesado; campos extraídos: ['otras_deudas']; alertas=0.",
+      "detalle": {
+        "turno": 3,
+        "entrada_tipo": "texto",
+        "campos_extraidos": [
+          "otras_deudas"
+        ],
+        "completa": false
+      }
+    }
+  ],
+  "_respuesta_demo": "No tengo otros préstamos"
+}

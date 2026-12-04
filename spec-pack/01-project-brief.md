@@ -64,7 +64,7 @@ Taller de calzado **Calzados Quispe**, El Porvenir (Trujillo). Datos sintéticos
 | # | Medida | Cómo se comprueba |
 |---|---|---|
 | E-1 | **Caso dorado:** con los datos de arriba, `POST /agent/cronograma` devuelve el plan de cuota fija de la tabla (tolerancia S/ 0.05 por monto; conteos exactos) y un plan adaptado viable que cumple los invariantes. | `scripts/grabar-fixtures.js` ("invariantes OK") + pruebas del Dev API |
-| E-2 | **Inviabilidad explicada:** con el mismo negocio, S/ 30,000 a 12 meses se reporta como **no viable**, con su restricción incumplida (`diferimiento_excesivo`), y sugiere un monto máximo viable de **S/ 29,400** y los plazos de 18 y 24 meses; a 18 meses, S/ 30,000 **sí es viable**. | `scripts/grabar-fixtures.js` + demo |
+| E-2 | **Inviabilidad explicada:** con el mismo negocio, S/ 30,000 a 12 meses se reporta como **no viable**, con su restricción incumplida (`diferimiento_excesivo`), y sugiere un monto máximo viable de **S/ 29,300** y los plazos de 18 y 24 meses; a 18 meses, S/ 30,000 **sí es viable**. | `scripts/grabar-fixtures.js` + demo |
 | E-3 | **Recorrido completo:** del registro a la decisión del Comité en una sola sesión, con el caso dorado, en **menos de 8 minutos**. | Ensayo cronometrado de la demo |
 | E-4 | **Ciclo detectado:** la pantalla de proyección muestra cimas y valles coherentes con lo que dijo el cliente en la entrevista (dic–feb y jul altos; abr, jun y ago bajos). | Demo |
 | E-5 | Todas las reglas `PLN-RN-*` con prueba automática la pasan (pgTAP en la BD, pruebas del Dev API en la API), y la web compila con los tipos generados del `openapi.json` publicado. | pgTAP + `npm run sync-contrato` + build |

@@ -1,0 +1,76 @@
+{
+  "status": 200,
+  "expediente_id": "EXP-2027-0001",
+  "resumen_ejecutivo": "1) Voluntad de pago y capacidad base: El solicitante (Negocio de calzado, microempresa en El Porvenir, Trujillo, 6 anos de antiguedad, regimen RUS, 2 trabajadores) presenta voluntad de pago favorable con 2 referencias verificadas (proveedor de cuero y vecinos). El riesgo de seguridad territorial referencial para El Porvenir y el rubro es alto (local puerta abierta, investigacion externa desactivada y estado de campo no reportado; no bloquea admision ni requiere Comite por seguridad, con ajuste territorial de 0.0000). Sobre una utilidad neta promedio historica de S/ 3,338 mensuales (S/ 3,337.50 base y compromisos previos de S/ 0.00), se aplica el factor de politica de 0.8500, resultando en una cuota limite base de S/ 2,836.88. 2) Cruce zona x sector y entorno externo: El negocio pertenece al sector Fabricacion de calzado (CIIU 1520) en una zona cuya actividad principal es igualmente Fabricacion de calzado (CIIU 1520, acoplamiento zonal beta 0.00). El macrociclo (confianza media 0.99) pondera 75% historial del cliente y 25% perfil sectorial del catalogo CIIU 1520 (INEI/Camara/SBS). La consulta externa coyuntural no fue solicitada (factor coyuntura externa 1.0000) y el ajuste climatico estuvo desactivado (factor climatico 1.0000), aunque el distrito registra vulnerabilidad alta ante El Nino (elasticidad climatica 0.08). 3) Macrociclo y oportunidades de pago: A la fecha de referencia 2027-01-15 (mes 2027-01), el negocio se ubica en fase de cima (indice 1.57), con el proximo valle proyectado en 3 meses (2027-04). En los 12 meses proyectados (2027-02 a 2028-01) se identifican 3 meses en cima con oportunidad alta multi-utilidad (S/ 4,924.99 en 2027-02, S/ 4,755.21 en 2027-12 y S/ 4,451.21 en 2028-01), 3 meses en transicion con oportunidad normal (S/ 3,517.14 en 2027-03, S/ 3,039.41 en 2027-07 y S/ 3,087.23 en 2027-11) y 6 meses en valle con oportunidad nula de S/ 0.00 (2027-04 a 2027-06 y 2027-08 a 2027-10). 4) Evaluacion financiera, comparacion y estres: Para S/ 30,000.00 a 12 meses con TEA de 30.0% y factor 0.85, el cronograma adaptado resulta NO VIABLE debido a que las oportunidades de pago acumuladas (S/ 34,042.52) no cubren capital, intereses y seguros bajo las restricciones vigentes (maximo 2 meses de diferimiento y 0 meses permitidos con oportunidad nula), por lo que no existe cronograma ni TCEA adaptada disponible. En contraste, la cuota fija ascenderia a S/ 2,891.39 (TCEA fija 31.21%, intereses S/ 4,534.21, seguros S/ 162.44), superando la capacidad en 6 meses del ano (cuota maxima sobre utilidad de 1.73 veces). Bajo estres de cuota fija, una caida de 30% en utilidad eleva los meses sobre capacidad a 9 (8 meses ante caida de 10% y 9 ante caida de 20%), mientras que tanto el retraso de campana de 1 mes como el escenario de Fenomeno El Nino Costero (-35% en Ene-Mar) elevan a 7 los meses sobre capacidad fija.",
+  "narrativa_generada_por": "pasarela_ia (solo redacta con cifras calculadas)",
+  "viable": false,
+  "alertas": [],
+  "cronograma": [],
+  "comparacion": {
+    "cuota_fija": "2891.39",
+    "meses_sobre_capacidad": {
+      "fija": 6,
+      "adaptada": null
+    },
+    "max_cuota_sobre_utilidad": {
+      "fija": "1.73",
+      "adaptada": null
+    },
+    "intereses": {
+      "fija": "4534.21",
+      "adaptada": null
+    },
+    "seguros": {
+      "fija": "162.44",
+      "adaptada": null
+    },
+    "tcea": {
+      "fija": "31.21",
+      "adaptada": null
+    }
+  },
+  "stress_test": [
+    {
+      "caida_utilidad": "0.10",
+      "meses_sobre_capacidad_fija": 8,
+      "meses_sobre_capacidad_adaptada": null,
+      "escenario": "caida_utilidad"
+    },
+    {
+      "caida_utilidad": "0.20",
+      "meses_sobre_capacidad_fija": 9,
+      "meses_sobre_capacidad_adaptada": null,
+      "escenario": "caida_utilidad"
+    },
+    {
+      "caida_utilidad": "0.30",
+      "meses_sobre_capacidad_fija": 9,
+      "meses_sobre_capacidad_adaptada": null,
+      "escenario": "caida_utilidad"
+    }
+  ],
+  "recomendacion_asesor": "NO APROBAR en las condiciones solicitadas de S/ 30,000.00 a 12 meses (viable=False por capacidad acumulada insuficiente de S/ 34,042.52 frente a las obligaciones totales bajo factor 0.85). Se recomienda al Asesor de Negocios reestructurar la propuesta conforme a las sugerencias del optimizador: reducir el monto hasta el maximo viable de S/ 29,300.00 a 12 meses, o mantener los S/ 30,000.00 ampliando el plazo a 18 o 24 meses, y validar en campo las condiciones de seguridad territorial en El Porvenir dado su nivel de riesgo referencial alto.",
+  "explicaciones_por_fase": {
+    "cima": "Corresponde a los 3 meses de pico estacional (2027-02 con indice 1.74, 2027-12 con indice 1.68 y 2028-01 con indice 1.57), donde la utilidad neta proyectada supera el promedio historico y genera oportunidades de pago altas multi-utilidad (S/ 4,924.99, S/ 4,755.21 y S/ 4,451.21 bajo el factor 0.85). En una estructura adaptada viable, estos meses concentran la mayor amortizacion de capital respetando el tope de concentracion de capital (0.35) y la prelacion de seguro, interes y capital.",
+    "transicion": "Comprende los 3 meses intermedios (2027-03 con indice 1.24, 2027-07 con indice 1.07 y 2027-11 con indice 1.09), con oportunidades de pago normales (S/ 3,517.14, S/ 3,039.41 y S/ 3,087.23). En estos periodos se asignan cuotas acordes al flujo moderado del negocio para evitar presion sobre la caja antes o despues de los valles.",
+    "valle": "Abarca los 6 meses de baja demanda (2027-04 a 2027-06 y 2027-08 a 2027-10, con indices entre 0.50 y 0.74), donde el macrociclo queda por debajo de la utilidad base y la oportunidad de pago bajo el modo continuo_umbral cae a S/ 0.00. El modelo contempla proteger la liquidez mediante diferimiento sin anatocismo (capitalizacion prohibida, maximo 2 meses de diferimiento); sin embargo, al requerirse 0 meses con oportunidad nula en esta simulacion de 12 meses para S/ 30,000.00, no es posible cubrir el cronograma sin exceder la capacidad del cliente."
+  },
+  "extract_by": [
+    {
+      "paso": "Dictamen Comité",
+      "nombre": "Explicabilidad ejecutiva grounded sobre cifras calculadas",
+      "ejecutado_por": "committee_report_agent (gemini-4-hydrogen)",
+      "fuentes": [
+        "estado_proyeccion_macrociclo",
+        "estado_cronograma_lp_y_stress",
+        "inteligencia_mercado_inei_sbs_ccll"
+      ],
+      "sustento": "Dictamen redactado exclusivamente con cifras calculadas de los Pasos 1 a 6 (viabilidad=False, alertas=0).",
+      "detalle": {
+        "generado_por_llm": true,
+        "viable": false,
+        "alertas": 0
+      }
+    }
+  ]
+}

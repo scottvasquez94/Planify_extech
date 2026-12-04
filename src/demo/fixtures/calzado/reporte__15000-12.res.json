@@ -1,0 +1,161 @@
+{
+  "status": 200,
+  "expediente_id": "EXP-2027-0001",
+  "resumen_ejecutivo": "1) Voluntad de pago y capacidad base: La voluntad de pago es favorable (2 referencias verificadas: proveedor de cuero y vecino que confirman 6 años de antiguedad del taller). La utilidad neta base historica (12 meses) es de S/ 3,338/mes (S/ 3,337.50) con S/ 0.00 en otras deudas o compromisos, resultando en una cuota limite base de S/ 2,836.88 al aplicar el factor de politica de 0.8500. Respecto a la seguridad territorial y continuidad operativa, el perfil referencial de El Porvenir registra riesgo zonal alto y exposicion sectorial alta en local puerta abierta (sin reporte de campo ni investigacion externa activada, ajuste de factor 0.0000, sin bloqueo ni requerimiento obligatorio de Comite). 2) Zona, sector, clima e inteligencia externa: El negocio de Fabricacion de calzado (CIIU 1520) en El Porvenir coincide con la actividad economica principal de la zona (Fabricacion de calzado, CIIU 1520, acoplamiento zonal beta=0.00). El macrociclo (confianza media 0.99) combina 75% indice estacional del cliente y 25% perfil sectorial CIIU 1520 (INEI/Camara/SBS), sin consulta externa adicional solicitada (factor coyuntural externo 1.0000) y con ajuste climatico desactivado (factor climatico 1.0000, aunque el distrito presenta vulnerabilidad alta a El Nino con elasticidad climatica de 0.08). 3) Ubicacion en el macrociclo: Al 2027-01-15 (mes 2027-01), el negocio se ubica en fase de cima (indice 1.57), a 0 meses de la cima actual y a 3 meses del proximo valle (2027-04). En la proyeccion de 12 meses se identifican 3 meses en cima con oportunidad alta multi-utilidad, 3 meses de transicion con oportunidad normal y 6 meses en valle con oportunidad nula bajo el umbral base (S/ 0.00 en la curva de oportunidad de proyeccion). 4) Cronograma adaptado vs. cuota fija y resiliencia (S/ 15,000 a 12 meses, TEA 30.0%): El plan adaptado es viable (uso de holgura 0.43, cuotas de S/ 0.00 = 0) y registra 0 meses sobre capacidad con un ratio maximo cuota/utilidad de 0.43 (43.49%), frente a la cuota fija de S/ 1,445.69 que excede la capacidad en 1 mes con un ratio maximo de 0.87. Ambos esquemas mantienen una TCEA de 31.21% (intereses adaptados S/ 2,334.69 y seguros S/ 83.56 vs. fija S/ 2,267.11 y S/ 81.22). Ante una caida del 30% en utilidad, la cuota adaptada mantiene 0 meses sobre capacidad frente a 5 meses en cuota fija; ante El Nino Costero (-35% Ene-Mar), mantiene 0 meses sobre capacidad vs. 1 mes en cuota fija; y ante retraso de campana de 1 mes, ambos esquemas muestran 1 mes sobre capacidad.",
+  "narrativa_generada_por": "pasarela_ia (solo redacta con cifras calculadas)",
+  "viable": true,
+  "alertas": [],
+  "cronograma": [
+    {
+      "n": 1,
+      "fecha": "2027-02-15",
+      "cuota": "2519.96",
+      "fase": "cima",
+      "explicacion": "Oportunidad alta (cima): macrociclo S/ 5,794 (1.74× utilidad base, oportunidad S/ 4,924.99 al factor 0.85) permite amortizar 14.4% del capital con holgura segura (43% de utilidad)."
+    },
+    {
+      "n": 2,
+      "fecha": "2027-03-15",
+      "cuota": "1799.61",
+      "fase": "transicion",
+      "explicacion": "Oportunidad normal (transicion): macrociclo S/ 4,138 (1.24× utilidad base, oportunidad S/ 3,517.14) con cuota equilibrada (10.2% del capital, 43% de utilidad)."
+    },
+    {
+      "n": 3,
+      "fecha": "2027-04-15",
+      "cuota": "897.17",
+      "fase": "valle",
+      "explicacion": "Etapa de valle: cuota reducida que cubre seguros, intereses y amortización moderada (4.2% del capital) para proteger la caja (43% de la utilidad)."
+    },
+    {
+      "n": 4,
+      "fecha": "2027-05-15",
+      "cuota": "988.29",
+      "fase": "valle",
+      "explicacion": "Etapa de valle: cuota reducida que cubre seguros, intereses y amortización moderada (5.0% del capital) para proteger la caja (43% de la utilidad)."
+    },
+    {
+      "n": 5,
+      "fecha": "2027-06-15",
+      "cuota": "758.29",
+      "fase": "valle",
+      "explicacion": "Etapa de valle: cuota reducida que cubre seguros, intereses y amortización moderada (3.5% del capital) para proteger la caja (43% de la utilidad)."
+    },
+    {
+      "n": 6,
+      "fecha": "2027-07-15",
+      "cuota": "1555.17",
+      "fase": "transicion",
+      "explicacion": "Oportunidad normal (transicion): macrociclo S/ 3,576 (1.07× utilidad base, oportunidad S/ 3,039.41) con cuota equilibrada (8.9% del capital, 43% de utilidad)."
+    },
+    {
+      "n": 7,
+      "fecha": "2027-08-15",
+      "cuota": "726.53",
+      "fase": "valle",
+      "explicacion": "Etapa de valle: cuota reducida que cubre seguros, intereses y amortización moderada (3.6% del capital) para proteger la caja (43% de la utilidad)."
+    },
+    {
+      "n": 8,
+      "fecha": "2027-09-15",
+      "cuota": "812.84",
+      "fase": "valle",
+      "explicacion": "Etapa de valle: cuota reducida que cubre seguros, intereses y amortización moderada (4.2% del capital) para proteger la caja (43% de la utilidad)."
+    },
+    {
+      "n": 9,
+      "fecha": "2027-10-15",
+      "cuota": "1070.35",
+      "fase": "valle",
+      "explicacion": "Etapa de valle: cuota reducida que cubre seguros, intereses y amortización moderada (6.1% del capital) para proteger la caja (43% de la utilidad)."
+    },
+    {
+      "n": 10,
+      "fecha": "2027-11-15",
+      "cuota": "1579.64",
+      "fase": "transicion",
+      "explicacion": "Oportunidad normal (transicion): macrociclo S/ 3,632 (1.09× utilidad base, oportunidad S/ 3,087.23) con cuota equilibrada (9.6% del capital, 43% de utilidad)."
+    },
+    {
+      "n": 11,
+      "fecha": "2027-12-15",
+      "cuota": "2433.10",
+      "fase": "cima",
+      "explicacion": "Oportunidad alta (cima): macrociclo S/ 5,594 (1.68× utilidad base, oportunidad S/ 4,755.21 al factor 0.85) permite amortizar 15.5% del capital con holgura segura (43% de utilidad)."
+    },
+    {
+      "n": 12,
+      "fecha": "2028-01-15",
+      "cuota": "2277.30",
+      "fase": "cima",
+      "explicacion": "Oportunidad alta (cima): macrociclo S/ 5,237 (1.57× utilidad base, oportunidad S/ 4,451.21 al factor 0.85) permite amortizar 14.8% del capital con holgura segura (43% de utilidad)."
+    }
+  ],
+  "comparacion": {
+    "cuota_fija": "1445.69",
+    "meses_sobre_capacidad": {
+      "fija": 1,
+      "adaptada": 0
+    },
+    "max_cuota_sobre_utilidad": {
+      "fija": "0.87",
+      "adaptada": "0.43"
+    },
+    "intereses": {
+      "fija": "2267.11",
+      "adaptada": "2334.69"
+    },
+    "seguros": {
+      "fija": "81.22",
+      "adaptada": "83.56"
+    },
+    "tcea": {
+      "fija": "31.21",
+      "adaptada": "31.21"
+    }
+  },
+  "stress_test": [
+    {
+      "caida_utilidad": "0.10",
+      "meses_sobre_capacidad_fija": 3,
+      "meses_sobre_capacidad_adaptada": 0,
+      "escenario": "caida_utilidad"
+    },
+    {
+      "caida_utilidad": "0.20",
+      "meses_sobre_capacidad_fija": 4,
+      "meses_sobre_capacidad_adaptada": 0,
+      "escenario": "caida_utilidad"
+    },
+    {
+      "caida_utilidad": "0.30",
+      "meses_sobre_capacidad_fija": 5,
+      "meses_sobre_capacidad_adaptada": 0,
+      "escenario": "caida_utilidad"
+    }
+  ],
+  "recomendacion_asesor": "Aprobar el credito Capital de trabajo MYPE por S/ 15,000 a 12 meses (TEA 30.0%, desembolso 2027-01-15) bajo el cronograma adaptado al ciclo economico, dado que la voluntad de pago es favorable, el plan es viable (0 meses sobre capacidad) y resiste choques de hasta 30% de caida de utilidad y El Nino Costero. Se recomienda al Asesor de Negocios verificar en campo la situacion de seguridad operativa en El Porvenir (actualmente estado no_reportado y riesgo territorial alto) antes del desembolso y monitorear la transicion previa a la campana para mitigar el riesgo de desfase de 1 mes (1 mes sobre capacidad en stress test).",
+  "explicaciones_por_fase": {
+    "cima": "Comprende 3 meses (febrero 2027, diciembre 2027 y enero 2028) con indices estacionales de 1.74, 1.68 y 1.57 y utilidades proyectadas entre S/ 5,236.72 y S/ 5,794.10. En estos meses de oportunidad alta multi-utilidad, el plan aprovecha la liquidez excedente fijando cuotas de S/ 2,519.96, S/ 2,433.10 y S/ 2,277.30 (43.49% de la utilidad del mes), amortizando 14.4%, 15.5% y 14.8% del capital respectivamente con holgura segura.",
+    "transicion": "Comprende 3 meses (marzo 2027, julio 2027 y noviembre 2027) con indices de 1.24, 1.07 y 1.09 y utilidades proyectadas entre S/ 3,575.78 y S/ 4,137.81. Al registrar oportunidad normal, las cuotas se equilibran en S/ 1,799.61, S/ 1,555.17 y S/ 1,579.64 (43.49% de la utilidad mensual), amortizando entre 8.9% y 10.2% del capital.",
+    "valle": "Comprende 6 meses (abril, mayo, junio, agosto, septiembre y octubre de 2027) con indices entre 0.50 y 0.74 y utilidades proyectadas entre S/ 1,670.50 y S/ 2,461.03. Aunque en la evaluacion de umbral del macrociclo figuran con oportunidad nula (S/ 0.00 por debajo de la utilidad base), el optimizador LP (max_meses_oportunidad_nula=0) evita diferimientos a cuota cero y reduce proporcionalmente las cuotas entre S/ 726.53 y S/ 1,070.35 (siempre 43.49% de la utilidad proyectada del mes). Con ello se cubren integramente el seguro, los intereses del periodo (interes_pendiente S/ 0.00, sin anatocismo) y una amortizacion moderada de capital (entre 3.5% y 6.1%) para proteger la caja del taller."
+  },
+  "extract_by": [
+    {
+      "paso": "Dictamen Comité",
+      "nombre": "Explicabilidad ejecutiva grounded sobre cifras calculadas",
+      "ejecutado_por": "committee_report_agent (gemini-4-hydrogen)",
+      "fuentes": [
+        "estado_proyeccion_macrociclo",
+        "estado_cronograma_lp_y_stress",
+        "inteligencia_mercado_inei_sbs_ccll"
+      ],
+      "sustento": "Dictamen redactado exclusivamente con cifras calculadas de los Pasos 1 a 6 (viabilidad=True, alertas=0).",
+      "detalle": {
+        "generado_por_llm": true,
+        "viable": true,
+        "alertas": 0
+      }
+    }
+  ]
+}

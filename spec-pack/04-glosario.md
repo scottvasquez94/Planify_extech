@@ -75,7 +75,7 @@
 | Descarte | `descartado` | Estado final de un expediente que el asesor no continúa, con motivo auditado (`PLN-RN-071`). |
 | Matriz de factores | `factores_capacidad` | Tabla de factores de capacidad por actividad, producto y rango de monto, con versión y vigencia (`PLN-RN-017`). |
 | Fenómeno El Niño | `stress_adicional` | Escenario de estrés climático que devuelve la API; el asesor de Caja Trujillo lo señaló como riesgo clave de la zona. |
-| Monto máximo viable | `monto_maximo_viable` | El mayor monto (múltiplo de S/ 100) que es viable con el plazo pedido; 0 si ninguno lo es. Caso dorado a 12 meses: S/ 29,400. |
+| Monto máximo viable | `monto_maximo_viable` | El mayor monto (múltiplo de S/ 100) que es viable con el plazo pedido; 0 si ninguno lo es. Caso dorado a 12 meses: S/ 29,300. |
 | Restricción incumplida | `restricciones_incumplidas` | Código de la regla que falla en un plan no viable: `capacidad_insuficiente`, `cuota_excede_capacidad`, `diferimiento_excesivo` o `tea_excede_tope_bcrp`. |
 | Sugerencias | `sugerencias` | En un plan no viable: `monto_maximo_viable` al plazo pedido y `plazos_viables` para el monto pedido. `null` si es viable. |
 | Plan al límite | — | Plan viable con `uso_holgura` ≥ 0.85 o con interés o seguro diferido: una caída de ventas lo pone en riesgo. |

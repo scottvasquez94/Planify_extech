@@ -60,7 +60,7 @@ planify-web/              ← Dev Web (Scott): commits propios
 └── supabase/
     ├── migrations/       (tablas, CHECK, RLS, funciones RPC, triggers)
     ├── tests/            (pgTAP: transiciones, RLS por perfil, bitácora inmutable)
-    └── seed.sql          (usuarios de demo, parámetros)
+    └── seed.sql          (plantilla del expediente de S/ 30,000 para la demo)
 
 planify-api/              ← Dev API: commits propios. Su estructura interna la decide él (FastAPI + Google ADK,
                              controller → service → agentes). Para la web solo existe su /openapi.json.
@@ -98,9 +98,9 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 | `catalogo_distritos` | `distrito` (pk), `provincia` | Semilla: los 9 de `GET /health` (`distritos_soportados`) | A-2 |
 | `catalogo_ciiu` | `codigo` (pk, 4 dígitos), `descripcion` | Semilla: 1520, 0122, 4771 (los 3 casos de demo) | A-2 |
 | `referencias` | `expediente_id`, `fuente`, `resultado`, `comentario`, `registrado_por` | `fuente` in (`historial_crediticio`,`redes_sociales`,`vecino`,`negocio_cercano`,`proveedor`,`cliente`,`trabajo`,`otra`); `resultado` in (`positiva`,`negativa`,`observada`); `comentario` obligatorio | RN-070 |
-| `expedientes` | `codigo` (`EXP-2027-0001`), `estado`, `asesor_id`, `cliente_nombres`, `cliente_documento` (enmascarado), `negocio_nombre`, `actividad`, `ciiu`, `distrito`, `provincia`, `antiguedad_anios`, `tiempo_sector_anios`, `estado_civil`, `regimen`, `tipo_operacion`, `producto`, `monto numeric(12,2)` y `plazo_meses` (lo solicitado; no se sobrescriben), `monto_propuesto`, `plazo_propuesto`, `fecha_desembolso date` (demo 2027-01-15), `periodo_desde`, `periodo_hasta` (meses evaluados; demo 2026-01 a 2026-12), `destino`, `caso_demo`, `meses_sin_pago` (0 por defecto), `factor_capacidad numeric(4,3)`, `factor_sugerido numeric(4,3)`, `factor_version`, `factor_comentario`, `voluntad_pago` (`pendiente` por defecto), `voluntad_comentario`, `motivo_descarte`, `comentario_descarte`, `actualizado_en` | `codigo` único; `ciiu` FK a `catalogo_ciiu` y `distrito` FK a `catalogo_distritos`; `voluntad_pago` in (`pendiente`,`positiva`,`observada`,`negativa`); `meses_sin_pago` between 0 and 2; `factor_capacidad > 0 and factor_capacidad < 1`; `factor_comentario` obligatorio si `factor_capacidad <> factor_sugerido`; `estado_civil` in (`soltero`,`casado`,`conviviente`,`divorciado`,`viudo`); `tiempo_sector_anios >= 0`; `voluntad_comentario` CHECK sin 8 dígitos seguidos ni celular (9 dígitos); `motivo_descarte` in (`voluntad_negativa`,`utilidad_no_positiva`,`no_es_oportunidad`,`cliente_desiste`,`otro`); formato `EXP-{año}-{secuencia de 4 dígitos}`; `estado` CHECK (lista de RN-060 + `observado` + `descartado`); `tipo_operacion` CHECK; `monto > 0`; `plazo_meses` in (6,9,12,18,24); `cliente_documento` CHECK sin 8 dígitos seguidos | RN-052, RN-060 |
+| `expedientes` | `codigo` (`EXP-2027-0001`), `estado`, `asesor_id`, `cliente_nombres`, `cliente_documento` (enmascarado), `negocio_nombre`, `actividad`, `ciiu`, `distrito`, `provincia`, `antiguedad_anios`, `tiempo_sector_anios`, `estado_civil`, `cliente_edad`, `trabajadores`, `regimen`, `tipo_operacion`, `producto`, `monto numeric(12,2)` y `plazo_meses` (lo solicitado; no se sobrescriben), `monto_propuesto`, `plazo_propuesto`, `fecha_desembolso date` (demo 2027-01-15), `periodo_desde`, `periodo_hasta` (meses evaluados; demo 2026-01 a 2026-12), `destino`, `caso_demo`, `meses_sin_pago` (0 por defecto), `factor_capacidad numeric(4,3)`, `factor_sugerido numeric(4,3)`, `factor_version`, `factor_comentario`, `voluntad_pago` (`pendiente` por defecto), `voluntad_comentario`, `motivo_descarte`, `comentario_descarte`, `actualizado_en` | `codigo` único; `ciiu` FK a `catalogo_ciiu` y `distrito` FK a `catalogo_distritos`; `voluntad_pago` in (`pendiente`,`positiva`,`observada`,`negativa`); `meses_sin_pago` between 0 and 2; `factor_capacidad > 0 and factor_capacidad < 1`; `factor_comentario` obligatorio si `factor_capacidad <> factor_sugerido`; `estado_civil` in (`soltero`,`casado`,`conviviente`,`divorciado`,`viudo`); `tiempo_sector_anios >= 0`; `voluntad_comentario` CHECK sin 8 dígitos seguidos ni celular (9 dígitos); `motivo_descarte` in (`voluntad_negativa`,`utilidad_no_positiva`,`no_es_oportunidad`,`cliente_desiste`,`otro`); formato `EXP-{año}-{secuencia de 4 dígitos}`; `estado` CHECK (lista de RN-060 + `observado` + `descartado`); `tipo_operacion` CHECK; `monto > 0`; `plazo_meses` in (6,9,12,18,24); `cliente_documento` CHECK sin 8 dígitos seguidos | RN-052, RN-060 |
 | `archivos_importados` | `expediente_id`, `nombre`, `ruta_storage`, `mime`, `filas_leidas`, `filas_rechazadas`, `errores jsonb` (fila y motivo de cada rechazo), `subido_por` | `mime` in (xlsx, csv); `filas_leidas >= 0` | RN-020 |
-| `meses_importados` | `expediente_id`, `archivo_id` (null si es manual), `mes` (`YYYY-MM`), `ventas`, `costo_ventas`, `gastos_negocio`, `un_archivo` (utilidad que trae el archivo), `saldo_disponible`, `fuente` (texto del archivo), `fuente_tipo`, `observacion`, `valores_archivo jsonb` (lo que trajo el archivo, nunca se edita), `alerta`, `origen`, `estado`, `validado_por`, `validado_en` | único (`expediente_id`, `mes`); `ventas`, `costo_ventas`, `gastos_negocio >= 0`; `fuente_tipo` in (`documentado`,`estimado`) (`estimado` si `fuente` empieza con "Estimado"); `alerta` in (`no_cuadra`,`estimado`,`fuera_de_periodo`) o null; `origen` in (`importado`,`manual`); `estado` in (`pendiente`,`validado`,`excluido`). **Trigger al insertar:** pone `alerta` y `estado = 'pendiente'` si `abs(ventas − costo_ventas − gastos_negocio − un_archivo) > tolerancia_cuadre`, si `fuente_tipo = 'estimado'` o si `mes` está fuera de `periodo_desde`…`periodo_hasta` (en ese orden de prioridad); si no, `validado` | RN-020…027 |
+| `meses_importados` | `expediente_id`, `archivo_id` (null si es manual), `mes` (`YYYY-MM`), `ventas`, `costo_ventas`, `gastos_negocio`, `un_archivo` (utilidad que trae el archivo), `un_calculada` (columna generada: ventas − costo − gastos, solo para mostrar el cuadre), `saldo_disponible`, `fuente` (texto del archivo), `fuente_tipo`, `observacion`, `valores_archivo jsonb` (lo que trajo el archivo, nunca se edita), `alerta`, `origen`, `estado`, `validado_por`, `validado_en` | único (`expediente_id`, `mes`); `ventas`, `costo_ventas`, `gastos_negocio >= 0`; `fuente_tipo` in (`documentado`,`estimado`) (`estimado` si `fuente` empieza con "Estimado"); `alerta` in (`no_cuadra`,`estimado`,`fuera_de_periodo`) o null; `origen` in (`importado`,`manual`); `estado` in (`pendiente`,`validado`,`excluido`). **Trigger al insertar:** pone `alerta` y `estado = 'pendiente'` si `abs(ventas − costo_ventas − gastos_negocio − un_archivo) > tolerancia_cuadre`, si `fuente_tipo = 'estimado'` o si `mes` está fuera de `periodo_desde`…`periodo_hasta` (en ese orden de prioridad); si no, `validado` | RN-020…027 |
 | `entrevista_turnos` | `expediente_id`, `orden` (1–6), `pregunta_id`, `pregunta`, `respuesta_texto`, `dato_extraido jsonb`, `entrevista_actualizada jsonb` | único (`expediente_id`, `orden`) | RN-030 |
 | `entrevistas` | `expediente_id` (único), `consolidado jsonb` (`InterviewConsolidated`), `origen` | `origen` in (`ia`,`manual`) | RN-030 |
 | `alertas` | `expediente_id`, `origen`, `detalle` (texto tal cual de la API) | `origen` in (`entrevista`,`proyeccion`,`cronograma`) | RN-031, RN-012 |
@@ -108,6 +108,7 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 | `cronogramas` | `expediente_id`, `proyeccion_id`, `version`, `monto`, `plazo_meses`, `factor`, `factor_version`, `viable`, `entrada jsonb`, `salida jsonb`, `creado_por` | único (`expediente_id`, `version`) | RN-064 |
 | `reportes` | `expediente_id`, `cronograma_id`, `entrada jsonb`, `salida jsonb` (respuesta completa de `/agent/reporte`) | uno por cronograma | RN-050 |
 | `decisiones` | `expediente_id`, `rol`, `decision`, `comentario`, `usuario_id` | `rol` in (`riesgos`,`comite`); `decision` in (`conforme`,`observa`,`aprueba`,`rechaza`); `observa` exige comentario | RN-061 |
+| `plantillas_demo` | `clave` (`calzado-30000-12`), `datos jsonb` (expediente, referencias, meses, entrevista y proyección) | RLS sin políticas: solo la lee `rpc_preparar_demo`. Se llena con `seed.sql` (generado por `scripts/generar-datos-demo.js`) | PA-080 |
 | `bitacora` | `id bigserial`, `expediente_id`, `usuario_id`, `evento`, `detalle jsonb` | `evento` CHECK con la lista cerrada de RN-063; trigger que rechaza `UPDATE` y `DELETE` | RN-063 |
 
 **Vista `v_historico_mensual`:** por expediente y mes del periodo evaluado (solo meses con datos), toma los `meses_importados` en estado `validado` y devuelve las columnas con los nombres de la API: `mes` (`YYYY-MM`), `ventas`, `compras` (= `costo_ventas`), `fijos` (= `gastos_negocio`), `un` (= ventas − compras − fijos, con los valores finales) y `confianza` (1, o `confianza_estimado` si `fuente_tipo = 'estimado'`). Trae además `saldo_disponible`, que **no viaja** a la API hasta que el contrato lo acepte (`PLN-PA-064`). La web la lee tal cual para armar `historico_mensual`; no suma nada en el navegador (P-3).
@@ -116,7 +117,7 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 
 ### 2.2 Funciones RPC (equivalen a los SPs: ahí viven los cambios de estado)
 
-*Todas son `security definer`, toman el usuario de `auth.uid()` (nunca del parámetro), validan rol y estado, escriben la bitácora y devuelven `{ resultado: 1|0, mensaje, id? }`.*
+*Todas son `security definer` con `set search_path = ''` (los nombres van con su esquema: `public.expedientes`; así nadie las engaña con un objeto falso, `PLN-PA-078`), se revocan de `public` y `anon` y se conceden solo a `authenticated`, toman el usuario de `auth.uid()` (nunca del parámetro), validan rol y estado, escriben la bitácora y devuelven `{ resultado: 1|0, mensaje, id? }`.*
 
 | Función | Qué hace | Reglas |
 |---|---|---|
@@ -132,13 +133,21 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 | `rpc_avanzar_estado(expediente_id, nuevo_estado, comentario)` | Solo la tabla de transiciones de `03` (RN-060). A `validado` con voluntad `positiva`, 0 meses pendientes y ≥ 6 meses validados; a `en_riesgos` con un cronograma posterior a la última observación y, si no es viable, con comentario obligatorio | RN-012, RN-025, RN-060, RN-066 |
 | `rpc_retroceder_estado(expediente_id, hacia)` | `hacia` in (`validado`,`entrevistado`); solo el asesor dueño, antes de `en_riesgos` o en `observado`. Los cálculos previos quedan como versiones | RN-065 |
 | `rpc_registrar_decision(expediente_id, decision, comentario)` | Riesgos: `conforme` → `en_comite`, `observa` → `observado`. Comité (solo en `en_comite`): `aprueba` (rechazado si el último cronograma no es viable), `rechaza` u `observa` | RN-061 |
-| `rpc_guardar_calculo(expediente_id, tipo, entrada, salida)` | Guarda una nueva versión de la proyección o del cronograma y cambia el estado | RN-064 |
+| `rpc_guardar_calculo(expediente_id, tipo, entrada, salida)` | Guarda una nueva versión de la proyección o del cronograma y cambia el estado. Rechaza si el factor o los meses sin pago de la entrada no son los del expediente ("Cambiaste el factor: vuelve a proyectar"); guarda `monto_propuesto`/`plazo_propuesto` y reemplaza las alertas del tipo | RN-064 |
+| `rpc_actualizar_expediente(expediente_id, datos jsonb)` | Edita el registro (solo asesor dueño, en `en_captura`); vuelve a enmascarar el documento | RN-052 |
+| `rpc_registrar_archivo(expediente_id, nombre, ruta, mime, filas_leidas, filas_rechazadas, errores)` | Registra el archivo subido; la ruta debe empezar con el `expediente_id` | RN-020 |
+| `rpc_guardar_turno(expediente_id, orden, pregunta_id, pregunta, respuesta, dato, entrevista)` | Guarda un turno de `/agent/entrevista` | RN-030 |
+| `rpc_guardar_entrevista(expediente_id, consolidado, origen)` | Guarda el consolidado (IA o manual), sus alertas y pasa a `entrevistado` | RN-030, RN-031 |
+| `rpc_guardar_reporte(expediente_id, cronograma_id, entrada, salida)` | Guarda la respuesta de `/agent/reporte` del cronograma vigente | RN-050 |
+| `rpc_cambiar_perfil(rol)` · `rpc_preparar_demo()` | Perfil de la sesión y copia del expediente de demo (§4.4) | PA-080 |
 
 ### 2.3 RLS en una línea por perfil
 
 - **Asesor:** lee y escribe solo sus expedientes (`asesor_id = auth.uid()`) y lo que cuelga de ellos, mientras el estado sea `en_captura` … `optimizado` u `observado`.
 - **Riesgos y Comité:** leen los expedientes en `en_riesgos`, `en_comite`, `observado`, `aprobado` y `rechazado`; solo escriben con `rpc_registrar_decision`.
 - **Bitácora:** todos leen la de los expedientes que pueden ver; nadie escribe directo (solo las RPC y los triggers).
+- **Storage (`archivos`):** cada sesión sube (en `en_captura`, como Asesor) y lee solo en la carpeta `{expediente_id}` de sus propios expedientes; nadie borra (`PLN-PA-078`).
+- **Sin login (`PLN-PA-080`):** cada sesión anónima solo ve sus expedientes (`asesor_id = auth.uid()`), sea cual sea el perfil elegido. El perfil (`perfiles.rol`) lo cambia `rpc_cambiar_perfil(rol)`, solo sobre el propio perfil; las RPC validan el perfil activo antes de cada acción (Riesgos y Comité no editan, solo deciden).
 
 ## 3. Contrato de la API Planify (Parte 2)
 
@@ -152,8 +161,10 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 Los endpoints `/agent/*` exigen el header `X-API-Key`. Una llave en el navegador es pública (`00` §C), así que **la web nunca llama a la API directamente**:
 
 - La web llama a `/api/planify/<ruta>` (mismo dominio) con el token de sesión de Supabase (`Authorization: Bearer …`).
-- **En Vercel:** una función del repo web (`api/planify/[...ruta].ts`, sin dependencias) comprueba que el token sea de una sesión válida de Supabase, agrega `X-API-Key` desde la variable de servidor `PLANIFY_API_KEY` y reenvía la petición (JSON o multipart) a `PLANIFY_API_URL`. Sin sesión válida responde 401 y no llama a la API.
-- **En local:** el proxy de Vite (`server.proxy` en `vite.config.ts`) hace lo mismo con la llave leída del entorno del servidor de desarrollo, nunca de una variable `VITE_*`.
+- **En Vercel:** una función del repo web (`api/planify/[...ruta].ts`, sin dependencias; la lógica está en `api/_lib/proxy.ts` y la comparte el plugin de Vite) comprueba que el token sea de una sesión válida de Supabase, agrega `X-API-Key` desde la variable de servidor `PLANIFY_API_KEY` y reenvía la petición (JSON o multipart) a `PLANIFY_API_URL`. Sin sesión válida responde 401 y no llama a la API.
+- **En local:** un plugin de Vite (`proxyPlanify` en `vite.config.ts`, en lugar de `server.proxy`, para validar la sesión igual que en Vercel) hace lo mismo con la llave leída del entorno del servidor de desarrollo, nunca de una variable `VITE_*`.
+- **Solo las rutas que usa la web** (`PLN-PA-078`): el proxy reenvía únicamente `GET /health` y `POST /agent/entrevista`, `/agent/proyeccion`, `/agent/cronograma` y `/agent/reporte`. Cualquier otra ruta o método responde 403 sin llamar a la API, así nadie usa la llave para OCR, voz, chat, clima, `/agent/evaluar` o las rutas `/excel`.
+- **Sin login, con sesión anónima** (`PLN-PA-080`): en Supabase Auth, "Allow anonymous sign-ins" activado y el registro con correo desactivado. La web llama a `signInAnonymously()` al abrir; esa sesión es la que el proxy exige. Como cualquiera con la URL obtiene una sesión, el proxy suma un **límite de 30 llamadas por minuto por sesión** (en memoria de la función; responde 429). La URL no se publica, solo el equipo ejecuta la demo y la llave se cambia después. Supabase limita además las sesiones anónimas nuevas por IP (≈30 por hora por defecto, en Authentication → Rate limits); las pruebas E2E gastan una por prueba.
 - `/health` y `/openapi.json` son públicos y no necesitan llave.
 - La API tiene CORS abierto (`PLN-PA-051`), pero la web no lo necesita: el navegador nunca la llama directo. Antes de la demo se le puede pedir al Dev API que lo cierre.
 
@@ -270,10 +281,10 @@ La entrevista **no tiene estado en la API**: en cada turno la web envía lo acum
 - `restricciones_incumplidas`: lista de códigos `capacidad_insuficiente`, `cuota_excede_capacidad`, `diferimiento_excesivo`, `tea_excede_tope_bcrp`. La web los traduce a texto (`09` P-008).
 - **Si no es viable** (`PLN-PA-044`):
   ```json
-  "sugerencias": { "monto_maximo_viable": 29400.00, "plazos_viables": [18, 24] }
+  "sugerencias": { "monto_maximo_viable": 29300.00, "plazos_viables": [18, 24] }
   ```
   `monto_maximo_viable` = mayor múltiplo de S/ 100 viable **al plazo pedido** (0 si ninguno). `plazos_viables` = de 12, 18 y 24 meses, sin contar el pedido, los que hacen viable **el monto solicitado**. La web envía los mismos `periodos`; para 18 y 24 meses la API repite el ciclo anual. Si es viable, `sugerencias` es `null`.
-- **Caso dorado con la proyección de la API** (75% histórico + 25% sector): la cuota fija supera la capacidad en **1 mes** sin estrés y en **5** con −30%; el plan adaptado, en 0. S/ 30,000 a 12: no viable (`diferimiento_excesivo`), máximo S/ 29,400, plazos viables 18 y 24. S/ 30,000 a 18: viable (`uso_holgura` 0.62).
+- **Caso dorado con la proyección de la API** (75% histórico + 25% sector): la cuota fija supera la capacidad en **1 mes** sin estrés y en **5** con −30%; el plan adaptado, en 0. S/ 30,000 a 12: no viable (`diferimiento_excesivo`), máximo S/ 29,300, plazos viables 18 y 24. S/ 30,000 a 18: viable (`uso_holgura` 0.62).
 
 #### 6 · `POST /agent/reporte`
 La web arma la entrada **solo con lo ya calculado**: la proyección y el cronograma guardados, tal cual.
@@ -310,7 +321,7 @@ En **modo demo**, cada llamada devuelve el fixture grabado de la API real (`src/
 
 | Ruta | Pantalla (`09`) | Perfiles |
 |---|---|---|
-| `/login` | P-001 | Todos |
+| `/login` | P-001 (fuera del MVP, `PLN-PA-080`) | — |
 | `/expedientes` | P-002 Bandeja | Todos (cada uno ve lo suyo) |
 | `/expedientes/nuevo` | P-003 Registro | Asesor |
 | `/expedientes/:id/registro` | P-003 | Asesor (Riesgos y Comité: solo lectura) |
@@ -345,14 +356,16 @@ En **modo demo**, cada llamada devuelve el fixture grabado de la API real (`src/
 | P-003 a P-008 | Todo, hasta enviar | Lectura | Lectura |
 | P-009 Reporte | Generar · PDF · Enviar | PDF · Conforme · Observa | PDF · Aprueba · Observa · Rechaza (solo en `en_comite`) |
 
-### 4.4 Usuarios de demo (`supabase/seed.sql`)
+### 4.4 Entrada a la demo (sin login, `PLN-PA-080`)
 
-| Usuario | Rol | Nombre visible |
-|---|---|---|
-| `asesor@demo.planify` | asesor | Asesor Demo · Agencia Trujillo Centro |
-| `riesgos@demo.planify` | riesgos | Analista de Riesgos Demo |
-| `comite@demo.planify` | comite | Comité de Créditos Demo |
+Al abrir la web: `signInAnonymously()` → `rpc_preparar_demo()`, que (una sola vez por sesión) crea el perfil "Asesor Demo · Agencia Trujillo Centro" con rol `asesor` y copia para esa sesión el expediente de S/ 30,000 desde una plantilla. El selector "Ver como" llama a `rpc_cambiar_perfil(rol)`. Nombres visibles por perfil:
 
-**Expedientes de demo (`PLN-PA-076`):** el seed carga además un expediente del caso dorado con S/ 30,000 a 12 meses, en estado `proyectado` (12 meses validados, entrevista y proyección con factor 0.85), para mostrar la inviabilidad y las sugerencias sin botones de escenario. El caso dorado de S/ 15,000 se crea en vivo en la demo. Solo datos sintéticos.
+| Perfil | Nombre visible |
+|---|---|
+| asesor | Asesor Demo · Agencia Trujillo Centro |
+| riesgos | Analista de Riesgos Demo |
+| comite | Comité de Créditos Demo |
 
-*Las contraseñas no se escriben en el Spec Pack: las define el Dev Web y se comparten fuera del repositorio.*
+**Expedientes de demo (`PLN-PA-076`):** `seed.sql` carga la **plantilla** de un expediente del caso dorado con S/ 30,000 a 12 meses, en estado `proyectado` (12 meses validados, entrevista y proyección con factor 0.85), para mostrar la inviabilidad y las sugerencias sin botones de escenario. El caso dorado de S/ 15,000 se crea en vivo en la demo. Solo datos sintéticos.
+
+`rpc_preparar_demo` la copia para cada sesión nueva. Si después se agrega el login, los usuarios con correo reemplazan a la sesión anónima sin cambiar las tablas.

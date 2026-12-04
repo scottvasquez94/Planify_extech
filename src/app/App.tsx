@@ -1,41 +1,36 @@
-import { Link, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { LayoutExpediente, LayoutGeneral } from './Layout';
+import { ProveedorSesion } from './sesion';
+import { Bandeja } from '@/features/bandeja/Bandeja';
+import { NuevoExpediente, Registro } from '@/features/registro/Registro';
+import { Datos } from '@/features/datos/Datos';
+import { Validacion } from '@/features/validacion/Validacion';
+import { Entrevista } from '@/features/entrevista/Entrevista';
+import { Proyeccion } from '@/features/proyeccion/Proyeccion';
+import { Cronograma } from '@/features/cronograma/Cronograma';
+import { Reporte } from '@/features/reporte/Reporte';
 
-// Esqueleto (PLN-T-003). Las rutas reales salen de spec-pack/07 §4.1 y se agregan con cada pantalla.
-const modoDemo = import.meta.env.VITE_MODO_DEMO === 'true';
-
-function Inicio() {
-  return (
-    <main className="mx-auto max-w-xl p-8">
-      <h1 className="text-3xl font-semibold tracking-tight text-tinta">Planify</h1>
-      <p className="mt-2 text-tinta-2">Cronograma de pagos que sigue el ciclo del negocio · Caja Trujillo</p>
-      {modoDemo && (
-        <span className="mt-4 inline-block rounded-full bg-primario-suave px-2.5 py-0.5 text-xs font-medium text-primario">Modo demo</span>
-      )}
-      <p className="mt-6">
-        <Link className="text-primario underline" to="/expedientes">
-          Ir a expedientes
-        </Link>
-      </p>
-    </main>
-  );
-}
-
-function Pendiente() {
-  return (
-    <main className="mx-auto max-w-xl p-8">
-      <p className="text-tinta-2">Pantalla pendiente de construir.</p>
-      <Link className="text-primario underline" to="/">
-        Volver
-      </Link>
-    </main>
-  );
-}
-
+// Rutas de spec-pack/07 §4.1. Sin /login en el MVP (PLN-PA-080): la web entra sola.
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Inicio />} />
-      <Route path="*" element={<Pendiente />} />
-    </Routes>
+    <ProveedorSesion>
+      <Routes>
+        <Route element={<LayoutGeneral />}>
+          <Route path="/expedientes" element={<Bandeja />} />
+          <Route path="/expedientes/nuevo" element={<NuevoExpediente />} />
+        </Route>
+        <Route path="/expedientes/:id" element={<LayoutExpediente />}>
+          <Route index element={<Navigate to="registro" replace />} />
+          <Route path="registro" element={<Registro />} />
+          <Route path="datos" element={<Datos />} />
+          <Route path="validacion" element={<Validacion />} />
+          <Route path="entrevista" element={<Entrevista />} />
+          <Route path="proyeccion" element={<Proyeccion />} />
+          <Route path="cronograma" element={<Cronograma />} />
+          <Route path="reporte" element={<Reporte />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/expedientes" replace />} />
+      </Routes>
+    </ProveedorSesion>
   );
 }

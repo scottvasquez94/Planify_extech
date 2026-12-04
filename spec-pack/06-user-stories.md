@@ -6,11 +6,11 @@
 
 ## 1. Acceso
 
-### PLN-HU-001 · Entro con mi rol y veo mi bandeja · *PLN-RN-062, A-1*
+### PLN-HU-001 · Abro la web, elijo el perfil y veo mi bandeja · *PLN-RN-062, A-1, PLN-PA-080*
 Como **cualquier perfil** quiero entrar con mi usuario y ver los expedientes que me tocan para empezar a trabajar.
-- **CA-1** DADO el usuario de demo `asesor@demo.planify`, CUANDO entra, ENTONCES ve sus expedientes con código, negocio, monto, estado y fecha, y el botón "Nuevo expediente".
-- **CA-2** DADO el usuario `riesgos@demo.planify`, CUANDO entra, ENTONCES ve solo los expedientes en `en_riesgos` (y los que ya revisó), sin el botón "Nuevo expediente".
-- **CA-3** DADO el usuario `comite@demo.planify`, CUANDO entra, ENTONCES ve solo los expedientes en `en_comite` y los ya decididos.
+- **CA-1** DADO un navegador nuevo, CUANDO abro la web, ENTONCES entro sin login (usuario anónimo), como Asesor, y veo mis expedientes (incluido el de S/ 30,000 de la demo) con código, negocio, monto, estado y fecha, y el botón "Nuevo expediente".
+- **CA-2** DADO el selector "Ver como: Riesgos", CUANDO lo elijo, ENTONCES veo solo los expedientes en `en_riesgos` (y los que ya revisé), sin el botón "Nuevo expediente".
+- **CA-3** DADO el selector "Ver como: Comité", CUANDO lo elijo, ENTONCES veo solo los expedientes en `en_comite` y los ya decididos; y DADO otro navegador, CUANDO abre la web, ENTONCES no ve mis expedientes.
 - **CA-4** DADO una bandeja con más de 25 expedientes, CUANDO la abro, ENTONCES veo 25 filas, el rango ("1–25 de N") y puedo pasar de página o elegir 50 o 100 filas (`PLN-PA-077`).
 
 ## 2. Captura
@@ -102,7 +102,7 @@ Como **Asesor** quiero un cronograma que respete la capacidad de cada mes y verl
 ### PLN-HU-010 · Ajusto monto o plazo cuando el plan no es viable · *A-10, PLN-RN-012, PLN-RN-013*
 Como **Asesor** quiero saber por qué un plan no es viable y qué ajuste lo hace viable para decidir con el cliente.
 - **CA-1** DADO el expediente del mismo negocio con S/ 30,000 a 12 meses (el monto se define en el Registro, no en esta pantalla), CUANDO genero el cronograma, ENTONCES veo "Alerta de inviabilidad" con las `restricciones_incumplidas` y las `alertas` que devuelve la API.
-- **CA-2** DADO esa alerta, CUANDO la veo, ENTONCES leo "Monto máximo viable a 12 meses: S/ 29,400" y "Con S/ 30,000 es viable a 18 o 24 meses" (`sugerencias`), y CUANDO pulso "Aplicar S/ 29,400", ENTONCES se genera una nueva versión del cronograma, viable, que muestra el aviso de plan al límite (`uso_holgura` 0.85).
+- **CA-2** DADO esa alerta, CUANDO la veo, ENTONCES leo "Monto máximo viable a 12 meses: S/ 29,300" y "Con S/ 30,000 es viable a 18 o 24 meses" (`sugerencias`), y CUANDO pulso "Aplicar S/ 29,300", ENTONCES se genera una nueva versión del cronograma, viable, que muestra el aviso de plan al límite (`uso_holgura` 0.85).
 - **CA-3** DADO S/ 30,000, CUANDO pulso la sugerencia "18 meses", ENTONCES se genera una versión nueva, viable, y veo "Solicitado: S/ 30,000 · 12 meses → Propuesto: S/ 30,000 · 18 meses".
 - **CA-4** DADO un plan no viable, CUANDO decido enviarlo igual, ENTONCES puedo enviarlo como "Reportar como inviable" solo si escribo un comentario, y el reporte muestra el plan como no viable con mi comentario.
 
@@ -141,7 +141,7 @@ Como **Asesor** quiero corregir un mes o una respuesta de la entrevista después
 Como **equipo** queremos presentar el recorrido completo aunque falle la red o la API para no perder la demo.
 - **CA-1** DADO `VITE_MODO_DEMO=true`, CUANDO recorro el caso dorado completo, ENTONCES todas las pantallas muestran los mismos resultados que con la API, usando los fixtures grabados de la API real (`src/demo/fixtures/`).
 - **CA-2** DADO el modo demo, CUANDO miro la cabecera, ENTONCES veo la etiqueta "Modo demo".
-- **CA-3** DADO el modo demo, CUANDO abro en la bandeja el caso dorado (S/ 15,000 a 12) y el expediente de S/ 30,000 a 12, ENTONCES veo las respuestas grabadas de la API: viable en el primero; no viable con máximo S/ 29,400 en el segundo, y al aplicar "S/ 29,400", "18 meses" o "24 meses", viable al límite, viable y viable. No hay botones de escenario.
+- **CA-3** DADO el modo demo, CUANDO abro en la bandeja el caso dorado (S/ 15,000 a 12) y el expediente de S/ 30,000 a 12, ENTONCES veo las respuestas grabadas de la API: viable en el primero; no viable con máximo S/ 29,300 en el segundo, y al aplicar "S/ 29,300", "18 meses" o "24 meses", viable al límite, viable y viable. No hay botones de escenario.
 - **CA-4** DADO el modo demo en la proyección, CUANDO pongo el factor 0.80 o 0.95, ENTONCES veo la cuota límite y el sustento grabados con ese factor; y CUANDO pongo 0.83, ENTONCES veo "En la demo solo se pueden probar los factores 0.80, 0.85 y 0.95" y no se proyecta.
 
 ### PLN-HU-016 · Cambio de caso de demo · *A-2, PLN-RN-042*
@@ -152,7 +152,7 @@ Como **equipo** queremos mostrar que Planify sirve para otros negocios, no solo 
 ## 6. Aceptación final
 
 ### PLN-HU-015 · Recorrido del caso dorado de punta a punta · *E-1, E-3 de `01`*
-- **CA-1** DADO los 3 usuarios de demo y el Excel del caso dorado, CUANDO el asesor registra, anota 2 referencias positivas y marca la voluntad Positiva, sube el Excel, valida (1 corrección del mes que no cuadra, 1 confirmación del estimado y 1 exclusión), entrevista, proyecta, genera el cronograma, envía; Riesgos da conformidad y el Comité aprueba, ENTONCES el expediente queda `aprobado`, el reporte muestra cuota fija S/ 1,445.69, el rango de cuota adaptada, meses sobre capacidad fija 1 → adaptada 0 y estrés −30% fija 5 → adaptada 0, con los valores del plan adaptado iguales a los grabados de la API (`PLN-PA-043`), y todo toma menos de 8 minutos.
+- **CA-1** DADO la entrada automática, el selector de perfil y el Excel del caso dorado, CUANDO el asesor registra, anota 2 referencias positivas y marca la voluntad Positiva, sube el Excel, valida (1 corrección del mes que no cuadra, 1 confirmación del estimado y 1 exclusión), entrevista, proyecta, genera el cronograma, envía; Riesgos da conformidad y el Comité aprueba, ENTONCES el expediente queda `aprobado`, el reporte muestra cuota fija S/ 1,445.69, el rango de cuota adaptada, meses sobre capacidad fija 1 → adaptada 0 y estrés −30% fija 5 → adaptada 0, con los valores del plan adaptado iguales a los grabados de la API (`PLN-PA-043`), y todo toma menos de 8 minutos.
 
 ## Trazabilidad regla → historia
 

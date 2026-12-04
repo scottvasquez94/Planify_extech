@@ -17,6 +17,7 @@ export default {
         tinta: { DEFAULT: 'var(--tinta)', 2: 'var(--tinta-2)', 3: 'var(--tinta-3)', deshabilitada: 'var(--tinta-deshabilitada)' },
         superficie: 'var(--superficie)',
         fondo: 'var(--fondo)',
+        velo: 'var(--velo)',
         apagado: 'var(--apagado)',
         'solo-lectura': 'var(--solo-lectura)',
         borde: { DEFAULT: 'var(--borde)', fuerte: 'var(--borde-fuerte)', campo: 'var(--borde-campo)' },

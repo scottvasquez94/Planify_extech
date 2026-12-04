@@ -1,6 +1,0 @@
-{
-  "resumen_ejecutivo": "El negocio (fabricación de calzado, El Porvenir) genera una utilidad neta promedio de S/ 3,338 al mes, con 3 meses de cima (feb, dic y ene) y 6 de valle (abr, may, jun, ago, sep y oct). Una cuota fija de S/ 1,446 superaría la capacidad de pago en 2 meses y llegaría al 96% de la utilidad. El plan adaptado, con cuotas entre S/ 701 y S/ 2,602, no supera la capacidad en ningún mes y su cuota máxima es el 48% de la utilidad. Con una caída de 30% en la utilidad, la cuota fija superaría la capacidad en 6 meses y el plan adaptado en 0. Ambos planes tienen la misma TCEA (31.21%); cambia el reparto, no el precio.",
-  "origen": "ia",
-  "cifras_verificadas": true,
-  "prompt_version": "reporte-v1"
-}

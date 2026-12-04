@@ -1,5 +1,23 @@
 {
-  "estado": "ok",
-  "version_contrato": "v1",
-  "ia_disponible": true
+  "status": "ok",
+  "modo": "stateless_ai_agent_service",
+  "adk_app_name": "planify",
+  "modelo_principal": "gemini-3.8-flash",
+  "modelo_entrevista_voz": "gemini-3.5-flash-lite",
+  "modelo_ocr": "gemini-3.5-flash-lite",
+  "modelo_comite": "gemini-4-hydrogen",
+  "max_preguntas_entrevista": 6,
+  "distritos_soportados": [
+    "Virú",
+    "Moche",
+    "Laredo",
+    "El Porvenir",
+    "Cascas",
+    "Casa Grande",
+    "Chao",
+    "Salaverry",
+    "Trujillo"
+  ],
+  "llm_configurado": true,
+  "clima_modo": "openweathermap_free"
 }

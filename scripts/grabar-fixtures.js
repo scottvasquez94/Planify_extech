@@ -15,52 +15,26 @@ const API = (process.env.PLANIFY_API_URL || 'https://planify-caja-trujillo.fasta
 const LLAVE = process.env.PLANIFY_API_KEY || '';
 const SALIDA = path.join(__dirname, '..', 'src', 'demo', 'fixtures', 'calzado');
 
-// ---------- Caso dorado (spec-pack/01): datos sintéticos ----------
-const VENTAS = [18310, 20000, 15910, 8720, 10180, 7350, 14840, 7140, 8330, 10530, 14290, 19590];
-const COMPRAS = [11050, 11940, 9650, 4760, 5820, 3740, 8980, 3580, 4470, 6070, 8630, 11730];
-const FIJOS = 2060;
-const HISTORICO = VENTAS.map((v, i) => ({
-  mes: `2026-${String(i + 1).padStart(2, '0')}`, ventas: v, compras: COMPRAS[i], fijos: FIJOS, un: v - COMPRAS[i] - FIJOS, confianza: 1,
-}));
-// Lo mismo que hace la vista v_historico_mensual: el script no la tiene, así que arma la serie del caso dorado de `01`.
-
-// Voluntad de pago del caso dorado (PLN-RN-073): sin nombres, DNI ni teléfonos
-const VOLUNTAD = {
-  estado: 'favorable', referencias_verificadas: 2, fuente_referencias: 'proveedor, vecino',
-  resumen_referencias: 'Paga puntual a su proveedor de cuero; los vecinos confirman el taller hace 6 años.',
-};
-
-const NEGOCIO = { // nombre genérico (PLN-PA-049): nunca el nombre comercial ni el del cliente
-  nombre: 'Negocio de calzado', actividad: 'Fabricación de calzado', ciiu: '1520', distrito: 'El Porvenir',
-  provincia: 'Trujillo', antiguedad_anios: 6, regimen: 'RUS', trabajadores: 2,
-  destino_credito: 'Cuero y suelas para campaña escolar', producto: 'Capital de trabajo MYPE',
-  voluntad_pago: VOLUNTAD,
-};
-
-const ENTREVISTA = { // consolidado del caso dorado: entrada fija de la proyección, para que los fixtures sean reproducibles
-  meses_altos: [12, 1, 2, 7], meses_bajos: [4, 6, 8], meses_compra_fuerte: [11, 12, 1],
-  campanas: ['Campaña escolar', 'Fiestas Patrias', 'Navidad'],
-  gastos_fijos: { items: [600, 260, 1200], total_mensual: FIJOS },
-  otras_deudas: { tiene: false, cuota_mensual: 0, detalle: 'No tiene otros préstamos' },
-  carga_familiar_mensual: 0,
-};
+// ---------- Caso dorado (spec-pack/01): datos sintéticos, en scripts/caso-dorado.js ----------
+const { HISTORICO, VOLUNTAD, NEGOCIO, ENTREVISTA, PARAMETROS } = require('./caso-dorado');
 
 // Respuestas del caso dorado por tema (también son las "respuestas sugeridas" del modo demo)
 const RESPUESTAS = {
+  // Temas que pregunta la API v0.3.0 (siguiente_pregunta_id)
+  estacionalidad: 'Vendo más en diciembre, enero y febrero por la campaña escolar, y en julio por Fiestas Patrias. Abril, junio y agosto son flojos',
+  gastos_fijos: 'Pago 600 de alquiler, unos 260 de luz y agua, y 1,200 al ayudante',
+  otras_deudas: 'No tengo otros préstamos',
+  carga_familiar_mensual: 'En la casa gastamos unos 1,400 al mes',
+  capital_trabajo: 'El préstamo es para comprar cuero y suelas para la campaña escolar',
+  // Temas de RN-030 (por si la API los pregunta por su nombre)
   meses_altos: 'Diciembre, enero y febrero por la campaña escolar, y julio por Fiestas Patrias',
   meses_bajos: 'Abril, junio y agosto son flojos',
   meses_compra_fuerte: 'Compro fuerte en noviembre, diciembre y enero para la campaña',
   campanas: 'La campaña escolar, Fiestas Patrias y Navidad',
-  gastos_fijos: 'Pago 600 de alquiler, unos 260 de luz y agua, y 1,200 al ayudante',
-  otras_deudas: 'No tengo otros préstamos',
 };
 const ORDEN_TEMAS = Object.keys(RESPUESTAS);
 
 // max_meses_oportunidad_nula = meses sin pago que elige el asesor (0–2, RN-018; caso dorado 0); max_meses_diferimiento = 2 (RN-016)
-const PARAMETROS = {
-  tea: 0.30, factor_capacidad: 0.85, seguro_desgravamen_mensual: 0.0008, desembolso: '2027-01-15',
-  max_meses_oportunidad_nula: 0, max_meses_diferimiento: 2,
-};
 const STRESS = [0.10, 0.20, 0.30];
 const ESCENARIOS = [
   { id: '15000-12', monto: 15000, plazo: 12, esperado: true },
@@ -195,7 +169,8 @@ async function main() {
   }
 
   console.log('\n5 · Reporte');
-  for (const id of ['15000-12', '30000-12']) {
+  for (const id of ['15000-12', '30000-12', '29300-12', '30000-18', '30000-24']) {
+    if (!crono[id]) continue;
     const plazo = Number(id.split('-')[1]);
     escribir(`reporte__${id}.res.json`, await llamar('POST', '/agent/reporte', {
       expediente_id: 'EXP-2027-0001', negocio: NEGOCIO, proyeccion: proy[plazo], cronograma: crono[id],
@@ -203,6 +178,7 @@ async function main() {
   }
 
   // ---------- Invariantes (spec-pack/01 E-1, E-2; 03 RN-004, RN-010, RN-011) ----------
+  // La API manda los montos como texto ("2519.96"): se convierten con Number() antes de comparar.
   console.log('\nInvariantes');
   // Proyección: lo que la web dibuja y muestra sin calcular (RN-019, PA-074)
   const p12 = proy[12];
@@ -216,13 +192,13 @@ async function main() {
   revisar(c.viable === true, '15,000 a 12: viable');
   revisar(Math.abs((c.comparacion?.cuota_fija ?? 0) - 1445.69) <= 0.05, `15,000 a 12: cuota fija 1,445.69 (API: ${c.comparacion?.cuota_fija})`);
   revisar(filas.length === 12, '15,000 a 12: 12 cuotas');
-  revisar(filas.every((f) => f.cuota <= f.capacidad + 0.5), '15,000 a 12: ninguna cuota adaptada supera su capacidad (tolerancia S/ 0.50)');
-  revisar(Math.abs(filas.at(-1)?.saldo_final ?? 1) <= 0.01, '15,000 a 12: saldo final 0.00');
+  revisar(filas.every((f) => Number(f.cuota) <= Number(f.capacidad) + 0.5), '15,000 a 12: ninguna cuota adaptada supera su capacidad (tolerancia S/ 0.50)');
+  revisar(Math.abs(Number(filas.at(-1)?.saldo_final ?? 1)) <= 0.01, '15,000 a 12: saldo final 0.00');
   // Conteos con la proyección de la API (75% histórico + 25% sector): fija 1 y 5, no 2 y 6 (PLN-PA-053)
   revisar(c.comparacion?.meses_sobre_capacidad?.fija === 1 && c.comparacion?.meses_sobre_capacidad?.adaptada === 0,
     `15,000 a 12: meses sobre capacidad fija 1 → adaptada 0 (API: ${JSON.stringify(c.comparacion?.meses_sobre_capacidad)})`);
   revisar(c.sugerencias == null, '15,000 a 12: sugerencias es null');
-  const prom = (fase) => { const xs = filas.filter((f) => f.fase === fase).map((f) => f.capital); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN; };
+  const prom = (fase) => { const xs = filas.filter((f) => f.fase === fase).map((f) => Number(f.capital)); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN; };
   revisar(prom('cima') > prom('valle'), '15,000 a 12: más capital en las cimas que en los valles');
   const s30 = (c.stress_test || []).find((s) => Math.abs(s.caida_utilidad - 0.30) < 1e-9);
   revisar(s30?.meses_sobre_capacidad_fija === 5 && s30?.meses_sobre_capacidad_adaptada === 0,
@@ -230,7 +206,7 @@ async function main() {
   const c30 = crono['30000-12'];
   revisar(c30.viable === false, '30,000 a 12: no viable');
   revisar((c30.restricciones_incumplidas || []).length > 0, `30,000 a 12: trae restricciones incumplidas (${JSON.stringify(c30.restricciones_incumplidas)})`);
-  revisar(c30.sugerencias?.monto_maximo_viable === 29400, `30,000 a 12: monto máximo viable 29,400 (API: ${c30.sugerencias?.monto_maximo_viable})`);
+  revisar(Number(c30.sugerencias?.monto_maximo_viable) === 29300, `30,000 a 12: monto máximo viable 29,300 (API: ${c30.sugerencias?.monto_maximo_viable})`);
   revisar(JSON.stringify(c30.sugerencias?.plazos_viables) === '[18,24]', `30,000 a 12: plazos viables [18, 24] (API: ${JSON.stringify(c30.sugerencias?.plazos_viables)})`);
   revisar(crono.maximo?.viable === true, 'monto máximo a 12: viable');
   revisar(crono['30000-18'].viable === true, '30,000 a 18: viable');

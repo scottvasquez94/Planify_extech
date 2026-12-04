@@ -45,6 +45,7 @@
   --graf-4: #f97380;
   --graf-5: #d4d4d4;
   --graf-grilla: #ebebeb;
+  --velo: rgba(10, 10, 10, 0.4); /* fondo detrás de un modal */
 }
 
 body {
