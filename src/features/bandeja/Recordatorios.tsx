@@ -8,18 +8,16 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api } from '@/lib/api/cliente';
 import { supabase } from '@/lib/supabase';
-import { ORDEN_ESTADO, type Expediente } from '@/lib/datos';
+import { type Expediente } from '@/lib/datos';
 import { fecha, num, soles } from '@/lib/formato';
 import { Aviso, Boton, ErrorAviso, EtiquetaEstado, Modal } from '@/components/ui';
 
-const MAX_RECORDATORIOS = 5; // el servicio tiene cupo anti-baneo por hora
-
-/** Créditos con cronograma listo (en la demo hacen de "créditos vigentes"), aprobados primero. */
-export function conCronograma(lista: Expediente[]): Expediente[] {
+/** Demo (pedido de Scott, 2026-12-04): solo el expediente aprobado más reciente (el último que pasó a "aprobado"). */
+export function ultimoAprobado(lista: Expediente[]): Expediente[] {
   return lista
-    .filter((e) => ORDEN_ESTADO[e.estado] >= 4 && e.estado !== 'rechazado')
-    .sort((a, b) => ORDEN_ESTADO[b.estado] - ORDEN_ESTADO[a.estado])
-    .slice(0, MAX_RECORDATORIOS);
+    .filter((e) => e.estado === 'aprobado')
+    .sort((a, b) => b.actualizado_en.localeCompare(a.actualizado_en))
+    .slice(0, 1);
 }
 
 export type ProximaCuota = { monto: unknown; fecha: string };
@@ -77,7 +75,7 @@ export function BotonRecordatorios({ expedientes }: { expedientes: Expediente[] 
   const [enviando, setEnviando] = useState(false);
   const [resultados, setResultados] = useState<Resultado[] | null>(null);
   const [error, setError] = useState<unknown>(null);
-  const lista = conCronograma(expedientes);
+  const lista = ultimoAprobado(expedientes);
   const cuotas = useProximasCuotas(lista.map((e) => e.id), abierto);
 
   async function enviar() {
@@ -116,10 +114,10 @@ export function BotonRecordatorios({ expedientes }: { expedientes: Expediente[] 
         }>
         <div className="space-y-3 text-sm">
           <p className="text-tinta-2">
-            Cada día, Planify avisa por WhatsApp a los clientes cuya cuota vence pronto. Aquí lo ejecutas a mano para la demostración.
+            Cada día, Planify avisa por WhatsApp a los clientes cuya cuota vence pronto. Para la demostración se envía el recordatorio del último expediente aprobado.
           </p>
           {lista.length === 0 ? (
-            <Aviso tipo="info">Aún no hay créditos con cronograma. Lleva un expediente hasta el paso de Cronograma para probarlo.</Aviso>
+            <Aviso tipo="info">Aún no hay expedientes aprobados. Lleva uno hasta la decisión del Comité para probarlo.</Aviso>
           ) : (
             <>
               <ul className="divide-y divide-borde rounded-md border border-borde">
@@ -150,7 +148,7 @@ export function BotonRecordatorios({ expedientes }: { expedientes: Expediente[] 
               <p className="text-xs text-tinta-3">Demo: los mensajes llegan al celular de prueba del equipo, no a clientes reales.</p>
             </>
           )}
-          {resultados && !enviando && resultados.every((r) => r.ok) && <Aviso tipo="exito">Recordatorios enviados.</Aviso>}
+          {resultados && !enviando && resultados.every((r) => r.ok) && <Aviso tipo="exito">Recordatorio enviado.</Aviso>}
           <ErrorAviso error={error} />
         </div>
       </Modal>

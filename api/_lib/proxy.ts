@@ -21,6 +21,7 @@ export interface EntornoProxy {
 
 const RUTA_WHATSAPP = '/whatsapp/recordatorios';
 const MAX_MENSAJE = 1000;
+const PAUSA_ENTRE_ENVIOS_MS = 2000;
 
 const PERMITIDAS: Record<string, 'GET' | 'POST'> = {
   '/health': 'GET',
@@ -146,9 +147,11 @@ async function enviarRecordatorio(request: Request, env: EntornoProxy): Promise<
   }
   // El servicio envía de a un número: se llama una vez por número, en el orden de WHATSAPP_NUMEROS_DEMO,
   // y cada uno empieza cuando el anterior terminó (pedido de Scott, 2026-12-04).
+  // Con una pausa de 2 s entre número y número (pedido de Scott, 2026-12-04).
   let enviados = 0;
   let ultimoFallo = '';
-  for (const numero of env.waNumeros) {
+  for (const [i, numero] of env.waNumeros.entries()) {
+    if (i > 0) await new Promise((r) => setTimeout(r, PAUSA_ENTRE_ENVIOS_MS));
     try {
       const r = await fetch(env.waUrl.replace(/\/+$/, '') + '/api/v1/messages/', {
         method: 'POST',

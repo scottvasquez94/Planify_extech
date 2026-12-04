@@ -14,10 +14,10 @@ test('recordatorios de pago: abre la ventana y envía a través del proxy', asyn
   const ventana = page.getByRole('dialog');
   await expect(ventana.getByText('Cada día, Planify avisa por WhatsApp')).toBeVisible();
   const enviar = ventana.getByRole('button', { name: 'Enviar ahora' });
-  if (await ventana.getByText('Aún no hay créditos con cronograma').isVisible()) return;
+  if (await ventana.getByText('Aún no hay expedientes aprobados').isVisible()) return;
   await expect(enviar).toBeEnabled();
   await enviar.click();
-  await expect(ventana.getByText('Recordatorios enviados.')).toBeVisible({ timeout: 30_000 });
+  await expect(ventana.getByText('Recordatorio enviado.')).toBeVisible({ timeout: 30_000 });
   expect(enviados.length).toBeGreaterThan(0);
   expect(enviados[0]).toContain('Detalle del pago');
   console.log('MENSAJE 1:\n' + enviados[0]);
