@@ -18,9 +18,9 @@ export function BarraSuperior({ centro }: { centro?: ReactNode }) {
   return (
     <header className="sticky top-0 z-30 h-topbar border-b border-borde bg-superficie print:hidden">
       <div className="mx-auto flex h-full max-w-contenido items-center gap-3 px-3 md:px-6">
-        <Link to="/expedientes" className="flex items-center gap-2 font-semibold tracking-tight">
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-primario text-xs font-bold text-superficie">P</span>
-          <span className="hidden sm:inline">Planify</span>
+        <Link to="/expedientes" className="flex shrink-0 items-center" aria-label="Planify · ir a la bandeja">
+          <img src="/favicon.png" alt="" className="h-8 w-8 sm:hidden" />
+          <img src="/logo-planify.png" alt="Planify" className="hidden h-7 w-auto sm:block" />
         </Link>
         <div className="min-w-0 flex-1">{centro}</div>
         {MODO_DEMO ? (
