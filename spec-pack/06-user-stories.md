@@ -11,6 +11,7 @@ Como **cualquier perfil** quiero entrar con mi usuario y ver los expedientes que
 - **CA-1** DADO el usuario de demo `asesor@demo.planify`, CUANDO entra, ENTONCES ve sus expedientes con código, negocio, monto, estado y fecha, y el botón "Nuevo expediente".
 - **CA-2** DADO el usuario `riesgos@demo.planify`, CUANDO entra, ENTONCES ve solo los expedientes en `en_riesgos` (y los que ya revisó), sin el botón "Nuevo expediente".
 - **CA-3** DADO el usuario `comite@demo.planify`, CUANDO entra, ENTONCES ve solo los expedientes en `en_comite` y los ya decididos.
+- **CA-4** DADO una bandeja con más de 25 expedientes, CUANDO la abro, ENTONCES veo 25 filas, el rango ("1–25 de N") y puedo pasar de página o elegir 50 o 100 filas (`PLN-PA-077`).
 
 ## 2. Captura
 
@@ -89,19 +90,20 @@ Como **Asesor** quiero ver la utilidad proyectada de cada mes del plazo con su f
 
 ### PLN-HU-009 · Genero el cronograma adaptado y lo comparo con la cuota fija · *A-9, A-11, PLN-RN-001…015*
 Como **Asesor** quiero un cronograma que respete la capacidad de cada mes y verlo junto a la cuota fija para defender la propuesta.
-- **CA-1** DADO el caso dorado, CUANDO pulso "Generar cronograma", ENTONCES veo "Plan adaptado viable", la cuota fija de S/ 1,445.69, el rango de la cuota adaptada que devuelve la API y los meses sobre capacidad fija 1 → adaptada 0.
+- **CA-1** DADO el caso dorado, CUANDO pulso "Generar cronograma", ENTONCES veo "Plan adaptado viable" y 3 indicadores: la cuota adaptada más alta como principal (con la más baja debajo), la cuota fija de S/ 1,445.69 y los meses sobre capacidad fija 1 → adaptada 0. Arriba veo monto, plazo, factor y meses sin pago del expediente en solo lectura, sin campos para cambiarlos.
 - **CA-2** DADO el mismo cronograma, CUANDO miro el gráfico, ENTONCES veo las barras de capacidad, la línea punteada de la cuota fija (`cuota_fija` de cada fila), la línea de la cuota adaptada y un punto naranja en el mes donde la cuota fija supera la capacidad (ago, con la proyección de la API).
-- **CA-3** DADO el mismo cronograma, CUANDO elijo el stress test −30%, ENTONCES veo los meses sobre capacidad de `stress_test` (fija 5 · adaptada 0). El cronograma no cambia.
-- **CA-4** DADO el mismo cronograma, CUANDO abro la tabla, ENTONCES cada fila muestra N°, fecha, días, capacidad, cuota fija, cuota adaptada, seguro, interés, capital, saldo, fase y explicación, y el saldo de la cuota 12 es 0.00. Si alguna fila trae interés o seguro diferidos, aparecen sus columnas.
+- **CA-3** DADO el mismo cronograma, CUANDO abro "¿Y si caen las ventas?" y elijo −30%, ENTONCES veo los meses sobre capacidad de `stress_test` (fija 5 · adaptada 0). El cronograma no cambia.
+- **CA-4** DADO el mismo cronograma, CUANDO miro la tabla, ENTONCES cada fila muestra N°, fecha, capacidad, cuota fija, cuota adaptada y fase; CUANDO abro "Ver detalle de cada cuota", ENTONCES se agregan días, seguro, interés, capital, saldo y explicación, y el saldo de la cuota 12 es 0.00. Si alguna fila trae interés o seguro diferidos, aparecen sus columnas.
 - **CA-5** DADO el caso dorado, CUANDO veo los parámetros, ENTONCES el factor es el de la proyección (0.85 · `F-2026-01`, o el editado con la marca "editado") en solo lectura, y la petición lleva ese `factor_capacidad`; DADO que cambié el factor después de proyectar, CUANDO intento generar, ENTONCES veo "Cambiaste el factor: vuelve a proyectar" y no se llama a la API; y DADO un CIIU sin factor configurado, CUANDO intento proyectar, ENTONCES veo "Sin factor configurado…" y no se llama a la API (`PLN-RN-017`).
 - **CA-6** DADO el mismo cronograma, CUANDO elijo "El Niño" en el stress test, ENTONCES veo los meses sobre capacidad del escenario El Niño que devuelve la API.
 - **CA-7** DADO 2 meses sin pago, CUANDO genero el cronograma, ENTONCES la petición lleva `max_meses_oportunidad_nula: 2` y `max_meses_diferimiento: 2`, y las filas con cuota 0 (a lo más 2) se ven con la etiqueta "Sin pago" (`PLN-RN-018`).
+- **CA-8** DADO el cronograma del caso dorado, CUANDO pulso "Descargar cronograma (Excel)", ENTONCES obtengo `cronograma-<código>-v<versión>.xlsx` con la cabecera del expediente, las 12 cuotas con los mismos valores de la pantalla y el pie de datos sintéticos, sin nombre ni documento del cliente (`PLN-PA-077`).
 
 ### PLN-HU-010 · Ajusto monto o plazo cuando el plan no es viable · *A-10, PLN-RN-012, PLN-RN-013*
 Como **Asesor** quiero saber por qué un plan no es viable y qué ajuste lo hace viable para decidir con el cliente.
-- **CA-1** DADO el caso dorado, CUANDO cambio el monto a S/ 30,000 y vuelvo a generar, ENTONCES veo "Alerta de inviabilidad" con las `restricciones_incumplidas` y las `alertas` que devuelve la API.
+- **CA-1** DADO el expediente del mismo negocio con S/ 30,000 a 12 meses (el monto se define en el Registro, no en esta pantalla), CUANDO genero el cronograma, ENTONCES veo "Alerta de inviabilidad" con las `restricciones_incumplidas` y las `alertas` que devuelve la API.
 - **CA-2** DADO esa alerta, CUANDO la veo, ENTONCES leo "Monto máximo viable a 12 meses: S/ 29,400" y "Con S/ 30,000 es viable a 18 o 24 meses" (`sugerencias`), y CUANDO pulso "Aplicar S/ 29,400", ENTONCES se genera una nueva versión del cronograma, viable, que muestra el aviso de plan al límite (`uso_holgura` 0.85).
-- **CA-3** DADO S/ 30,000, CUANDO cambio el plazo a 18 meses, ENTONCES el plan es viable.
+- **CA-3** DADO S/ 30,000, CUANDO pulso la sugerencia "18 meses", ENTONCES se genera una versión nueva, viable, y veo "Solicitado: S/ 30,000 · 12 meses → Propuesto: S/ 30,000 · 18 meses".
 - **CA-4** DADO un plan no viable, CUANDO decido enviarlo igual, ENTONCES puedo enviarlo como "Reportar como inviable" solo si escribo un comentario, y el reporte muestra el plan como no viable con mi comentario.
 
 ## 4. Reporte y decisión
@@ -139,7 +141,8 @@ Como **Asesor** quiero corregir un mes o una respuesta de la entrevista después
 Como **equipo** queremos presentar el recorrido completo aunque falle la red o la API para no perder la demo.
 - **CA-1** DADO `VITE_MODO_DEMO=true`, CUANDO recorro el caso dorado completo, ENTONCES todas las pantallas muestran los mismos resultados que con la API, usando los fixtures grabados de la API real (`src/demo/fixtures/`).
 - **CA-2** DADO el modo demo, CUANDO miro la cabecera, ENTONCES veo la etiqueta "Modo demo".
-- **CA-3** DADO el modo demo en el cronograma, CUANDO pulso los escenarios "15,000 a 12", "30,000 a 12", "29,400 a 12", "30,000 a 18" y "30,000 a 24", ENTONCES veo para cada uno la respuesta grabada de la API (viable, no viable con máximo S/ 29,400, viable al límite, viable, viable).
+- **CA-3** DADO el modo demo, CUANDO abro en la bandeja el caso dorado (S/ 15,000 a 12) y el expediente de S/ 30,000 a 12, ENTONCES veo las respuestas grabadas de la API: viable en el primero; no viable con máximo S/ 29,400 en el segundo, y al aplicar "S/ 29,400", "18 meses" o "24 meses", viable al límite, viable y viable. No hay botones de escenario.
+- **CA-4** DADO el modo demo en la proyección, CUANDO pongo el factor 0.80 o 0.95, ENTONCES veo la cuota límite y el sustento grabados con ese factor; y CUANDO pongo 0.83, ENTONCES veo "En la demo solo se pueden probar los factores 0.80, 0.85 y 0.95" y no se proyecta.
 
 ### PLN-HU-016 · Cambio de caso de demo · *A-2, PLN-RN-042*
 Como **equipo** queremos mostrar que Planify sirve para otros negocios, no solo para el caso dorado.

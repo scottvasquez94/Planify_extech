@@ -2,34 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens de la guía visual del equipo (spec-pack/11-guia-visual.md). Solo modo claro.
+/* Tokens de la guía visual v2 del equipo (spec-pack/11-guia-visual.md). Solo modo claro.
    Los componentes usan los nombres de tailwind.config.ts, nunca colores sueltos.
-   Rojo (primario) solo para acción, selección y foco. */
+   Rojo (primario) solo para acción, foco y paso actual. Errores y negativos en peligro (#B91C1C) con ícono. */
 :root {
   color-scheme: light;
+  /* Marca / acción */
   --primario: #e30613;
   --primario-hover: #c70511;
   --primario-activo: #a8040e;
   --primario-suave: #fdecee;
+  --primario-suave-texto: #a8040e;
+  /* Neutros */
   --tinta: #0a0a0a;
   --tinta-2: #525252;
-  --tinta-3: #737373; /* la guía dice #8F8F8F; se oscurece para llegar a 4.5:1 en texto (PLN-PA-073) */
+  --tinta-3: #737373;
+  --tinta-deshabilitada: #a3a3a3; /* solo controles deshabilitados */
   --superficie: #ffffff;
   --fondo: #fafafa;
   --apagado: #f4f4f5;
+  --solo-lectura: #f9f9fa;
   --borde: #ebebeb;
   --borde-fuerte: #d4d4d4;
-  --exito: #16a34a;
+  --borde-campo: #d4d4d4;
+  /* Semánticos: texto (oscuro), sólido (íconos y gráficos) y suave (fondos) */
+  --exito: #15803d;
+  --exito-solido: #16a34a;
   --exito-suave: #eaf7ee;
-  --peligro: #dc2626;
-  --aviso: #f59e0b;
+  --peligro: #b91c1c;
+  --peligro-suave: #fdecec;
+  --aviso: #b45309;
+  --aviso-solido: #f59e0b; /* solo íconos y bordes, nunca texto */
   --aviso-suave: #fef6e7;
-  --aviso-texto: #92400e; /* texto sobre aviso-suave: el ámbar de la guía no llega a 4.5:1 */
-  --info: #2563eb;
-  --serie-1: #e30613; /* cima, cuota adaptada */
-  --serie-2: #0a0a0a; /* cuota fija, cuota límite */
-  --serie-3: #f97380; /* transición */
-  --serie-4: #a3a3a3; /* valle */
+  --info: #1d4ed8;
+  --info-suave: #eaf1fd;
+  --revision: #6d28d9;
+  --revision-suave: #f3eefe;
+  /* Gráficos (categórica de la guía). En Planify: cima, transición y valle (09 §Estilo) */
+  --graf-1: #0a0a0a;
+  --graf-2: #e30613;
+  --graf-3: #737373;
+  --graf-4: #f97380;
+  --graf-5: #d4d4d4;
+  --graf-grilla: #ebebeb;
 }
 
 body {

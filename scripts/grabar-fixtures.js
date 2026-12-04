@@ -175,6 +175,24 @@ async function main() {
     const ceros = (r.cronograma_adaptado || []).filter((x) => Number(x.cuota) === 0).length;
     revisar(ceros <= h, `con ${h} mes(es) sin pago, el plan tiene ${ceros} cuota(s) en 0 (máximo ${h})`);
   }
+  // Factor editable (RN-017, RN-019): el asesor lo baja a 0.80 o lo sube a 0.95. Proyección y cronograma con el mismo factor.
+  // En modo demo solo se pueden probar 0.80, 0.85 y 0.95 (los grabados aquí).
+  for (const factor of [0.80, 0.95]) {
+    const tag = 'f' + String(Math.round(factor * 100)).padStart(3, '0'); // f080, f095
+    const p = await llamar('POST', '/agent/proyeccion', {
+      negocio: NEGOCIO, historico_mensual: HISTORICO, entrevista: ENTREVISTA,
+      plazo_meses: 12, desembolso: PARAMETROS.desembolso, factor_capacidad: factor,
+      aplicar_ajuste_climatico: false, aplicar_consulta_externa: false,
+    });
+    escribir(`proyeccion__12-${tag}.res.json`, p);
+    revisar(Number(p.factor_aplicado) === factor, `proyección con factor ${factor}: la API usa ese factor (factor_aplicado: ${p.factor_aplicado})`);
+    revisar(p.cuota_limite_base != null, `proyección con factor ${factor}: trae cuota_limite_base (${p.cuota_limite_base})`);
+    escribir(`cronograma__15000-12-${tag}.res.json`, await llamar('POST', '/agent/cronograma', {
+      proyeccion_id: p.proyeccion_id || 'PRY-STATELESS', periodos: p.periodos,
+      parametros: { ...PARAMETROS, factor_capacidad: factor, monto: 15000, plazo_meses: 12 }, voluntad_pago: VOLUNTAD,
+      escenarios_stress: STRESS, alertas_proyeccion: p.alertas || [],
+    }));
+  }
 
   console.log('\n5 · Reporte');
   for (const id of ['15000-12', '30000-12']) {
@@ -186,6 +204,13 @@ async function main() {
 
   // ---------- Invariantes (spec-pack/01 E-1, E-2; 03 RN-004, RN-010, RN-011) ----------
   console.log('\nInvariantes');
+  // Proyección: lo que la web dibuja y muestra sin calcular (RN-019, PA-074)
+  const p12 = proy[12];
+  revisar(Number(p12.factor_aplicado) === 0.85, `proyección a 12: factor_aplicado 0.85 (API: ${p12.factor_aplicado})`);
+  revisar(p12.utilidad_promedio_historica != null && p12.cuota_limite_base != null,
+    `proyección a 12: trae utilidad neta estimada y cuota límite (${p12.utilidad_promedio_historica} · ${p12.cuota_limite_base})`);
+  revisar((p12.extract_by || []).length > 0 && !!p12.posicion_actual_macrociclo?.diagnostico,
+    `proyección a 12: trae el sustento (${(p12.extract_by || []).length} pasos y diagnóstico)`);
   const c = crono['15000-12'];
   const filas = c.cronograma_adaptado || [];
   revisar(c.viable === true, '15,000 a 12: viable');

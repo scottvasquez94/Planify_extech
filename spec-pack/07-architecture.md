@@ -298,7 +298,7 @@ La web arma la entrada **solo con lo ya calculado**: la proyección y el cronogr
 | Validación | `rpc_validar_mes` por cada mes pendiente (confirmar, corregir o excluir) → `rpc_avanzar_estado('validado')` |
 | Entrevista | Turno 0 → por cada turno `POST /agent/entrevista`, guarda `entrevista_turnos` y las `alertas` → con `completa = true` guarda el consolidado → `rpc_avanzar_estado('entrevistado')` |
 | Proyección | El asesor elige los meses sin pago (`rpc_fijar_meses_sin_pago`) → ve el factor sugerido (`rpc_factor_vigente`; sin factor, se detiene) y, si lo edita, `rpc_fijar_factor` con comentario → lee `v_historico_mensual` → `POST /agent/proyeccion` con `expedientes.factor_capacidad` → `rpc_guardar_calculo('proyeccion')` |
-| Cronograma | Lee `parametros` y `expedientes.factor_capacidad` (si no es el `factor_aplicado` de la última proyección, pide volver a proyectar) → `POST /agent/cronograma` con ese `factor_capacidad` con los `periodos` de la última proyección → `rpc_guardar_calculo('cronograma')`. Cada ajuste de monto o plazo crea una versión nueva |
+| Cronograma | Lee `parametros` y `expedientes.factor_capacidad` (si no es el `factor_aplicado` de la última proyección, pide volver a proyectar) → `POST /agent/cronograma` con ese `factor_capacidad` con los `periodos` de la última proyección → `rpc_guardar_calculo('cronograma')`. Monto y plazo salen del expediente; solo cambian al aplicar una sugerencia de la API, y eso crea una versión nueva |
 | Reporte | `POST /agent/reporte` con la proyección y el cronograma guardados → guarda `reportes` → "Enviar a Riesgos" = `rpc_avanzar_estado('en_riesgos')` |
 | Decisión | `rpc_registrar_decision` |
 
@@ -352,5 +352,7 @@ En **modo demo**, cada llamada devuelve el fixture grabado de la API real (`src/
 | `asesor@demo.planify` | asesor | Asesor Demo · Agencia Trujillo Centro |
 | `riesgos@demo.planify` | riesgos | Analista de Riesgos Demo |
 | `comite@demo.planify` | comite | Comité de Créditos Demo |
+
+**Expedientes de demo (`PLN-PA-076`):** el seed carga además un expediente del caso dorado con S/ 30,000 a 12 meses, en estado `proyectado` (12 meses validados, entrevista y proyección con factor 0.85), para mostrar la inviabilidad y las sugerencias sin botones de escenario. El caso dorado de S/ 15,000 se crea en vivo en la demo. Solo datos sintéticos.
 
 *Las contraseñas no se escriben en el Spec Pack: las define el Dev Web y se comparten fuera del repositorio.*
