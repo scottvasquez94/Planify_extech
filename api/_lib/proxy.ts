@@ -144,23 +144,31 @@ async function enviarRecordatorio(request: Request, env: EntornoProxy): Promise<
   if (!mensaje || mensaje.length > MAX_MENSAJE) {
     return problema(422, 'Mensaje inválido', `El mensaje debe tener entre 1 y ${MAX_MENSAJE} caracteres`);
   }
-  let r: Response;
-  try {
-    r = await fetch(env.waUrl.replace(/\/+$/, '') + '/api/v1/messages/', {
-      method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-API-Key': env.waKey },
-      body: JSON.stringify({ phone_numbers: env.waNumeros, message: mensaje }),
-    });
-  } catch (e) {
-    // Solo el código técnico del fallo (sin la llave ni la URL completa) para poder diagnosticar desde la pantalla
-    const err = e as { name?: string; message?: string; cause?: { code?: string } };
-    const causa = err.cause?.code || err.name || 'desconocido';
-    return problema(502, 'WhatsApp no disponible', `No se pudo conectar con el servicio de mensajes (${causa})`);
+  // El servicio envía de a un número: se llama una vez por número, en el orden de WHATSAPP_NUMEROS_DEMO,
+  // y cada uno empieza cuando el anterior terminó (pedido de Scott, 2026-12-04).
+  let enviados = 0;
+  let ultimoFallo = '';
+  for (const numero of env.waNumeros) {
+    try {
+      const r = await fetch(env.waUrl.replace(/\/+$/, '') + '/api/v1/messages/', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-API-Key': env.waKey },
+        body: JSON.stringify({ phone_numbers: [numero], message: mensaje }),
+      });
+      const json = (await r.json().catch(() => null)) as { sent?: number; detail?: unknown } | null;
+      if (r.ok && (json?.sent ?? 1) > 0) enviados++;
+      else ultimoFallo = typeof json?.detail === 'string' ? json.detail : `código ${r.status}`;
+    } catch (e) {
+      // Solo el código técnico del fallo (sin la llave, la URL ni el número) para poder diagnosticar desde la pantalla
+      const err = e as { name?: string; cause?: { code?: string } };
+      ultimoFallo = `No se pudo conectar con el servicio de mensajes (${err.cause?.code || err.name || 'desconocido'})`;
+    }
   }
-  const texto = await r.text();
-  return new Response(texto, {
-    status: r.status,
-    headers: { 'Content-Type': r.headers.get('content-type') || 'application/json' },
+  const total = env.waNumeros.length;
+  if (enviados === 0) return problema(502, 'WhatsApp no disponible', ultimoFallo || 'No se envió ningún mensaje');
+  return new Response(JSON.stringify({ status: enviados === total ? 'success' : 'partial', total, sent: enviados, failed: total - enviados }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
   });
 }
 
