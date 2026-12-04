@@ -1,7 +1,7 @@
 -- PLN-T-021, T-022, T-029, T-065, T-067, T-070 · RLS por sesión, RPC, trigger de meses, bitácora y Storage.
 -- Simula dos sesiones anónimas (A y B) con request.jwt.claims. Corre en una transacción que se deshace.
 begin;
-select plan(94);
+select plan(96);
 
 create temp table ids (k text primary key, v uuid);
 grant all on ids to authenticated;
@@ -131,6 +131,8 @@ select is((select estado from public.expedientes where id = (select v from ids w
 select is(public.rpc_guardar_calculo((select v from ids where k = 'dorado'), 'cronograma', '{"parametros":{"monto":15000,"plazo_meses":12,"factor_capacidad":0.85,"max_meses_oportunidad_nula":0}}', '{"status":"success","viable":true}') ->> 'mensaje', 'Cambiaste el factor: vuelve a proyectar', 'cronograma con otro factor que el de la proyección rechazado');
 select is(public.rpc_guardar_calculo((select v from ids where k = 'dorado'), 'cronograma', '{"parametros":{"monto":15000,"plazo_meses":12,"factor_capacidad":0.80,"max_meses_oportunidad_nula":0}}', '{"status":"success","viable":true,"alertas":[]}') ->> 'resultado', '1', 'cronograma viable guardado (v1)');
 select is((select estado from public.expedientes where id = (select v from ids where k = 'dorado')), 'optimizado', 'pasa a optimizado');
+select is(public.rpc_guardar_plan_comercial((select v from ids where k = 'dorado'), '{"expediente_id":"x"}', '{"status":"success","plan_mensual":[]}') ->> 'resultado', '1', 'plan comercial guardado (PLN-PA-084)');
+select ok(exists (select 1 from public.planes_comerciales p join public.bitacora b on b.expediente_id = p.expediente_id and b.evento = 'plan_comercial_generado' where p.expediente_id = (select v from ids where k = 'dorado')), 'plan comercial: una fila y su evento en la bitácora');
 select is(public.rpc_registrar_decision((select v from ids where k = 'dorado'), 'conforme') ->> 'resultado', '0', 'el Asesor no registra decisiones');
 select is(public.rpc_avanzar_estado((select v from ids where k = 'dorado'), 'en_riesgos') ->> 'resultado', '1', 'enviado a Riesgos');
 select is(public.rpc_validar_mes((select id from public.meses_importados where expediente_id = (select v from ids where k = 'dorado') and mes = '2026-03'), 'corregir', 1, 1, 1) ->> 'resultado', '0', 'en en_riesgos no se corrige un mes');

@@ -3,7 +3,7 @@
 // de la API real (src/demo/fixtures/<caso>/<endpoint>__<variante>.res.json). La web nunca calcula los valores.
 import { supabase } from '@/lib/supabase';
 import type {
-  Cronograma, PeticionCronograma, PeticionEntrevista, PeticionProyeccion, PeticionReporte, Proyeccion, Reporte,
+  Cronograma, PeticionCronograma, PeticionEntrevista, PeticionPlanComercial, PeticionProyeccion, PeticionReporte, PlanComercial, Proyeccion, Reporte,
   RespuestaEntrevista, Salud,
 } from './tipos';
 
@@ -103,6 +103,11 @@ export const api = {
   },
   cronograma(p: PeticionCronograma): Promise<Cronograma> {
     return MODO_DEMO ? fixture('cronograma', varianteCronograma(p)) : llamar('POST', '/agent/cronograma', p);
+  },
+  /** Paso 7 (PLN-PA-084). Sin respuesta grabada para el modo demo: solo con la API real. */
+  planComercial(p: PeticionPlanComercial): Promise<PlanComercial> {
+    if (MODO_DEMO) throw new ErrorApi('El plan comercial no está grabado en el modo demo: pruébalo con el cálculo real.', 404);
+    return llamar('POST', '/agent/plan-comercial', p);
   },
   /** Demo de recordatorios por WhatsApp: el proxy fija los números de prueba; aquí solo va el texto. Siempre real. */
   recordatorio(mensaje: string): Promise<{ status: 'success' | 'partial' | 'failed'; total: number; sent: number; failed: number }> {

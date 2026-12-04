@@ -61,6 +61,7 @@ export const claves = {
   proyecciones: (id: string) => ['proyecciones', id] as const,
   cronogramas: (id: string) => ['cronogramas', id] as const,
   reporte: (id: string) => ['reporte', id] as const,
+  plan: (id: string) => ['plan-comercial', id] as const,
   decisiones: (id: string) => ['decisiones', id] as const,
   bitacora: (id: string) => ['bitacora', id] as const,
   catalogos: ['catalogos'] as const,
@@ -132,6 +133,14 @@ export function useReporte(id: string, cronogramaId?: string) {
     queryKey: [...claves.reporte(id), cronogramaId],
     enabled: !!cronogramaId,
     queryFn: async () => revisar(await supabase.from('reportes').select('*').eq('cronograma_id', cronogramaId!).maybeSingle()) as ReporteGuardado | null,
+  });
+}
+export type PlanGuardado = { id: string; expediente_id: string; cronograma_id: string; entrada: unknown; salida: import('@/lib/api/tipos').PlanComercial; creado_en: string };
+export function usePlanComercial(id: string, cronogramaId?: string) {
+  return useQuery({
+    queryKey: [...claves.plan(id), cronogramaId],
+    enabled: !!cronogramaId,
+    queryFn: async () => revisar(await supabase.from('planes_comerciales').select('*').eq('cronograma_id', cronogramaId!).maybeSingle()) as PlanGuardado | null,
   });
 }
 export function useDecisiones(id: string) {

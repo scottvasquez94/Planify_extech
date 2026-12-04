@@ -221,7 +221,6 @@ export function Proyeccion() {
               valor={`${resumen?.cimas ?? '—'} · ${resumen?.valles ?? '—'} · ${resumen?.transiciones ?? '—'}`} />
           </div>
           {confMedia !== null && confMedia > 0 && mesesMedia > 0 && <Aviso tipo="aviso">{mesesMedia} meses con confianza media</Aviso>}
-          {(p.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso"><TextoConEnlaces texto={textoAlerta(a)} /></Aviso>)}
           {utilidadNoPositiva && rol === 'asesor' && <Aviso tipo="aviso">La utilidad estimada no es positiva: considera descartar el expediente.</Aviso>}
           <Tarjeta titulo={`Utilidad proyectada · versión ${ultima!.version}`}>
             <GraficoProyeccion p={p} historicoMeses={hist.data} />
@@ -229,6 +228,7 @@ export function Proyeccion() {
               <p className="mt-3 border-t border-borde pt-3 text-sm text-tinta-2"><span className="font-medium text-tinta">¿Por qué esta proyección? </span>{p.posicion_actual_macrociclo.diagnostico}</p>
             )}
           </Tarjeta>
+          {(p.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso"><TextoConEnlaces texto={textoAlerta(a)} /></Aviso>)}
           <Plegable titulo="Ver cómo se calculó"><Sustento p={p} /></Plegable>
           <Plegable titulo="Ver mes a mes"><TablaProyeccion periodos={p.periodos ?? []} /></Plegable>
           {hayFuentes(p) && <Plegable titulo="Ver fuentes de los hallazgos"><FuentesHallazgos p={p} /></Plegable>}

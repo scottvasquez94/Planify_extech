@@ -1,7 +1,7 @@
 // Arma las peticiones a la API con los datos guardados (spec-pack/07 §3.2, §3.3). Solo copia valores: no calcula nada.
 // Nunca envía nombres, DNI, RUC, estado civil ni tiempo en el sector (PLN-RN-052, RN-072, RN-073).
 import type { Expediente, HistoricoMes, Referencia } from '@/lib/datos';
-import type { Consolidado, Negocio, PeticionCronograma, PeticionProyeccion, Proyeccion } from './tipos';
+import type { Consolidado, Cronograma, Negocio, PeticionCronograma, PeticionPlanComercial, PeticionProyeccion, Proyeccion } from './tipos';
 
 const RUBRO: Record<string, string> = { '1520': 'calzado', '0122': 'agricultura', '4771': 'ropa' };
 
@@ -71,5 +71,17 @@ export function peticionCronograma(e: Expediente, refs: Referencia[], proy: Proy
     voluntad_pago: voluntad(e, refs),
     escenarios_stress: [0.1, 0.2, 0.3],
     alertas_proyeccion: (proy.alertas ?? []) as string[],
+  };
+}
+
+/** Paso 7 · /agent/plan-comercial (PLN-PA-084): mismas piezas ya guardadas, tal cual. negocio() es genérico (sin nombres). */
+export function peticionPlanComercial(e: Expediente, refs: Referencia[], proy: Proyeccion, crono: Cronograma,
+  entrevista: Consolidado | null | undefined): PeticionPlanComercial {
+  return {
+    expediente_id: e.codigo,
+    negocio: negocio(e, refs),
+    proyeccion: proy as PeticionPlanComercial['proyeccion'],
+    cronograma: crono as PeticionPlanComercial['cronograma'],
+    entrevista: entrevista ?? null,
   };
 }

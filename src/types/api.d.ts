@@ -184,6 +184,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/agent/plan-comercial": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Generar Plan Comercial y de Acompañamiento Estacional post-cronograma (Paso 7)
+         * @description Al final del cronograma adaptado, sugiere productos oficiales de Caja Trujillo en meses de alta (Ahorro Cuota, Plazo Fijo, Ahorro Total Disponibilidad + Yape/Plin QR, seguros y créditos complementarios si cumple política) y planifica mensajes, llamadas preventivas del asesor y actividades sectoriales en meses de baja.
+         */
+        post: operations["build_seasonal_engagement_plan_agent_plan_comercial_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/agent/evaluar": {
         parameters: {
             query?: never;
@@ -195,7 +215,7 @@ export interface paths {
         put?: never;
         /**
          * Evaluación integral en una llamada
-         * @description Ejecuta secuencialmente proyección (con clima e INEI/SBS/Cámara), cronograma LP con stress tests y dictamen ejecutivo para el Comité.
+         * @description Ejecuta secuencialmente proyección (con clima e INEI/SBS/Cámara), cronograma LP con stress tests, dictamen ejecutivo y plan comercial/acompañamiento estacional (Pasos 1 a 7).
          */
         post: operations["evaluate_full_operation_agent_evaluar_post"];
         delete?: never;
@@ -530,6 +550,13 @@ export interface components {
             cronograma?: {
                 [key: string]: unknown;
             } | null;
+            /**
+             * Plan Comercial
+             * @description Plan comercial y de acompañamiento previo opcional.
+             */
+            plan_comercial?: {
+                [key: string]: unknown;
+            } | null;
         };
         /**
          * AdvisorChatResponse
@@ -702,7 +729,7 @@ export interface components {
             aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
-             * @description Consultar en vivo INEI (BCRP), SBS y Cámara de Comercio.
+             * @description Consultar en vivo INEI (BCRP), SBS y Cámara de Comercio (siempre activa; se fuerza a True aunque se envíe False).
              * @default true
              */
             aplicar_consulta_externa?: boolean;
@@ -871,7 +898,7 @@ export interface components {
             aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
-             * @description Consultar en vivo INEI (BCRP), SBS y Cámara de Comercio.
+             * @description Consultar en vivo INEI (BCRP), SBS y Cámara de Comercio (siempre activa; se fuerza a True aunque se envíe False).
              * @default true
              */
             aplicar_consulta_externa?: boolean;
@@ -1044,6 +1071,11 @@ export interface components {
             explicaciones_por_fase?: {
                 [key: string]: string;
             };
+            /**
+             * Fuentes
+             * @description Links y fuentes externas consultadas que respaldan los hallazgos y recomendaciones del dictamen.
+             */
+            fuentes?: string[];
             /**
              * Extract By
              * @description Sustento auditable de la generación del dictamen del Comité.
@@ -1409,6 +1441,72 @@ export interface components {
             extract_by?: components["schemas"]["ExtractionStep"][];
         };
         /**
+         * EngagementSummary
+         * @description Resumen cuantitativo del plan comercial y de acompañamiento a lo largo de todo el cronograma.
+         */
+        EngagementSummary: {
+            /**
+             * Modo Plan
+             * @description Modo operativo del plan según viabilidad, voluntad de pago y seguridad territorial.
+             * @enum {string}
+             */
+            modo_plan: "integral" | "solo_inclusion" | "bloqueado_riesgo";
+            /**
+             * Meses Cross Sell
+             * @description Cantidad de meses con ofertas de cross-sell en temporada alta.
+             * @default 0
+             */
+            meses_cross_sell?: number;
+            /**
+             * Meses Acompanamiento
+             * @description Cantidad de meses en temporada baja con acciones de acompañamiento.
+             * @default 0
+             */
+            meses_acompanamiento?: number;
+            /**
+             * Meses Puente
+             * @description Cantidad de meses de transición con acciones puente ligeras.
+             * @default 0
+             */
+            meses_puente?: number;
+            /**
+             * Total Ofertas Productos
+             * @description Total de ofertas de productos recomendadas en el plan.
+             * @default 0
+             */
+            total_ofertas_productos?: number;
+            /**
+             * Total Mensajes
+             * @description Total de mensajes (WhatsApp/SMS/App) planificados.
+             * @default 0
+             */
+            total_mensajes?: number;
+            /**
+             * Total Llamadas
+             * @description Total de llamadas preventivas del asesor planificadas.
+             * @default 0
+             */
+            total_llamadas?: number;
+            /**
+             * Total Actividades
+             * @description Total de actividades/talleres/ferias promovidas.
+             * @default 0
+             */
+            total_actividades?: number;
+            /**
+             * Ahorro Fondo Valle Estimado
+             * @description Suma estimada en soles de aportes sugeridos a Ahorro Cuota durante los meses de alta.
+             * @default 0.00
+             */
+            ahorro_fondo_valle_estimado?: string;
+            /**
+             * Credito Complementario Habilitado
+             * @description True solo si la operación cumple política de riesgo y holgura para evaluar crédito complementario.
+             * @default false
+             */
+            credito_complementario_habilitado?: boolean;
+        };
+        /**
          * EstimateCycleRequest
          * @description Parámetros de entrada para proyectar el macrociclo económico y oportunidades de pago mensuales.
          */
@@ -1465,7 +1563,7 @@ export interface components {
             aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
-             * @description Indica si se consulta en vivo INEI (vía API BCRP), SBS y Cámara de Comercio.
+             * @description Consulta en vivo INEI (vía API BCRP), SBS y Cámara de Comercio. Siempre activa por política (se fuerza a True aunque el frontend envíe False).
              * @default true
              */
             aplicar_consulta_externa?: boolean;
@@ -1834,7 +1932,7 @@ export interface components {
             aplicar_ajuste_climatico?: boolean;
             /**
              * Aplicar Consulta Externa
-             * @description Aplicar consulta externa en vivo a INEI (BCRP), SBS y Cámara de Comercio.
+             * @description Consulta externa en vivo a INEI (BCRP), SBS y Cámara de Comercio. Siempre activa por política (se fuerza a True aunque el frontend envíe False).
              * @default true
              */
             aplicar_consulta_externa?: boolean;
@@ -1861,9 +1959,11 @@ export interface components {
             cronograma: components["schemas"]["OptimizeScheduleResponse-Output"];
             /** @description Dictamen ejecutivo para el Comité. */
             reporte: components["schemas"]["CommitteeReportResponse"];
+            /** @description Plan comercial (meses de alta) y de acompañamiento (meses de baja) al final del cronograma (Paso 7). */
+            plan_comercial?: components["schemas"]["SeasonalEngagementResponse"] | null;
             /**
              * Extract By
-             * @description Sustento consolidado paso a paso (Pasos 1 a 6 + Dictamen Comité) de toda la evaluación.
+             * @description Sustento consolidado paso a paso (Pasos 1 a 7 + Dictamen Comité) de toda la evaluación.
              */
             extract_by?: components["schemas"]["ExtractionStep"][];
         };
@@ -2365,6 +2465,70 @@ export interface components {
             diagnostico: string;
         };
         /**
+         * MonthlyEngagementPlan
+         * @description Plan comercial o de acompañamiento asociado a un mes específico del cronograma.
+         */
+        MonthlyEngagementPlan: {
+            /**
+             * Periodo
+             * @description Número secuencial del periodo (1..N).
+             */
+            periodo: number;
+            /**
+             * Mes
+             * @description Mes calendario en formato AAAA-MM.
+             */
+            mes: string;
+            /**
+             * Fecha
+             * @description Fecha de vencimiento del cronograma en formato AAAA-MM-DD.
+             */
+            fecha: string;
+            /**
+             * Fase
+             * @description Fase económica del mes.
+             * @enum {string}
+             */
+            fase: "cima" | "transicion" | "valle";
+            /**
+             * Estado Oportunidad
+             * @description Clasificación de oportunidad de pago del mes.
+             * @enum {string}
+             */
+            estado_oportunidad: "alta_multi_utilidad" | "normal" | "nula";
+            /**
+             * Cuota
+             * @description Cuota adaptada del mes en soles.
+             */
+            cuota: string;
+            /**
+             * Utilidad Disponible
+             * @description Utilidad disponible estimada del mes en soles.
+             */
+            utilidad_disponible: string;
+            /**
+             * Excedente Post Cuota
+             * @description Excedente real disponible después de pagar la cuota adaptada (max(0, utilidad_disponible - cuota)).
+             */
+            excedente_post_cuota: string;
+            /**
+             * Enfoque
+             * @description Estrategia comercial asignada al mes.
+             * @enum {string}
+             */
+            enfoque: "cross_sell_alta" | "acompanamiento_baja" | "puente_transicion" | "solo_inclusion" | "bloqueado_riesgo";
+            /**
+             * Productos Recomendados
+             * @description Productos de Caja Trujillo sugeridos en meses de alta (vacío en meses de baja).
+             */
+            productos_recomendados?: components["schemas"]["ProductOffer"][];
+            /**
+             * Acciones
+             * @description Mensajes, llamadas guiadas del asesor y actividades recomendadas (foco en meses de baja y puente).
+             */
+            acciones?: components["schemas"]["RetentionAction"][];
+        };
+        /**
          * MonthlyHistoryItem
          * @description Resumen financiero de un mes histórico del negocio.
          */
@@ -2834,6 +2998,60 @@ export interface components {
             tcea: components["schemas"]["FixedVsAdaptedFloat-Output"];
         };
         /**
+         * ProductOffer
+         * @description Producto oficial de Caja Trujillo sugerido para un mes de alta liquidez.
+         */
+        ProductOffer: {
+            /**
+             * Codigo
+             * @description Código interno de catálogo Caja Trujillo (ej. CT-AHORRO-CUOTA).
+             */
+            codigo: string;
+            /**
+             * Nombre
+             * @description Nombre oficial del producto o servicio de Caja Trujillo.
+             */
+            nombre: string;
+            /**
+             * Categoria
+             * @description Categoría comercial del producto.
+             * @enum {string}
+             */
+            categoria: "ahorro" | "seguro" | "digitalizacion" | "credito_complementario";
+            /**
+             * Es Credito
+             * @description True solo si implica endeudamiento adicional (bloqueado si no es viable o hay alerta crítica).
+             * @default false
+             */
+            es_credito?: boolean;
+            /**
+             * Justificacion
+             * @description Sustento financiero y estacional de por qué encaja en este mes.
+             */
+            justificacion: string;
+            /**
+             * Monto Sugerido
+             * @description Aporte o monto referencial en soles calculado en Decimal sobre el excedente real (null si no aplica).
+             */
+            monto_sugerido?: string | null;
+            /**
+             * Plazo Sugerido Dias
+             * @description Plazo sugerido en días (ej. para Depósito a Plazo Fijo alineado a la siguiente campaña).
+             */
+            plazo_sugerido_dias?: number | null;
+            /**
+             * Canal Oferta
+             * @description Canal oficial recomendado para gestionar la oferta.
+             */
+            canal_oferta: string;
+            /**
+             * Nota Politica
+             * @description Aviso regulatorio/comercial de Caja Trujillo.
+             * @default Sujeto a tarifario vigente en cajatrujillo.com.pe y evaluación correspondiente.
+             */
+            nota_politica?: string;
+        };
+        /**
          * ProjectedPeriod
          * @description Proyección financiera mensual y oportunidad de pago de un periodo del horizonte crediticio.
          */
@@ -3024,6 +3242,51 @@ export interface components {
             estado_oportunidad?: "alta_multi_utilidad" | "normal" | "nula";
         };
         /**
+         * RetentionAction
+         * @description Acción planificada de contacto o acompañamiento (mensaje, llamada o actividad) para meses bajos o puente.
+         */
+        RetentionAction: {
+            /**
+             * Tipo
+             * @description Tipo de acción de acompañamiento.
+             * @enum {string}
+             */
+            tipo: "mensaje" | "llamada" | "actividad";
+            /**
+             * Canal
+             * @description Canal de ejecución sugerido.
+             * @enum {string}
+             */
+            canal: "whatsapp" | "sms" | "app_push" | "llamada_asesor" | "taller_virtual" | "presencial_feria" | "asesoria_negocio";
+            /**
+             * Titulo
+             * @description Título corto de la acción.
+             */
+            titulo: string;
+            /**
+             * Objetivo
+             * @description Objetivo concreto de retención, prevención de mora o dinamización.
+             */
+            objetivo: string;
+            /**
+             * Copy O Guion
+             * @description Texto listo del mensaje, guion de llamada de 3 puntos para el asesor o detalle de la actividad.
+             */
+            copy_o_guion: string;
+            /**
+             * Dia Gatillo
+             * @description Momento sugerido del mes para ejecutar la acción (ej. 'D-5', 'Día 1 del mes').
+             */
+            dia_gatillo: string;
+            /**
+             * Estado Ejecucion
+             * @description Siempre 'planificado': Planify propone y deja listo para aprobación humana/CRM, sin envío autónomo.
+             * @default planificado
+             * @constant
+             */
+            estado_ejecucion?: "planificado";
+        };
+        /**
          * ScheduleSuggestions
          * @description Alternativas viables cuando el crédito solicitado no lo es.
          */
@@ -3054,6 +3317,85 @@ export interface components {
              * @description Plazos entre 12, 18 y 24 meses (distintos al pedido) viables para el monto solicitado.
              */
             plazos_viables?: number[];
+        };
+        /**
+         * SeasonalEngagementRequest
+         * @description Entrada para construir el plan comercial y de acompañamiento al final del cronograma.
+         */
+        SeasonalEngagementRequest: {
+            /**
+             * Expediente Id
+             * @description Identificador del expediente.
+             * @default EXP-STATELESS
+             */
+            expediente_id?: string;
+            /** @description Contexto del negocio evaluado. */
+            negocio: components["schemas"]["BusinessContext"];
+            /** @description Proyección del macrociclo económico ya calculada. */
+            proyeccion: components["schemas"]["EstimateCycleResponse-Input"];
+            /** @description Cronograma adaptado ya optimizado. */
+            cronograma: components["schemas"]["OptimizeScheduleResponse-Input"];
+            /** @description Datos opcionales de entrevista (carga familiar, campañas, meses compra fuerte). */
+            entrevista?: components["schemas"]["InterviewConsolidated-Input"] | null;
+            /**
+             * Permitir Credito Complementario
+             * @description Permite evaluar ofertas de crédito complementario en meses de alta si pasa todos los guardrails.
+             * @default true
+             */
+            permitir_credito_complementario?: boolean;
+        };
+        /**
+         * SeasonalEngagementResponse
+         * @description Salida completa del Paso 7: Plan Comercial (meses de alta) y Acompañamiento (meses de baja).
+         */
+        SeasonalEngagementResponse: {
+            /**
+             * Status
+             * @description Estado del cálculo del plan.
+             * @default success
+             * @enum {string}
+             */
+            status?: "success" | "error";
+            /**
+             * Expediente Id
+             * @description Identificador del expediente.
+             * @default EXP-STATELESS
+             */
+            expediente_id?: string;
+            /**
+             * Estrategia General
+             * @description Resumen ejecutivo de la estrategia comercial en meses de alta y acompañamiento en meses de baja.
+             * @default
+             */
+            estrategia_general?: string;
+            /** @description Métricas agregadas de ofertas, mensajes, llamadas, actividades y ahorro Fondo Valle. */
+            resumen?: components["schemas"]["EngagementSummary"] | null;
+            /**
+             * Plan Mensual
+             * @description Plan mes a mes alineado con cada cuota del cronograma.
+             */
+            plan_mensual?: components["schemas"]["MonthlyEngagementPlan"][];
+            /**
+             * Alertas
+             * @description Alertas comerciales o restricciones aplicadas.
+             */
+            alertas?: string[];
+            /**
+             * Generado Por Llm
+             * @description True si las copys/estrategia fueron personalizadas por el subagente Gemini (False en fallback determinista).
+             * @default false
+             */
+            generado_por_llm?: boolean;
+            /**
+             * Extract By
+             * @description Sustento auditable del Paso 7 (Plan Comercial y Acompañamiento Estacional).
+             */
+            extract_by?: components["schemas"]["ExtractionStep"][];
+            /**
+             * Error
+             * @description Motivo del fallo cuando status es error.
+             */
+            error?: string | null;
         };
         /**
          * SectorProfileInput
@@ -3519,6 +3861,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CommitteeReportResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    build_seasonal_engagement_plan_agent_plan_comercial_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeasonalEngagementRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeasonalEngagementResponse"];
                 };
             };
             /** @description Validation Error */

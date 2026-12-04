@@ -5,7 +5,7 @@ type Post<P extends keyof paths> = paths[P] extends { post: infer O } ? O : neve
 type Cuerpo<O> = O extends { requestBody: { content: { 'application/json': infer B } } } ? B : never;
 type Respuesta<O> = O extends { responses: { 200: { content: { 'application/json': infer R } } } } ? R : never;
 
-export type RutaApi = '/agent/entrevista' | '/agent/proyeccion' | '/agent/cronograma' | '/agent/reporte';
+export type RutaApi = '/agent/entrevista' | '/agent/proyeccion' | '/agent/cronograma' | '/agent/reporte' | '/agent/plan-comercial';
 export type PeticionDe<P extends RutaApi> = Cuerpo<Post<P>>;
 export type RespuestaDe<P extends RutaApi> = Respuesta<Post<P>>;
 
@@ -19,6 +19,11 @@ export type PeticionCronograma = PeticionDe<'/agent/cronograma'>;
 export type Cronograma = RespuestaDe<'/agent/cronograma'>;
 export type PeticionReporte = PeticionDe<'/agent/reporte'>;
 export type Reporte = RespuestaDe<'/agent/reporte'>;
+export type PeticionPlanComercial = PeticionDe<'/agent/plan-comercial'>;
+export type PlanComercial = RespuestaDe<'/agent/plan-comercial'>;
+export type MesPlan = NonNullable<PlanComercial['plan_mensual']>[number];
+export type ProductoPlan = NonNullable<MesPlan['productos_recomendados']>[number];
+export type AccionPlan = NonNullable<MesPlan['acciones']>[number];
 
 export type Periodo = NonNullable<Proyeccion['periodos']>[number];
 export type Cuota = NonNullable<Cronograma['cronograma_adaptado']>[number];

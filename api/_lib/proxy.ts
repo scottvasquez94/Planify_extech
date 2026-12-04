@@ -1,6 +1,6 @@
 // Proxy hacia la API Planify (spec-pack/07 §3.0, PLN-PA-078, PLN-PA-080). Sin dependencias.
 // Lo usan la función de Vercel (api/planify-proxy.ts) y el servidor de Vite en local (vite.config.ts).
-// 1. Solo 5 rutas: GET /health y POST /agent/{entrevista,proyeccion,cronograma,reporte}; otra → 403 sin llamar a la API.
+// 1. Solo 6 rutas: GET /health y POST /agent/{entrevista,proyeccion,cronograma,reporte,plan-comercial}; otra → 403 sin llamar a la API.
 // 2. Exige una sesión válida de Supabase (también la anónima de la demo); sin sesión → 401.
 // 3. Límite de 30 llamadas por minuto por sesión (en memoria de la función) → 429.
 // 4. Agrega X-API-Key desde PLANIFY_API_KEY (variable de servidor). La llave nunca llega al navegador ni a la respuesta.
@@ -28,6 +28,7 @@ const PERMITIDAS: Record<string, 'GET' | 'POST'> = {
   '/agent/proyeccion': 'POST',
   '/agent/cronograma': 'POST',
   '/agent/reporte': 'POST',
+  '/agent/plan-comercial': 'POST', // Paso 7 (PLN-PA-084)
 };
 const LIMITE_POR_MINUTO = 30;
 const MAX_CUERPO = 1_000_000; // 1 MB: el reporte lleva la proyección y el cronograma completos
@@ -75,7 +76,7 @@ export async function manejarProxy(request: Request, ruta: string, env: EntornoP
   const limpia = '/' + ruta.split('?')[0].replace(/^\/+|\/+$/g, '');
   if (limpia === RUTA_WHATSAPP && metodo === 'POST') return enviarRecordatorio(request, env);
   if (PERMITIDAS[limpia] !== metodo) {
-    return problema(403, 'Ruta no permitida', `La web solo usa GET /health y POST /agent/entrevista, /agent/proyeccion, /agent/cronograma y /agent/reporte`);
+    return problema(403, 'Ruta no permitida', `La web solo usa GET /health y POST /agent/entrevista, /agent/proyeccion, /agent/cronograma, /agent/reporte y /agent/plan-comercial`);
   }
   if (!env.apiKey || !env.apiUrl) {
     return problema(500, 'Proxy sin configurar', 'Falta PLANIFY_API_URL o PLANIFY_API_KEY en el servidor');

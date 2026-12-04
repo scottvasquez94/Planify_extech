@@ -9,7 +9,7 @@ import { peticionCronograma } from '@/lib/api/armar';
 import type { Cronograma as TCronograma } from '@/lib/api/tipos';
 import { rpc } from '@/lib/supabase';
 import {
-  editable, useCronogramas, useParametros, useProyecciones, useReferencias, useRefrescar, type CronogramaGuardado, type Expediente,
+  editable, useCronogramas, useEntrevista, useParametros, useProyecciones, useReferencias, useRefrescar, type CronogramaGuardado, type Expediente,
 } from '@/lib/datos';
 import { FuentesHallazgos, TextoConEnlaces, hayFuentes } from '@/features/proyeccion/Fuentes';
 import { factor as fmtFactor, fecha, num, pct, solesKpi, textoAlerta } from '@/lib/formato';
@@ -17,6 +17,7 @@ import { Encabezado } from '@/app/Layout';
 import { useSesion } from '@/app/sesion';
 import { Aviso, Boton, Cargando, ErrorAviso, Kpi, PieSimulacion, Plegable, Tarjeta, useTextoCarga } from '@/components/ui';
 import { Comparacion, GraficoCronograma, Restriccion, Stress, TablaCuotas, alLimite } from './piezas';
+import { PlanComercialTarjeta } from './PlanComercial';
 
 export function rangoCuotas(c: TCronograma) {
   const cuotas = (c.cronograma_adaptado ?? []).map((x) => num(x.cuota)).filter((x): x is number => x !== null);
@@ -72,6 +73,7 @@ export function Cronograma() {
   const proys = useProyecciones(e.id);
   const cronos = useCronogramas(e.id);
   const refs = useReferencias(e.id);
+  const entrevista = useEntrevista(e.id);
   const params = useParametros();
   const refrescar = useRefrescar(e.id);
   const navegar = useNavigate();
@@ -103,6 +105,7 @@ export function Cronograma() {
   };
 
   const rango = c ? rangoCuotas(c) : null;
+  const alertas = (c?.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso"><TextoConEnlaces texto={textoAlerta(a)} /></Aviso>);
   // Las propuestas de la API siguen a la vista después de aplicar una (guion de la demo, PA-052):
   // se toman de la última versión no viable generada con la proyección vigente.
   const conSugerencias = cronos.data?.find((x) => x.proyeccion_id === proy?.id && !x.viable && x.salida.sugerencias);
@@ -167,7 +170,7 @@ export function Cronograma() {
               </div>
             </Tarjeta>
           )}
-          {(c.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso"><TextoConEnlaces texto={textoAlerta(a)} /></Aviso>)}
+          {(c.cronograma_adaptado ?? []).length === 0 && alertas}
 
           {(c.cronograma_adaptado ?? []).length > 0 && (
             <>
@@ -178,6 +181,7 @@ export function Cronograma() {
                 <Kpi icono={<TrendingDown className="h-4 w-4" aria-hidden />} etiqueta="Meses sobre capacidad"
                   valor={`${c.comparacion?.meses_sobre_capacidad?.fija ?? '—'} → ${c.comparacion?.meses_sobre_capacidad?.adaptada ?? '—'}`} debajo="cuota fija → adaptada" />
               </div>
+              <PlanComercialTarjeta e={e} cronogramaId={v.id} crono={c} proy={proyDe(v)} refs={refs.data ?? []} entrevista={entrevista.data?.consolidado} />
               <Tarjeta titulo={`Cuotas · versión ${v.version}`} accion={
                 <Boton chico icono={<Download className="h-4 w-4" aria-hidden />} onClick={() => descargarExcel(e, v)}>Descargar cronograma (Excel)</Boton>
               }>
@@ -185,6 +189,7 @@ export function Cronograma() {
                 <div className="mt-4"><TablaCuotas filas={c.cronograma_adaptado ?? []} /></div>
               </Tarjeta>
               <Plegable titulo="Ver detalle de cada cuota"><TablaCuotas filas={c.cronograma_adaptado ?? []} detalle /></Plegable>
+              {alertas}
               <Plegable titulo="Comparar cuota fija y adaptada"><Comparacion c={c} /></Plegable>
               <Plegable titulo="¿Y si caen las ventas?"><Stress c={c} /></Plegable>
               {hayFuentes(proyDe(v)) && <Plegable titulo="Ver fuentes de los hallazgos"><FuentesHallazgos p={proyDe(v)!} /></Plegable>}
