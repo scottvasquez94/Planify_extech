@@ -90,7 +90,7 @@ e2e/                       Playwright
 - `npm run dev`: web en local (lee `.env`).
 - `npm run build`: revisa los tipos y arma la web en `dist/`.
 - `npm run sync-contrato`: regenera `src/types/api.d.ts` desde `{PLANIFY_API_URL}/openapi.json` (público, sin llave).
-- `npm run test:e2e`: pruebas de Playwright en `e2e/`. Cada prueba abre una sesión anónima nueva: Supabase permite ≈30 por hora por IP.
+- `npm run test:e2e`: pruebas de Playwright en `e2e/`. Cada prueba abre una sesión anónima nueva: Supabase permite ≈30 por hora por IP. La bandeja es compartida (PLN-PA-082) y dev es la web del equipo: las pruebas crean expedientes que el equipo ve; no correrlas mientras el equipo prueba.
 - `node scripts/probar-db.js`: corre las pruebas pgTAP de `supabase/tests/` contra **dev** sin Docker (cada archivo se revierte). Necesita `SUPABASE_CLI` con la ruta de `supabase.exe`.
 - `node scripts/generar-datos-demo.js`: regenera `supabase/seed.sql` y los Excel de `public/plantillas/` desde `scripts/caso-dorado.js` (no se editan a mano).
 - `scripts/` es CommonJS (`scripts/package.json`); el resto del proyecto es ESM.

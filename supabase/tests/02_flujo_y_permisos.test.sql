@@ -1,7 +1,7 @@
 -- PLN-T-021, T-022, T-029, T-065, T-067, T-070 · RLS por sesión, RPC, trigger de meses, bitácora y Storage.
 -- Simula dos sesiones anónimas (A y B) con request.jwt.claims. Corre en una transacción que se deshace.
 begin;
-select plan(93);
+select plan(94);
 
 create temp table ids (k text primary key, v uuid);
 grant all on ids to authenticated;
@@ -11,6 +11,13 @@ grant all on res to authenticated;
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'sesion.a@prueba.planify'),
   ('00000000-0000-0000-0000-0000000000b2', 'sesion.b@prueba.planify');
+
+-- La bandeja es compartida (PLN-PA-082) y la plantilla se copia una sola vez: para probar la copia, las copias
+-- activas que ya existen en dev se descartan dentro de esta transacción (se deshace al final).
+update public.expedientes e set estado = 'descartado', motivo_descarte = 'otro', comentario_descarte = 'Prueba pgTAP (se deshace)'
+where e.estado <> 'descartado' and exists (
+  select 1 from public.bitacora b
+  where b.expediente_id = e.id and b.evento = 'expediente_creado' and b.detalle ->> 'plantilla' = 'calzado-30000-12');
 
 -- ---------------------------------------------------------------------------
 -- 1. Entrada a la demo (PLN-PA-080)
@@ -158,19 +165,21 @@ select is(public.rpc_avanzar_estado((select v from ids where k = 'plantilla'), '
 -- ---------------------------------------------------------------------------
 insert into storage.objects (bucket_id, name) values ('archivos', (select v from ids where k = 'dorado')::text || '/a.xlsx');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b2","role":"authenticated"}', true);
-select is(public.rpc_preparar_demo() ->> 'resultado', '1', 'la sesión B prepara su demo');
+select is(public.rpc_preparar_demo() ->> 'resultado', '1', 'la sesión B entra a la demo');
+select is((select count(*)::int from public.expedientes where asesor_id = '00000000-0000-0000-0000-0000000000b2'), 0, 'B no copia otra plantilla: ya hay una activa para el equipo');
 set local role authenticated;
-insert into res select 'b_exp', count(*)::text from public.expedientes;
-insert into res select 'b_bit', count(*)::text from public.bitacora;
-insert into res select 'b_obj', count(*)::text from storage.objects where bucket_id = 'archivos';
+insert into res select 'b_exp', count(*)::text from public.expedientes where id in (select v from ids where k in ('plantilla', 'dorado'));
+insert into res select 'b_obj', count(*)::text from storage.objects
+  where bucket_id = 'archivos' and name = (select v from ids where k = 'dorado')::text || '/a.xlsx';
 reset role;
-select is((select v from res where k = 'b_exp'), '1', 'otra sesión solo ve su expediente');
-select is((select v from res where k = 'b_obj'), '0', 'otra sesión no lee el archivo del otro asesor');
+select is((select v from res where k = 'b_exp'), '2', 'otra sesión ve los expedientes del equipo (PLN-PA-082)');
+select is((select v from res where k = 'b_obj'), '1', 'otra sesión lee el archivo del expediente del equipo');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', true);
 set local role authenticated;
-insert into res select 'a_obj', count(*)::text from storage.objects where bucket_id = 'archivos';
+insert into res select 'a_obj', count(*)::text from storage.objects
+  where bucket_id = 'archivos' and name = (select v from ids where k = 'dorado')::text || '/a.xlsx';
 reset role;
-select is((select v from res where k = 'a_obj'), '1', 'el dueño lee su archivo');
+select is((select v from res where k = 'a_obj'), '1', 'quien lo subió también lo lee');
 select throws_ok($q3$ update public.bitacora set evento = 'mes_validado' $q3$, '42501', null, 'la bitácora no se edita');
 select throws_ok($q3$ delete from public.bitacora $q3$, '42501', null, 'la bitácora no se borra');
 select ok(not has_function_privilege('anon', 'public.rpc_crear_expediente(jsonb)', 'execute'), 'anon no ejecuta las RPC');

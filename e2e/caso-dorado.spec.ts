@@ -1,5 +1,7 @@
 // PLN-T-058 · Recorrido del caso dorado de punta a punta (HU-015) y guion del S/ 30,000 (HU-010, HU-014 CA-3).
 // Cada prueba abre un navegador nuevo: entra sola con una sesión anónima nueva (PLN-PA-080).
+// OJO (PLN-PA-082): la bandeja es compartida y dev es la web del equipo. Estas pruebas crean y cambian expedientes
+// que el equipo verá; no correrlas contra dev mientras el equipo prueba.
 import { expect, test, type Page } from '@playwright/test';
 import path from 'node:path';
 
@@ -122,10 +124,10 @@ test('S/ 30,000 a 12: no viable → aplicar S/ 29,300 (al límite) → 18 meses 
   await expect(page.getByText('Plan adaptado viable')).toBeVisible();
 });
 
-test('otra sesión no ve mis expedientes (HU-001 CA-3)', async ({ browser }) => {
+test('otra sesión ve los expedientes del equipo (PLN-PA-082)', async ({ browser }) => {
   const otra = await browser.newPage();
   await otra.goto('/expedientes');
   await expect(otra.getByRole('heading', { name: 'Expedientes' })).toBeVisible({ timeout: 60_000 });
-  await expect(otra.locator('tbody tr')).toHaveCount(1); // solo su propio expediente de demo
+  await expect(otra.getByRole('cell', { name: 'S/ 30,000' }).first()).toBeVisible(); // la plantilla compartida
   await otra.close();
 });

@@ -42,7 +42,7 @@ select is(
 -- ---------------------------------------------------------------------------
 select is((select count(*)::int from public.parametros), 8, '8 parámetros sembrados');
 select is((select count(*)::int from public.catalogo_distritos), 9, '9 distritos de la API');
-select is((select count(*)::int from public.catalogo_ciiu), 3, '3 CIIU de los casos de demo');
+select is((select count(*)::int from public.catalogo_ciiu), 9, '9 CIIU de los casos de prueba (3 de demo + 6 rubros)');
 select is(
   (select factor from public.factores_capacidad where ciiu = '1520' and version = 'F-2026-01'),
   0.850::numeric(4, 3), 'calzado · F-2026-01 sugiere 0.85');
