@@ -1,12 +1,20 @@
 # 09 · Diseño de pantallas
 
 > Clase 3 · v0.1 · Pantallas, flujos y estilo. Rutas y acciones según `07` §4.
-> **Referencia visual obligatoria:** el lienzo "Planify · Prototipo actualizado" (https://claude.ai/artifact/Ln2dQFBqSzdi9k5izudGrx) para el flujo y el contenido de cada pantalla, y `spec-pack/prototipo/mvp.html` para el estilo hasta que llegue la guía visual del equipo. Lee antes `prototipo/README.md`: qué se copia y dónde manda cada uno.
+> **Referencias visuales obligatorias:** el lienzo "Planify · Prototipo actualizado" (https://claude.ai/artifact/Ln2dQFBqSzdi9k5izudGrx) para el **flujo y el contenido** de cada pantalla, y la **guía visual del equipo** (`11-guia-visual.md`) para el **estilo**. `prototipo/mvp.html` queda como historia (`PLN-PA-073`).
 
 ## Reglas comunes
 
-- **Pantalla modelo:** el prototipo del MVP (`prototipo/mvp.html`). Se copian su estructura (franja azul arriba, pasos a la izquierda, trabajo al centro y consola de JSON a la derecha, opcional), sus textos y sus colores. Lo que se aparte del prototipo se anota aquí.
-- **Estilo:** azul cobalto `#1240e0` como color principal, blanco y tinta `#0e1630`; **naranja `#b8500a` solo para alertas** y cuotas sobre la capacidad. Títulos en Space Grotesk y texto en Inter. Componentes de shadcn/ui.
+- **Pantalla modelo:** el lienzo "Planify · Prototipo actualizado". Estructura: barra superior blanca de 56 px (Planify, código del expediente, "Modo demo", usuario), pasos del expediente a la izquierda como sidebar de 248 px, trabajo al centro en una tarjeta, consola de JSON a la derecha (opcional). Lo que se aparte del lienzo se anota aquí.
+- **Para qué sirve cada pantalla:** debajo del título, una línea en `tinta-2` que dice qué hace la pantalla y de dónde salen sus datos (la del lienzo). Sirve al asesor y a quien presenta la demo.
+- **Estilo** (guía visual `11`; tokens en `src/index.css` y nombres en `tailwind.config.ts`; **ningún color suelto** en los componentes): fondo `#FAFAFA`, tarjetas blancas con borde de 1 px `#EBEBEB`, tinta `#0A0A0A`, Geist y Geist Mono, botones de 36 px con radio 8 px, números tabulares. **Rojo `#E30613` solo para acción, selección y foco** (botón primario, paso activo, opción elegida); un solo botón primario por vista. Componentes de shadcn/ui con estos tokens.
+- **Cómo se aplica la guía en Planify** (`PLN-PA-073`):
+  - **Avisos:** en este documento, "aviso naranja" = aviso de atención (fondo `#FEF6E7`, texto `#92400E`) y "aviso azul" = aviso de éxito (fondo `#EAF7EE`). Los errores y lo negativo usan `#DC2626` siempre con ícono o ▼, para no confundirlos con el rojo de marca.
+  - **Fases:** cima = rojo `#E30613` (serie 1), transición = `#F97380` (serie 3), valle = gris `#A3A3A3` (serie 4). Etiquetas: cima en `primary-subtle`, transición neutral, valle en fondo de aviso.
+  - **Gráfico de proyección:** utilidad neta estimada = línea continua `#525252`; cuota límite = línea punteada `#0A0A0A`.
+  - **Gráfico de cronograma:** capacidad = barras `#D4D4D4`, cuota adaptada = rojo, cuota fija = línea punteada tinta, mes en que la fija supera la capacidad = punto `#DC2626`.
+  - **Contraste:** el texto terciario usa `#737373` en lugar de `#8F8F8F` (que no llega a 4.5:1); el ámbar `#F59E0B` solo en bordes e íconos, nunca como color de texto.
+  - **Solo modo claro** (la guía no define oscuro).
 - **Responsivo:** el asesor lo usa en el celular durante la visita. Desde 360 px de ancho, los pasos pasan a una barra horizontal y las tablas se desplazan de lado.
 - **Pasos del expediente:** 1 Registro · 2 Datos del negocio · 3 Validación · 4 Entrevista · 5 Proyección · 6 Cronograma · 7 Reporte. Un paso se habilita solo cuando el estado del expediente lo permite (`PLN-RN-060`).
 - **Nada de cálculos en la web:** cuotas, fases, capacidad e indicadores vienen de la API (P-3). Para el stress test, la web solo pinta los resultados que ya vienen en `stress_test` y en `capacidad`.
@@ -69,8 +77,9 @@ Ruta `/expedientes/:id/proyeccion` · HU-008
 - **Antes de proyectar — Factor de capacidad:** campo numérico con el sugerido de la matriz ("Sugerido 0.85 · F-2026-01") y la ayuda "Cuota límite = utilidad neta estimada × factor. Entre 0 y 1, sin incluirlos." Si el asesor lo cambia, aparece el comentario obligatorio y la marca "editado"; si queda sobre el sugerido, aviso naranja "Por encima de la matriz: quedará como alerta en el reporte". Fuera de rango: "El factor debe estar entre 0 y 1 (sin incluirlos)". Se guarda con `rpc_fijar_factor` (RN-017). Sin factor sugerido: aviso naranja "Sin factor configurado…" y "Proyectar" deshabilitado.
 - **Indicadores:** utilidad neta estimada (`utilidad_promedio_historica`) · cuota límite (`cuota_limite_base`, con `factor_aplicado`) · cimas / valles / transiciones (`resumen`) · confianza media (`resumen.confianza_media`) · método (`metodo`, en texto pequeño).
 - **Alertas** de la proyección, si las hay, en aviso naranja.
-- **Gráfico:** barras por periodo coloreadas por fase (azul = cima, azul claro = transición, naranja = valle), con una barra gris delgada del mismo mes del año anterior, y **dos líneas horizontales** (`ReferenceLine` de Recharts): utilidad neta estimada (continua, tinta) y cuota límite (punteada, naranja), cada una con su monto en la etiqueta. Valores de la API (RN-019); si falta uno, esa línea no se dibuja.
-- **Tabla:** periodo, mes, ingresos, costos, utilidad neta, otras deudas, capacidad base, fase (etiqueta) y confianza.
+- **Gráfico:** barras por periodo coloreadas por fase (rojo = cima, rosa = transición, gris = valle), con una barra gris clara delgada del mismo mes del año anterior, y **dos líneas horizontales** (`ReferenceLine` de Recharts): utilidad neta estimada (continua, `tinta-2`) y cuota límite (punteada, tinta), cada una con su monto en la etiqueta. Valores de la API (RN-019); si falta uno, esa línea no se dibuja.
+- **Tabla:** periodo, mes, ingresos, costos, utilidad neta, otras deudas, capacidad base, índice estacional (`indice_estacional`), fase (etiqueta) y confianza.
+- **¿Por qué esta proyección? · Sustento** (pedido del funcional, `PLN-PA-074`): tarjeta debajo del gráfico con (1) el **diagnóstico** (`posicion_actual_macrociclo.diagnostico`), (2) el **método** (`metodo`), sector y zona (`sector_cliente`, `actividad_zona`), y (3) una tarjeta por cada paso de `extract_by` con `paso` y `nombre` como título, `sustento` como texto y `ejecutado_por` y `fuentes` en letra mono pequeña. Todo **tal cual lo devuelve la API**: la web no redacta ni calcula el sustento. Si `extract_by` viene vacío, la tarjeta muestra solo el diagnóstico y el método.
 
 ## P-008 · Cronograma
 Ruta `/expedientes/:id/cronograma` · HU-009, HU-010

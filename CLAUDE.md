@@ -20,7 +20,8 @@ Según la tarea, consulta también:
   - §3.3: qué llamada hace la web en cada paso.
   - §4: rutas y permisos.
 - `09-ui-spec.md`: cada pantalla, el estilo y el formato de montos y fechas.
-- `prototipo/README.md`: **referencia visual obligatoria**. El flujo y el contenido de cada pantalla salen del lienzo "Planify · Prototipo actualizado" (enlace en ese README); el estilo, de `prototipo/mvp.html` hasta que llegue la guía visual del equipo. Lo que choca con `03`, `07` o `09` lo decide el Spec Pack.
+- `prototipo/README.md`: **referencia visual obligatoria**. El flujo y el contenido de cada pantalla salen del lienzo "Planify · Prototipo actualizado" (enlace en ese README).
+- `11-guia-visual.md`: **guía visual del equipo**, manda en el estilo (colores, Geist, componentes). Cómo se aplica en Planify: `09` §Estilo.
 - `04-glosario.md`: nombres de campos y términos.
 
 ## Cómo se trabaja
@@ -34,7 +35,7 @@ Según la tarea, consulta también:
 
 - **La web no calcula nada financiero.** Cuotas, intereses, saldos, fases (cima, valle, transición), capacidad, stress test, TCEA y meses sobre capacidad vienen de la API: la web los muestra tal cual. Si falta un valor, se le pide al Dev API que lo agregue a la respuesta.
 - **La web sí hace:**
-  - las pantallas, los gráficos (Recharts) y las tablas;
+  - las pantallas, los gráficos (Recharts) y las tablas, con los tokens de la guía visual (`src/index.css` y `tailwind.config.ts`): **ningún color suelto** en los componentes;
   - el formato de montos, fechas y porcentajes (`09`);
   - guardar en Supabase cada respuesta de la API;
   - los estados del expediente.

@@ -84,6 +84,7 @@ Como **Asesor** quiero ver la utilidad proyectada de cada mes del plazo con su f
 - **CA-3** DADO cualquier proyección, CUANDO reviso la petición, ENTONCES lleva `aplicar_ajuste_climatico: false`, `aplicar_consulta_externa: false` y el `historico_mensual` tal cual sale de `v_historico_mensual`.
 - **CA-4** DADO el selector "Meses sin pago", CUANDO elijo 2 antes de proyectar, ENTONCES se guarda en el expediente; elegir 3 lo rechaza la BD (`PLN-RN-018`).
 - **CA-5** DADO el caso dorado, CUANDO llego a la proyección, ENTONCES veo el factor sugerido 0.85 · `F-2026-01`; CUANDO lo cambio a 0.80 sin comentario, ENTONCES no se guarda; con comentario, se guarda y la bitácora registra `factor_ajustado` 0.85 → 0.80; y un factor de 1, 0 o 1.2 lo rechazan el formulario y la BD (`PLN-RN-017`).
+- **CA-7** DADO la proyección generada, CUANDO abro "¿Por qué esta proyección?", ENTONCES veo el diagnóstico (`posicion_actual_macrociclo.diagnostico`), el método y una tarjeta por cada paso de `extract_by` con su sustento y sus fuentes, con el mismo texto de la respuesta de la API; y la tabla muestra el índice estacional de cada mes (`PLN-PA-074`).
 - **CA-6** DADO la proyección generada, CUANDO miro el gráfico, ENTONCES veo dos líneas horizontales: utilidad neta estimada (`utilidad_promedio_historica`) y cuota límite (`cuota_limite_base`), con los valores de la API; y la petición llevó el `factor_capacidad` del expediente (`PLN-RN-019`).
 
 ### PLN-HU-009 · Genero el cronograma adaptado y lo comparo con la cuota fija · *A-9, A-11, PLN-RN-001…015*

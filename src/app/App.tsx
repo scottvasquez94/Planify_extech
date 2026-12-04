@@ -6,13 +6,13 @@ const modoDemo = import.meta.env.VITE_MODO_DEMO === 'true';
 function Inicio() {
   return (
     <main className="mx-auto max-w-xl p-8">
-      <h1 className="font-titulo text-3xl font-bold text-cobalto">Planify</h1>
-      <p className="mt-2 text-tenue">Cronograma de pagos que sigue el ciclo del negocio · Caja Trujillo</p>
+      <h1 className="text-3xl font-semibold tracking-tight text-tinta">Planify</h1>
+      <p className="mt-2 text-tinta-2">Cronograma de pagos que sigue el ciclo del negocio · Caja Trujillo</p>
       {modoDemo && (
-        <span className="mt-4 inline-block rounded bg-cobalto-suave px-2 py-1 text-sm text-cobalto">Modo demo</span>
+        <span className="mt-4 inline-block rounded-full bg-primario-suave px-2.5 py-0.5 text-xs font-medium text-primario">Modo demo</span>
       )}
       <p className="mt-6">
-        <Link className="text-cobalto underline" to="/expedientes">
+        <Link className="text-primario underline" to="/expedientes">
           Ir a expedientes
         </Link>
       </p>
@@ -23,8 +23,8 @@ function Inicio() {
 function Pendiente() {
   return (
     <main className="mx-auto max-w-xl p-8">
-      <p className="text-tenue">Pantalla pendiente de construir.</p>
-      <Link className="text-cobalto underline" to="/">
+      <p className="text-tinta-2">Pantalla pendiente de construir.</p>
+      <Link className="text-primario underline" to="/">
         Volver
       </Link>
     </main>

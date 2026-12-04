@@ -44,6 +44,8 @@
 | Utilidad neta (UN) | `utilidad_neta` (en el histórico: `un`) | Ventas − compras − gastos fijos de un mes. |
 | Capacidad base | `capacidad_base` | Utilidad neta − cuota de otras deudas. |
 | Factor de capacidad | `factor_capacidad` | Parte de la utilidad que se puede comprometer en la cuota. La matriz lo sugiere y el asesor lo puede editar (0 < factor < 1, con comentario). En la demo: 0.85 (ilustrativo). |
+| Sustento de la proyección | `extract_by`, `posicion_actual_macrociclo.diagnostico` | Explicación paso a paso de cómo la API estimó la proyección (fuentes, cifras clave). La web la muestra tal cual en "¿Por qué esta proyección?" (`PLN-PA-074`). |
+| Índice estacional | `indice_estacional` | Cuánto vende un mes respecto del promedio (1.80 = 80% más). Explica por qué un mes es cima o valle. |
 | Cuota límite | `cuota_limite_base` | Utilidad neta estimada × factor. La calcula la API en la proyección; la web la dibuja como línea horizontal (`PLN-RN-019`). |
 | Utilidad neta estimada | `utilidad_promedio_historica` | Utilidad neta mensual base que usa la API para proyectar (histórica o estimada). Línea horizontal del gráfico de la proyección. |
 | Capacidad de pago | `capacidad` | `factor × capacidad base`. Ninguna cuota adaptada la supera (`PLN-RN-010`). |

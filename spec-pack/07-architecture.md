@@ -236,6 +236,7 @@ La entrevista **no tiene estado en la API**: en cada turno la web envía lo acum
 - `factor_capacidad`: `expedientes.factor_capacidad` (el sugerido de `rpc_factor_vigente` o el editado por el asesor con `rpc_fijar_factor`); el mismo irá al cronograma (RN-017).
 - `utilidad_promedio_historica` y `cuota_limite_base` (utilidad × `factor_aplicado`, la calcula la API) se dibujan como líneas horizontales en el gráfico (RN-019). Si faltan, no se dibujan.
 - `alertas` de la proyección se guardan con `origen = 'proyeccion'`.
+- **Sustento** (P-007, `PLN-PA-074`): la web muestra tal cual `posicion_actual_macrociclo.diagnostico`, `metodo`, `sector_cliente`, `actividad_zona`, `extract_by[]` (`paso`, `nombre`, `ejecutado_por`, `fuentes`, `sustento`) y el `indice_estacional` de cada periodo. Se guardan con el resto de la respuesta en `salida`.
 
 #### 5 · `POST /agent/cronograma` (el núcleo)
 ```json

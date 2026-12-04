@@ -1,15 +1,15 @@
 # Prototipo del MVP · referencia visual
 
-`mvp.html` es el prototipo navegable del equipo (abre el archivo en el navegador). Es la **referencia visual obligatoria** de la web (`09`): de aquí se copian el layout, los colores, la tipografía, los componentes, los textos de cada paso y la forma de los gráficos y las tablas.
+`mvp.html` es el primer prototipo navegable del equipo. **Queda como historia**: el flujo y el contenido de cada pantalla salen del lienzo "Prototipo actualizado" (abajo) y el estilo, de la guía visual del equipo (`../11-guia-visual.md`, `PLN-PA-073`). Lo que sigue de este README explica qué se tomó de `mvp.html` y qué cambió.
 
 Copia del artifact "Planify · MVP" (versión del 2026-12-02). El prototipo de flujos y arquitectura está en claude.ai como "Planify · Prototipo de flujos".
 
-**Prototipo actualizado (2026-12-03):** lienzo "Planify · Prototipo actualizado" en claude.ai (https://claude.ai/artifact/Ln2dQFBqSzdi9k5izudGrx, compartido). Tiene el **flujo vigente** de las 9 pantallas: Excel sin OCR, validación por mes, voluntad de pago con referencias y perfil del cliente, descarte, meses sin pago, sugerencias de monto y plazo, El Niño y decisión por perfil, factor editable con las líneas de utilidad neta estimada y cuota límite, y el artboard **"Simulación 5 → 7"**, donde el factor y los meses sin pago viajan de la proyección al cronograma y al reporte. Para el **flujo y el contenido** de cada pantalla manda el lienzo; `mvp.html` queda solo como referencia de estilo hasta que llegue la guía visual del equipo, que reemplazará colores y tipografía. Sus cifras son ilustrativas: las reales salen de la API.
+**Prototipo actualizado (2026-12-03):** lienzo "Planify · Prototipo actualizado" en claude.ai (https://claude.ai/artifact/Ln2dQFBqSzdi9k5izudGrx, compartido). Tiene el **flujo vigente** de las 9 pantallas: Excel sin OCR, validación por mes, voluntad de pago con referencias y perfil del cliente, descarte, meses sin pago, sugerencias de monto y plazo, El Niño y decisión por perfil, factor editable con las líneas de utilidad neta estimada y cuota límite,, la guía visual del equipo aplicada (Geist, rojo solo para acción), el sustento de la proyección ("¿Por qué esta proyección?") y el artboard **"Simulación 5 → 7"**, donde el factor y los meses sin pago viajan de la proyección al cronograma y al reporte. Para el **flujo y el contenido** de cada pantalla manda el lienzo; `mvp.html` queda solo como referencia de estilo hasta que llegue la guía visual del equipo, que reemplazará colores y tipografía. Sus cifras son ilustrativas: las reales salen de la API.
 
-## Qué se copia
+## Qué se copió de `mvp.html` (historia; el estilo vigente es el de `11-guia-visual.md`)
 
-- Franja cobalto arriba, pasos a la izquierda, trabajo al centro y consola JSON a la derecha (la consola es opcional, P3).
-- Variables de color del `:root` (cobalto `#1240e0`, naranja `#b8500a` solo para alertas, modo claro y oscuro), fuentes Space Grotesk, Inter, Caveat (libretas) y JetBrains Mono (JSON).
+- Pasos a la izquierda, trabajo al centro y consola JSON a la derecha (la consola es opcional, P3).
+- ~~Colores y fuentes de `mvp.html`~~: reemplazados por la guía visual (rojo `#E30613` solo para acción, Geist y Geist Mono, solo modo claro).
 - Estilo de tarjetas y tablas del paso 2 (el contenido cambia: ahora es la carga del Excel, `09` P-004), tarjetas de validación del paso 3, chat con chips del paso 4, KPIs, leyendas, gráficos y tablas de los pasos 5 y 6, y cajas de decisión del paso 7.
 - Textos de títulos, ayudas, avisos y botones.
 

@@ -16,7 +16,7 @@
 | A-5 | **Carga manual de meses** (respaldo del archivo): tabla mensual editable con las mismas columnas. | P1 | Web |
 | A-6 | **Validación humana:** el asesor confirma, corrige o excluye cada mes marcado. No se proyecta con meses pendientes. | P1 | Web |
 | A-7 | **Entrevista guiada:** hasta 6 preguntas que formula la IA sobre 6 temas (meses altos y bajos, compras, campañas, gastos fijos, otras deudas). La IA convierte cada respuesta en datos y señala contradicciones con los datos del archivo. Respaldo: formulario manual con los mismos 6 temas si la IA falla. | P2 | API + Web |
-| A-8 | **Proyección:** ingresos, costos y utilidad neta por periodo del plazo, con nivel de confianza y fase (cima, valle o transición). | P1 | API |
+| A-8 | **Proyección:** ingresos, costos y utilidad neta por periodo del plazo, con nivel de confianza y fase (cima, valle o transición), y su **sustento** (diagnóstico, método, pasos e índice estacional) para explicar por qué se estima así. | P1 | API + Web |
 | A-9 | **Motor financiero y optimizador:** cronograma adaptado y cuota fija comparativa, con las reglas de `03`. | P1 | API |
 | A-10 | **Ajuste de monto y plazo:** el asesor cambia el monto o el plazo y vuelve a optimizar; si no es viable, ve la causa, el monto máximo viable y los plazos que lo hacen viable. | P1 | Web + API |
 | A-11 | **Comparación y stress test:** cuota ÷ utilidad, meses sobre capacidad, intereses, seguros y TCEA de ambos planes; caídas de utilidad de 10%, 20% y 30%. | P1 | API + Web |
