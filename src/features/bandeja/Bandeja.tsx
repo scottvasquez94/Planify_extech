@@ -6,6 +6,7 @@ import { useExpedientes, type Estado } from '@/lib/datos';
 import { fechaHora, solesKpi } from '@/lib/formato';
 import { Encabezado, pasoInicial } from '@/app/Layout';
 import { useSesion } from '@/app/sesion';
+import { BotonRecordatorios } from './Recordatorios';
 import { Boton, Cargando, Entrada, ErrorAviso, EtiquetaEstado, Paginado, Tabla, Td, Th, claseFila, cx, textoEstado, usePaginado } from '@/components/ui';
 
 /** Lo que ve cada perfil (07 §4.3). */
@@ -54,7 +55,10 @@ export function Bandeja() {
         titulo="Expedientes"
         linea={LINEA[rol]}
         accion={rol === 'asesor' && (
-          <Link to="/expedientes/nuevo"><Boton variante="primario" icono={<Plus className="h-4 w-4" aria-hidden />}>Nuevo expediente</Boton></Link>
+          <div className="flex flex-wrap gap-2">
+            <BotonRecordatorios expedientes={q.data ?? []} />
+            <Link to="/expedientes/nuevo"><Boton variante="primario" icono={<Plus className="h-4 w-4" aria-hidden />}>Nuevo expediente</Boton></Link>
+          </div>
         )}
       />
       <div className="flex flex-wrap items-center gap-2">

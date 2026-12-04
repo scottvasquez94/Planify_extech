@@ -104,6 +104,10 @@ export const api = {
   cronograma(p: PeticionCronograma): Promise<Cronograma> {
     return MODO_DEMO ? fixture('cronograma', varianteCronograma(p)) : llamar('POST', '/agent/cronograma', p);
   },
+  /** Demo de recordatorios por WhatsApp: el proxy fija los números de prueba; aquí solo va el texto. Siempre real. */
+  recordatorio(mensaje: string): Promise<{ status: 'success' | 'partial' | 'failed'; total: number; sent: number; failed: number }> {
+    return llamar('POST', '/whatsapp/recordatorios', { mensaje });
+  },
   reporte(p: PeticionReporte, cronograma: PeticionCronograma): Promise<Reporte> {
     if (MODO_DEMO) {
       const v = `${Math.round(Number(cronograma.parametros.monto))}-${cronograma.parametros.plazo_meses}`;

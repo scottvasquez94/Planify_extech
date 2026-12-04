@@ -5,12 +5,22 @@
 // 3. Límite de 30 llamadas por minuto por sesión (en memoria de la función) → 429.
 // 4. Agrega X-API-Key desde PLANIFY_API_KEY (variable de servidor). La llave nunca llega al navegador ni a la respuesta.
 
+// 5. Demo de recordatorios (pedido de Scott, 2026-12-04): POST /whatsapp/recordatorios → servicio de WhatsApp
+//    (WHATSAPP_API_URL + /api/v1/messages/) con WHATSAPP_API_KEY. Solo envía a WHATSAPP_NUMEROS_DEMO (números
+//    del equipo, fijados en el servidor): el navegador manda solo el texto, nunca un número.
+
 export interface EntornoProxy {
   apiUrl: string;
   apiKey: string;
   supabaseUrl: string;
   supabaseAnonKey: string;
+  waUrl: string;
+  waKey: string;
+  waNumeros: string[];
 }
+
+const RUTA_WHATSAPP = '/whatsapp/recordatorios';
+const MAX_MENSAJE = 1000;
 
 const PERMITIDAS: Record<string, 'GET' | 'POST'> = {
   '/health': 'GET',
@@ -63,6 +73,7 @@ function dentroDelLimite(usuario: string): boolean {
 export async function manejarProxy(request: Request, ruta: string, env: EntornoProxy): Promise<Response> {
   const metodo = request.method.toUpperCase();
   const limpia = '/' + ruta.split('?')[0].replace(/^\/+|\/+$/g, '');
+  if (limpia === RUTA_WHATSAPP && metodo === 'POST') return enviarRecordatorio(request, env);
   if (PERMITIDAS[limpia] !== metodo) {
     return problema(403, 'Ruta no permitida', `La web solo usa GET /health y POST /agent/entrevista, /agent/proyeccion, /agent/cronograma y /agent/reporte`);
   }
@@ -109,11 +120,56 @@ export async function manejarProxy(request: Request, ruta: string, env: EntornoP
   });
 }
 
+async function enviarRecordatorio(request: Request, env: EntornoProxy): Promise<Response> {
+  if (!env.waUrl || !env.waKey || env.waNumeros.length === 0) {
+    return problema(500, 'Recordatorios sin configurar', 'Falta WHATSAPP_API_URL, WHATSAPP_API_KEY o WHATSAPP_NUMEROS_DEMO en el servidor');
+  }
+  if (!env.supabaseUrl || !env.supabaseAnonKey) {
+    return problema(500, 'Proxy sin configurar', 'Falta la URL o la llave pública de Supabase en el servidor');
+  }
+  const token = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  const usuario = token ? await usuarioDeLaSesion(token, env).catch(() => null) : null;
+  if (!usuario) return problema(401, 'Sesión no válida', 'Abre la web de nuevo para iniciar la sesión de la demo');
+  if (!dentroDelLimite(usuario)) {
+    return problema(429, 'Demasiadas llamadas', `Máximo ${LIMITE_POR_MINUTO} llamadas por minuto. Espera un momento y vuelve a intentar`);
+  }
+  let mensaje = '';
+  try {
+    const cuerpo = (await request.json()) as { mensaje?: unknown };
+    mensaje = typeof cuerpo.mensaje === 'string' ? cuerpo.mensaje.trim() : '';
+  } catch {
+    mensaje = '';
+  }
+  if (!mensaje || mensaje.length > MAX_MENSAJE) {
+    return problema(422, 'Mensaje inválido', `El mensaje debe tener entre 1 y ${MAX_MENSAJE} caracteres`);
+  }
+  let r: Response;
+  try {
+    r = await fetch(env.waUrl.replace(/\/+$/, '') + '/api/v1/messages/', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-API-Key': env.waKey },
+      body: JSON.stringify({ phone_numbers: env.waNumeros, message: mensaje }),
+    });
+  } catch {
+    return problema(502, 'WhatsApp no disponible', 'No se pudo conectar con el servicio de mensajes');
+  }
+  const texto = await r.text();
+  return new Response(texto, {
+    status: r.status,
+    headers: { 'Content-Type': r.headers.get('content-type') || 'application/json' },
+  });
+}
+
 export function entornoDesde(env: Record<string, string | undefined>): EntornoProxy {
   return {
     apiUrl: env.PLANIFY_API_URL || 'https://planify-caja-trujillo.fastapicloud.dev',
     apiKey: env.PLANIFY_API_KEY || '',
     supabaseUrl: (env.SUPABASE_URL || env.VITE_SUPABASE_URL || '').replace(/\/(rest\/v1\/?)?$/, '').replace(/\/+$/, ''),
     supabaseAnonKey: env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || '',
+    waUrl: env.WHATSAPP_API_URL || '',
+    waKey: env.WHATSAPP_API_KEY || '',
+    // Celulares peruanos de 9 dígitos que empiezan con 9; máximo 10 (límite del servicio)
+    waNumeros: (env.WHATSAPP_NUMEROS_DEMO || '').split(',').map((n) => n.replace(/\D/g, '').replace(/^51(?=9\d{8}$)/, ''))
+      .filter((n) => /^9\d{8}$/.test(n)).slice(0, 10),
   };
 }
