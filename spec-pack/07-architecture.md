@@ -54,7 +54,7 @@ planify-web/              ← Dev Web (Scott): commits propios
 │   ├── lib/api/          (cliente HTTP hacia /api/planify; en modo demo lee demo/fixtures)
 │   ├── demo/fixtures/    (respuestas de la API real para el caso dorado, grabadas con scripts/grabar-fixtures.js)
 │   └── types/api.d.ts    (generado con openapi-typescript desde {PLANIFY_API_URL}/openapi.json)
-├── api/planify/[...ruta].ts  (función de Vercel: proxy que agrega X-API-Key, §3.0)
+├── api/planify-proxy.ts  (función de Vercel: proxy que agrega X-API-Key, §3.0)
 ├── e2e/                  (Playwright: recorrido del caso dorado en modo demo)
 ├── scripts/              (grabar-fixtures.js: llama a la API real con el caso dorado y guarda las respuestas)
 └── supabase/
@@ -161,7 +161,7 @@ planify-api/              ← Dev API: commits propios. Su estructura interna la
 Los endpoints `/agent/*` exigen el header `X-API-Key`. Una llave en el navegador es pública (`00` §C), así que **la web nunca llama a la API directamente**:
 
 - La web llama a `/api/planify/<ruta>` (mismo dominio) con el token de sesión de Supabase (`Authorization: Bearer …`).
-- **En Vercel:** una función del repo web (`api/planify/[...ruta].ts`, sin dependencias; la lógica está en `api/_lib/proxy.ts` y la comparte el plugin de Vite) comprueba que el token sea de una sesión válida de Supabase, agrega `X-API-Key` desde la variable de servidor `PLANIFY_API_KEY` y reenvía la petición (JSON o multipart) a `PLANIFY_API_URL`. Sin sesión válida responde 401 y no llama a la API.
+- **En Vercel:** una función del repo web (`api/planify-proxy.ts`, sin dependencias; la lógica está en `api/_lib/proxy.ts` y la comparte el plugin de Vite) comprueba que el token sea de una sesión válida de Supabase, agrega `X-API-Key` desde la variable de servidor `PLANIFY_API_KEY` y reenvía la petición (JSON o multipart) a `PLANIFY_API_URL`. Sin sesión válida responde 401 y no llama a la API.
 - **En local:** un plugin de Vite (`proxyPlanify` en `vite.config.ts`, en lugar de `server.proxy`, para validar la sesión igual que en Vercel) hace lo mismo con la llave leída del entorno del servidor de desarrollo, nunca de una variable `VITE_*`.
 - **Solo las rutas que usa la web** (`PLN-PA-078`): el proxy reenvía únicamente `GET /health` y `POST /agent/entrevista`, `/agent/proyeccion`, `/agent/cronograma` y `/agent/reporte`. Cualquier otra ruta o método responde 403 sin llamar a la API, así nadie usa la llave para OCR, voz, chat, clima, `/agent/evaluar` o las rutas `/excel`.
 - **Sin login, con sesión anónima** (`PLN-PA-080`): en Supabase Auth, "Allow anonymous sign-ins" activado y el registro con correo desactivado. La web llama a `signInAnonymously()` al abrir; esa sesión es la que el proxy exige. Como cualquiera con la URL obtiene una sesión, el proxy suma un **límite de 30 llamadas por minuto por sesión** (en memoria de la función; responde 429). La URL no se publica, solo el equipo ejecuta la demo y la llave se cambia después. Supabase limita además las sesiones anónimas nuevas por IP (≈30 por hora por defecto, en Authentication → Rate limits); las pruebas E2E gastan una por prueba.

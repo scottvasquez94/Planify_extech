@@ -1,5 +1,5 @@
 // Proxy hacia la API Planify (spec-pack/07 §3.0, PLN-PA-078, PLN-PA-080). Sin dependencias.
-// Lo usan la función de Vercel (api/planify/[...ruta].ts) y el servidor de Vite en local (vite.config.ts).
+// Lo usan la función de Vercel (api/planify-proxy.ts) y el servidor de Vite en local (vite.config.ts).
 // 1. Solo 5 rutas: GET /health y POST /agent/{entrevista,proyeccion,cronograma,reporte}; otra → 403 sin llamar a la API.
 // 2. Exige una sesión válida de Supabase (también la anónima de la demo); sin sesión → 401.
 // 3. Límite de 30 llamadas por minuto por sesión (en memoria de la función) → 429.

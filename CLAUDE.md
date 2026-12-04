@@ -70,7 +70,7 @@ React 18 + Vite + TypeScript, Tailwind CSS, shadcn/ui, Recharts, SheetJS (`xlsx`
 ```
 spec-pack/                 Spec Pack (fuente de verdad)
 scripts/grabar-fixtures.js   graba en src/demo/fixtures las respuestas de la API real para el caso dorado
-api/planify/[...ruta].ts   proxy de Vercel hacia la API (agrega X-API-Key); lógica en api/_lib/proxy.ts
+api/planify-proxy.ts       proxy de Vercel (vercel.json le reescribe /api/planify/*) hacia la API (agrega X-API-Key); lógica en api/_lib/proxy.ts
 src/app/                   rutas y layout
 src/features/<paso>/       bandeja, registro, datos, validacion, entrevista, proyeccion, cronograma, reporte
 src/lib/supabase.ts        cliente de Supabase
