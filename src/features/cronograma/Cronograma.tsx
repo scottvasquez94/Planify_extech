@@ -11,6 +11,7 @@ import { rpc } from '@/lib/supabase';
 import {
   editable, useCronogramas, useParametros, useProyecciones, useReferencias, useRefrescar, type CronogramaGuardado, type Expediente,
 } from '@/lib/datos';
+import { FuentesHallazgos, TextoConEnlaces, hayFuentes } from '@/features/proyeccion/Fuentes';
 import { factor as fmtFactor, fecha, num, pct, solesKpi, textoAlerta } from '@/lib/formato';
 import { Encabezado } from '@/app/Layout';
 import { useSesion } from '@/app/sesion';
@@ -79,6 +80,8 @@ export function Cronograma() {
   const carga = useTextoCarga(!!ocupado, 'Generando…', 'Optimizando las cuotas según el ciclo…');
 
   const proy = proys.data?.[0];
+  // Las fuentes del cronograma son las de la proyección con la que se generó (la respuesta guardada)
+  const proyDe = (x: { proyeccion_id?: string | null }) => (proys.data?.find((y) => y.id === x.proyeccion_id) ?? proy)?.salida;
   const v = cronos.data?.[0];
   const c = v?.salida;
   const monto = Number(e.monto_propuesto ?? e.monto);
@@ -164,7 +167,7 @@ export function Cronograma() {
               </div>
             </Tarjeta>
           )}
-          {(c.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso">{textoAlerta(a)}</Aviso>)}
+          {(c.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso"><TextoConEnlaces texto={textoAlerta(a)} /></Aviso>)}
 
           {(c.cronograma_adaptado ?? []).length > 0 && (
             <>
@@ -184,6 +187,7 @@ export function Cronograma() {
               <Plegable titulo="Ver detalle de cada cuota"><TablaCuotas filas={c.cronograma_adaptado ?? []} detalle /></Plegable>
               <Plegable titulo="Comparar cuota fija y adaptada"><Comparacion c={c} /></Plegable>
               <Plegable titulo="¿Y si caen las ventas?"><Stress c={c} /></Plegable>
+              {hayFuentes(proyDe(v)) && <Plegable titulo="Ver fuentes de los hallazgos"><FuentesHallazgos p={proyDe(v)!} /></Plegable>}
             </>
           )}
           {cronos.data && cronos.data.length > 1 && (

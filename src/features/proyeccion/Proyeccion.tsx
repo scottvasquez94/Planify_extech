@@ -12,6 +12,7 @@ import { rpc, supabase } from '@/lib/supabase';
 import {
   editable, useEntrevista, useHistorico, useProyecciones, useReferencias, useRefrescar, type Expediente, type HistoricoMes,
 } from '@/lib/datos';
+import { FuentesHallazgos, TextoConEnlaces, hayFuentes } from './Fuentes';
 import { factor as fmtFactor, mes as fmtMes, mesCorto, num, numero, soles, solesKpi, textoAlerta } from '@/lib/formato';
 import { Encabezado } from '@/app/Layout';
 import { useSesion } from '@/app/sesion';
@@ -220,7 +221,7 @@ export function Proyeccion() {
               valor={`${resumen?.cimas ?? '—'} · ${resumen?.valles ?? '—'} · ${resumen?.transiciones ?? '—'}`} />
           </div>
           {confMedia !== null && confMedia > 0 && mesesMedia > 0 && <Aviso tipo="aviso">{mesesMedia} meses con confianza media</Aviso>}
-          {(p.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso">{textoAlerta(a)}</Aviso>)}
+          {(p.alertas ?? []).map((a, i) => <Aviso key={i} tipo="aviso"><TextoConEnlaces texto={textoAlerta(a)} /></Aviso>)}
           {utilidadNoPositiva && rol === 'asesor' && <Aviso tipo="aviso">La utilidad estimada no es positiva: considera descartar el expediente.</Aviso>}
           <Tarjeta titulo={`Utilidad proyectada · versión ${ultima!.version}`}>
             <GraficoProyeccion p={p} historicoMeses={hist.data} />
@@ -230,6 +231,7 @@ export function Proyeccion() {
           </Tarjeta>
           <Plegable titulo="Ver cómo se calculó"><Sustento p={p} /></Plegable>
           <Plegable titulo="Ver mes a mes"><TablaProyeccion periodos={p.periodos ?? []} /></Plegable>
+          {hayFuentes(p) && <Plegable titulo="Ver fuentes de los hallazgos"><FuentesHallazgos p={p} /></Plegable>}
           {rol === 'asesor' && !cambioFactor && ['proyectado', 'optimizado', 'observado'].includes(e.estado) && (
             <div className="flex justify-end"><Boton variante={puede ? 'secundario' : 'primario'} onClick={() => navegar(`/expedientes/${e.id}/cronograma`)}>Ir al cronograma →</Boton></div>
           )}
