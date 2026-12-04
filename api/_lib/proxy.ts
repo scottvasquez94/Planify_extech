@@ -150,8 +150,11 @@ async function enviarRecordatorio(request: Request, env: EntornoProxy): Promise<
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-API-Key': env.waKey },
       body: JSON.stringify({ phone_numbers: env.waNumeros, message: mensaje }),
     });
-  } catch {
-    return problema(502, 'WhatsApp no disponible', 'No se pudo conectar con el servicio de mensajes');
+  } catch (e) {
+    // Solo el código técnico del fallo (sin la llave ni la URL completa) para poder diagnosticar desde la pantalla
+    const err = e as { name?: string; message?: string; cause?: { code?: string } };
+    const causa = err.cause?.code || err.name || 'desconocido';
+    return problema(502, 'WhatsApp no disponible', `No se pudo conectar con el servicio de mensajes (${causa})`);
   }
   const texto = await r.text();
   return new Response(texto, {
@@ -166,8 +169,9 @@ export function entornoDesde(env: Record<string, string | undefined>): EntornoPr
     apiKey: env.PLANIFY_API_KEY || '',
     supabaseUrl: (env.SUPABASE_URL || env.VITE_SUPABASE_URL || '').replace(/\/(rest\/v1\/?)?$/, '').replace(/\/+$/, ''),
     supabaseAnonKey: env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY || '',
-    waUrl: env.WHATSAPP_API_URL || '',
-    waKey: env.WHATSAPP_API_KEY || '',
+    // trim: en Vercel el valor se escribe en un cuadro de varias líneas y un salto de línea al final rompe la URL
+    waUrl: (env.WHATSAPP_API_URL || '').trim().replace(/\/docs.*$/, ''),
+    waKey: (env.WHATSAPP_API_KEY || '').trim(),
     // Celulares peruanos de 9 dígitos que empiezan con 9; máximo 10 (límite del servicio)
     waNumeros: (env.WHATSAPP_NUMEROS_DEMO || '').split(',').map((n) => n.replace(/\D/g, '').replace(/^51(?=9\d{8}$)/, ''))
       .filter((n) => /^9\d{8}$/.test(n)).slice(0, 10),
