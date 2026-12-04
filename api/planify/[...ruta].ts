@@ -1,6 +1,7 @@
 // Función de Vercel: proxy /api/planify/* → API Planify con X-API-Key (spec-pack/07 §3.0).
 // La lógica vive en api/_lib/proxy.ts (la misma que usa Vite en local).
-import { entornoDesde, manejarProxy } from '../_lib/proxy';
+// Con extensión .js: en Vercel la función corre como ESM de Node, que no resuelve imports sin extensión.
+import { entornoDesde, manejarProxy } from '../_lib/proxy.js';
 
 function ruta(request: Request): string {
   const { pathname } = new URL(request.url);
